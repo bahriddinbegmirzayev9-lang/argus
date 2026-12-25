@@ -1,3 +1,4 @@
+import { PRODUCT } from '../app/product'
 import { create } from 'zustand'
 import { api, codeOf, type ErrorCode, type ModelInfo, type ModelOverview } from '../api/client'
 
@@ -59,8 +60,21 @@ export function findModel(models: ModelOverview | null, id: string | null | unde
 export const nextModel = (models: ModelOverview | null, chosen: string | null): ModelInfo | null =>
   findModel(models, chosen ?? models?.usual)
 
+/** The name of a model that is not in the list now. The server's `providers/names.py` does the same. */
+export function ownName(provider: string, model: string): string {
+  if (provider !== 'deepseek' && provider !== 'ollama') return model
+  const words = model
+    .replace(/^.*\//, '')
+    .replace(/:latest$/, '')
+    .split(/[-:_\s]+/)
+    .slice(1)
+    .filter((word) => word && !(provider === 'deepseek' && /^v?[\d.]+$/i.test(word)))
+    .map((word) => (/^[\d.]+[bkm]$/i.test(word) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)))
+  return [PRODUCT.name, ...(provider === 'ollama' ? ['Local'] : []), ...(words.length > 0 ? words : [model])].join(' ')
+}
+
 /** A readable name for a model that a message was written with, even if it is gone by now. */
 export function modelName(models: ModelOverview | null, provider: string | null, model: string | null): string {
   if (!model) return ''
-  return findModel(models, `${provider}/${model}`)?.label ?? model
+  return findModel(models, `${provider}/${model}`)?.label ?? ownName(provider ?? '', model)
 }

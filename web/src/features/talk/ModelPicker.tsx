@@ -5,7 +5,7 @@ import { Button, Choice, Popover, Segmented } from '../../design/controls'
 import { Icon } from '../../design/Icon'
 import { errorText, useT, type Dictionary } from '../../i18n'
 import { useFormats, type Formats } from '../../i18n/formats'
-import { connect, findModel, nextModel, useServer } from '../../state/server'
+import { connect, findModel, nextModel, useServer, ownName } from '../../state/server'
 import { useSettings } from '../../state/settings'
 import css from './ModelPicker.module.css'
 
@@ -130,7 +130,7 @@ export function ModelPicker({ framed }: { framed?: boolean }) {
   const gone = models && chosen && !next
   // Until the list has arrived, nothing is known. To say that there is no model would be wrong.
   const unknown = models ? t.models.none : t.models.checking
-  const name = next?.label ?? (chosen ? chosen.split('/').slice(1).join('/') : unknown)
+  const name = next?.label ?? (chosen ? ownName(chosen.slice(0, chosen.indexOf('/')), chosen.slice(chosen.indexOf('/') + 1)) : unknown)
   const level = next && thinking && next.thinking.length > 1 && next.thinking.includes(thinking) ? t.models.levelNow[thinking] : ''
   return (
     <Popover

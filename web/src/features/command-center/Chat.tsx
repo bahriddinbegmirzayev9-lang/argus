@@ -8,7 +8,7 @@ import { IconButton } from '../../design/controls'
 import { errorText, useT } from '../../i18n'
 import { spent, useFormats } from '../../i18n/formats'
 import { adoptPastStep, pastSteps } from '../../state/deeds'
-import { connect, findModel, modelName, noteFailure, useServer } from '../../state/server'
+import { connect, modelName, noteFailure, useServer } from '../../state/server'
 import { Panel } from '../Page'
 import css from '../page.module.css'
 import history from '../security/Security.module.css'
@@ -72,7 +72,7 @@ export function Activity({ now }: { now: number }) {
                 <IconButton icon="stop" label={`${t.chat.stop}: ${run.title}`} onClick={() => void stop(run.id)} />
               </div>
               <p className={css.muted}>
-                {findModel(models, run.model)?.label ?? run.model}, {names[run.phase] ?? t.states.processing}
+                {modelName(models, run.model.slice(0, run.model.indexOf('/')), run.model.slice(run.model.indexOf('/') + 1))}, {names[run.phase] ?? t.states.processing}
               </p>
               {run.step && (
                 <p className={own.step}>
