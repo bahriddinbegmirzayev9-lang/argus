@@ -1,3 +1,4 @@
+import { hasExtras } from '../../app/extras'
 import { memo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { ErrorCode, Message, ModelInfo, ModelOverview, Step } from '../../api/client'
@@ -315,7 +316,7 @@ export const Answer = memo(function Answer({
           {free && message.status !== 'failed' && (
             <IconButton icon="again" label={t.chat.again} onClick={() => void answerAgain(message).catch(() => undefined)} />
           )}
-          {last && free && worthRepeating(message, info) && (
+          {hasExtras() && last && free && worthRepeating(message, info) && (
             <IconButton
               icon="skills"
               label={t.skills.fromThis}

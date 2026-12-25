@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import type { ProxyOptions } from 'vite'
+import { loadEnv, type Plugin, type ProxyOptions } from 'vite'
 import { defineConfig } from 'vitest/config'
 
 const server: ProxyOptions = {
@@ -14,10 +14,16 @@ const server: ProxyOptions = {
       })
     }),
 }
+/** What the Python server writes into the page, for the development server. */
+const extras: Plugin = {
+  name: 'zehn-extras',
+  apply: 'serve',
+  transformIndexHtml: (html) => (loadEnv('', '..', 'ZEHN_').ZEHN_EXTRAS === 'on' ? html.replace('<html ', '<html data-extras="on" ') : html),
+}
 const proxy = { '/api': server }
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), extras],
   // Loopback only: nothing on the network can reach the development server.
   server: { host: '127.0.0.1', port: 5273, strictPort: true, proxy },
   preview: { host: '127.0.0.1', port: 5274, strictPort: true, proxy },

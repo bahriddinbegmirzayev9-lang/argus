@@ -12,7 +12,7 @@ import { toggleTalking } from '../voice/talking'
 import { useHands } from '../state/hands'
 import { LANGUAGES, QUALITY_CHOICES, useSettings } from '../state/settings'
 import { stopEverything } from './control'
-import { DESTINATIONS, pathOf } from './destinations'
+import { destinations, pathOf } from './destinations'
 import { useReducedMotion } from './hooks'
 import { useUi } from './ui'
 
@@ -97,7 +97,7 @@ export function useCommands(): Command[] {
     }
     return [
       make('new', 'new', (l) => l.shell.newChat, () => void navigate('/')),
-      ...DESTINATIONS.map((d) =>
+      ...destinations().map((d) =>
         make(`go-${d.id}`, d.id, (l) => l.commands.go(l.nav[d.id]), () => void navigate(d.path)),
       ),
       make('talk', 'voice', (l) => (listening ? l.voice.off : l.voice.talk), () => toggleTalking(() => void navigate('/'))),

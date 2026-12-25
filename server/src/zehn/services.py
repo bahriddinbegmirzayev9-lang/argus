@@ -228,3 +228,12 @@ def _services(request: Request) -> Services:
 
 
 type InServices = Annotated[Services, Depends(_services)]
+
+
+async def _with_extras(services: InServices) -> None:
+    if not services.settings.extras:
+        raise AppError(404, ErrorCode.NOT_FOUND)
+
+
+#: For everything that is not there unless the extras are turned on.
+WITH_EXTRAS = [Depends(_with_extras)]

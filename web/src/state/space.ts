@@ -1,3 +1,4 @@
+import { hasExtras } from '../app/extras'
 import { create } from 'zustand'
 import { api, type Layout, type LayoutText, type SpaceItem } from '../api/client'
 import { around, fit, sideBySide, type Rect, type Size } from '../features/spatial/geometry'
@@ -126,7 +127,7 @@ function instead(): () => void {
 }
 
 export function begin(beginning: Beginning, now: Size): () => void {
-  const kinds = BEGINNINGS[beginning]
+  const kinds = (BEGINNINGS[beginning] as readonly SpaceKind[]).filter((kind) => kind !== 'source' || hasExtras())
   const back = instead()
   useSpace.setState({ area: now, items: around(kinds.length, now).map((rect, i) => make(kinds[i]!, rect)), active: null, layoutId: null })
   return back

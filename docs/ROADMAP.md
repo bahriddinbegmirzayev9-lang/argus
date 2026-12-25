@@ -24,6 +24,8 @@ thing that restrains it. Phase 11 reviews and hardens it.
 
 The Learning Center (L) was added along the way and built before phase 6. It replaces the section "Knowledge" of phase 5.
 
+The Learning Center, skills and Creator Mode are off in a fresh Zehn. `ZEHN_EXTRAS=on` in `.env` turns them on.
+
 Creator Mode is not a phase of its own. It is the place where the owner decides about each part, so it grows with
 them: rules, character, memory and journal came with phase 5, the rest comes with the agent in phase 6.
 

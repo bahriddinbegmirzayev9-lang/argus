@@ -1,3 +1,4 @@
+import { hasExtras } from '../../app/extras'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import type { Layout } from '../../api/client'
 import { say } from '../../app/ui'
@@ -144,7 +145,7 @@ export function Bar({ size, phone, children }: { size: Size; phone: boolean; chi
       <Popover label={t.space.add} button={(opens) => <IconButton icon="plus" label={t.space.add} {...opens} />}>
         {(close) => (
           <div className={css.menu}>
-            {KINDS.map((kind) => (
+            {KINDS.filter((kind) => kind !== 'source' || hasExtras()).map((kind) => (
               <Choice
                 key={kind}
                 icon={ICONS[kind]}

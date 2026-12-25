@@ -6,7 +6,7 @@ import { useT } from '../i18n'
 import { useSettings } from '../state/settings'
 import { useStoodOut } from '../state/proposals'
 import { useProposed } from '../state/skills'
-import { DESTINATIONS, GROUPS, sectionOf, type DestinationId } from './destinations'
+import { DESTINATIONS, destinations, GROUPS, sectionOf, type DestinationId } from './destinations'
 import { PRODUCT } from './product'
 import css from './Shell.module.css'
 import { useUi } from './ui'
@@ -38,7 +38,7 @@ export function Rail({ canExpand }: { canExpand: boolean }) {
       <div className={css.groups}>
         {GROUPS.map((group) => (
           <ul key={group} aria-label={t.groups[group]}>
-            {DESTINATIONS.filter((d) => d.group === group).map((d) => {
+            {destinations().filter((d) => d.group === group).map((d) => {
               const name = t.nav[d.id]
               const note = (d.id === 'skills' ? proposed && t.skills.groups.waiting : d.id === 'creator' && stoodOut && t.proposals.title) || null
               return (

@@ -1,3 +1,5 @@
+import { hasExtras } from './extras'
+
 export const DESTINATIONS = [
   { id: 'home', path: '/', key: 'h', group: 'talk' },
   { id: 'conversations', path: '/conversations', key: 'c', group: 'talk' },
@@ -17,6 +19,11 @@ export const DESTINATIONS = [
 
 export type Destination = (typeof DESTINATIONS)[number]
 export type DestinationId = Destination['id']
+const EXTRAS: readonly DestinationId[] = ['skills', 'learning', 'creator']
+
+/** The sections that this Zehn has. */
+export const destinations = (): readonly Destination[] => (hasExtras() ? DESTINATIONS : DESTINATIONS.filter((d) => !EXTRAS.includes(d.id)))
+
 export const GROUPS = ['talk', 'work', 'know', 'sense', 'system'] as const
 
 export const pathOf = (id: DestinationId) => DESTINATIONS.find((d) => d.id === id)!.path

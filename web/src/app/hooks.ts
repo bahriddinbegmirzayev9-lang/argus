@@ -4,7 +4,7 @@ import { modelsBusy } from '../chat/activity'
 import { useAssistant } from '../state/assistant'
 import { useSettings } from '../state/settings'
 import { stopEverything } from './control'
-import { DESTINATIONS } from './destinations'
+import { destinations } from './destinations'
 import { MAIN_FIELD_ID, useUi } from './ui'
 
 export function useMediaQuery(query: string): boolean {
@@ -77,7 +77,7 @@ export function useShortcuts() {
         goAt = 0
         // Compare physical keys, so this also works on a Cyrillic layout.
         const pressed = e.code === 'Comma' ? ',' : e.code.replace('Key', '').toLowerCase()
-        const to = DESTINATIONS.find((d) => d.key === pressed)
+        const to = destinations().find((d) => d.key === pressed)
         if (to) {
           e.preventDefault()
           void navigate(to.path)

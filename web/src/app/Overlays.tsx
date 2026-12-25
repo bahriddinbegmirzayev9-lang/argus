@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import { useStoodOut } from '../state/proposals'
 import { useProposed } from '../state/skills'
 import { CommandField } from './CommandField'
-import { DESTINATIONS, GROUPS } from './destinations'
+import { destinations, GROUPS } from './destinations'
 import css from './Shell.module.css'
 import { useUi } from './ui'
 
@@ -31,7 +31,7 @@ export function Overlays() {
         </dl>
         <h3 className={css.shortcutsHead}>{t.shortcuts.goThen}</h3>
         <dl className={`${css.shortcuts} ${css.twoColumns}`}>
-          {DESTINATIONS.map((d) => (
+          {destinations().map((d) => (
             <div key={d.id}><dt>{t.nav[d.id]}</dt><dd><Key>{d.key.toUpperCase()}</Key></dd></div>
           ))}
         </dl>
@@ -43,7 +43,7 @@ export function Overlays() {
             <div key={group}>
               <h3>{t.groups[group]}</h3>
               <ul>
-                {DESTINATIONS.filter((d) => d.group === group).map((d) => (
+                {destinations().filter((d) => d.group === group).map((d) => (
                   <li key={d.id}>
                     <NavLink to={d.path} end={d.path === '/'} onClick={close} className={css.sectionLink}>
                       <Icon name={d.id} />

@@ -1,6 +1,11 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterEach, beforeEach } from 'vitest'
+
+// The tests see everything that Zehn can have. `extras.test.tsx` looks at what is left without it.
+beforeEach(() => {
+  document.documentElement.dataset.extras = 'on'
+})
 
 // jsdom cannot draw. Null is what a browser without WebGL returns.
 HTMLCanvasElement.prototype.getContext = () => null

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from starlette.exceptions import HTTPException
 from starlette.routing import BaseRoute
 
@@ -40,7 +40,7 @@ from .files.store import LARGEST
 from .providers.base import Provider
 from .schemas import ErrorAnswer
 from .security import LocalOnly, error_body
-from .services import Services
+from .services import WITH_EXTRAS, Services
 
 log = logging.getLogger(__name__)
 
@@ -111,7 +111,7 @@ def create_app(
         return JSONResponse(error_body(ErrorCode.INTERNAL), status_code=500)
 
     app.router.routes.extend(_api())
-    app.add_api_route("/{path:path}", _interface(settings.web_dist), include_in_schema=False)
+    app.add_api_route("/{path:path}", _interface(settings.web_dist, extras=settings.extras), include_in_schema=False)
     return app
 
 
@@ -138,11 +138,12 @@ def _api() -> list[BaseRoute]:
         backups,
         system,
     ):
-        api.include_router(module.router, prefix="/api")
+        extra = module in (skills, learning, proposals, code)
+        api.include_router(module.router, prefix="/api", dependencies=WITH_EXTRAS if extra else None)
     return api.router.routes
 
 
-def _interface(folder: Path) -> Callable[[str], Awaitable[Response]]:
+def _interface(folder: Path, *, extras: bool) -> Callable[[str], Awaitable[Response]]:
     root = folder.resolve()
 
     async def serve(path: str) -> Response:
@@ -161,6 +162,10 @@ def _interface(folder: Path) -> Callable[[str], Awaitable[Response]]:
             return FileResponse(wanted, headers={"cache-control": keep})
         if path.startswith("assets/"):
             raise HTTPException(404)
+        if extras:
+            # The page has to know this before it draws anything.
+            text = page.read_text("utf-8").replace("<html ", '<html data-extras="on" ', 1)
+            return HTMLResponse(text, headers={"cache-control": "no-cache"})
         return FileResponse(page, headers={"cache-control": "no-cache"})
 
     return serve

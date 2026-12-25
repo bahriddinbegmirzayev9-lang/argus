@@ -255,6 +255,15 @@ this made 5 tasks succeed that way or directly; the sixth was marked.
 **Words that the user adds while it works** are read before the next step that would change something. A pause holds the
 next step back, stopping ends a running program as well.
 
+### What can be left out
+
+`Settings.extras` (`ZEHN_EXTRAS` in `.env`) decides whether the Learning Center, skills and Creator Mode are there. The code is
+the same either way. Without them, a dependency of their routers answers 404 (`services.WITH_EXTRAS`), the toolbox leaves
+out their tools, and the prompt does not name them. The server writes the setting into the page (`data-extras`), so that the
+page knows before it draws anything: `app/extras.ts` is asked by the navigation, the commands and the routes, and
+`i18n/without.ts` has the sentences that would otherwise name them. Unlocking the permissions, its passphrase and the journal
+belong to every Zehn, and then have their place under Security.
+
 ### Skills
 
 **A skill is a set way of doing something**: a guide in words that the model follows, or a small Python program with

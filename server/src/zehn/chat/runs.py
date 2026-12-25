@@ -611,6 +611,7 @@ class Runs:
                     full=talk.equipment.work.permissions.autonomy == "full",
                     always=talk.equipment.work.permissions.always,
                     watching=self._acting.is_watching(talk.equipment),
+                    library=self._acting.has_library,
                 ),
             )
             if talk.equipment.guide:

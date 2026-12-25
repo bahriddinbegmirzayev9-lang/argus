@@ -21,6 +21,7 @@ _VARIABLES = (
     "OLLAMA_BASE_URL",
     "OLLAMA_CONTEXT",
     "ZEHN_DATA_DIR",
+    "ZEHN_EXTRAS",
     "ZEHN_PORT",
     "ZEHN_SEARCH_URL",
 )
@@ -50,6 +51,8 @@ class Settings:
     roots: tuple[Path, ...] = ()
     #: The folder with the program itself.
     program: Path = PROJECT_ROOT
+    #: The Learning Center, skills and Creator Mode. They are off unless `.env` turns them on.
+    extras: bool = True
 
     @property
     def database(self) -> Path:
@@ -109,6 +112,7 @@ class Settings:
             port=int(env.get("ZEHN_PORT", "8765")),
             speech=(data_dir / "models" / "speech", *shared_places()),
             program=root,
+            extras=env.get("ZEHN_EXTRAS", "").lower() == "on",
         )
 
 

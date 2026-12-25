@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { hasExtras } from '../../app/extras'
 import { useNow } from '../../app/hooks'
 import { Button, TextField } from '../../design/controls'
 import { errorText, useT } from '../../i18n'
@@ -35,7 +36,7 @@ export function TurnOn({ focus }: { focus?: boolean }) {
           onChange={(e) => setPassphrase(e.target.value)}
         />
       )}
-      <Button type="submit" icon="creator" data-focus={(focus && !locked) || undefined} disabled={busy || (locked && !passphrase)}>
+      <Button type="submit" icon={hasExtras() ? 'creator' : 'lock'} data-focus={(focus && !locked) || undefined} disabled={busy || (locked && !passphrase)}>
         {t.creator.turnOn}
       </Button>
       {failed && (
@@ -47,6 +48,17 @@ export function TurnOn({ focus }: { focus?: boolean }) {
   )
 }
 
+/** A pair of compasses, or a lock where there is only something to unlock. */
+const Emblem = () =>
+  hasExtras() ? (
+    <>
+      <path d="M-1.4-6.5-7.8 12M1.4-6.5 7.8 12M-5.4 5.4a13 13 0 0 0 10.8 0M0-11.6v-1.4" />
+      <circle r="2.2" cy="-8.6" />
+    </>
+  ) : (
+    <path d="M-7.5-1.5h15v11h-15zM-4.8-1.5v-3.2a4.8 4.8 0 0 1 9.6 0v3.2" />
+  )
+
 /** A ring that empties as the time runs out. */
 function Remaining({ until }: { until: number }) {
   const share = Math.min(1, Math.max(0, (until - useNow()) / IDLE_MS))
@@ -54,8 +66,7 @@ function Remaining({ until }: { until: number }) {
     <svg className={css.ring} viewBox="-26 -26 52 52" aria-hidden="true">
       <circle r="22" />
       <circle r="22" pathLength="1" strokeDasharray={`${share} 1`} transform="rotate(-90)" />
-      <path d="M-1.4-6.5-7.8 12M1.4-6.5 7.8 12M-5.4 5.4a13 13 0 0 0 10.8 0M0-11.6v-1.4" />
-      <circle r="2.2" cy="-8.6" />
+      <Emblem />
     </svg>
   )
 }
@@ -75,8 +86,7 @@ export function Mode({ until }: { until: number | null }) {
         <>
           <svg className={css.ring} viewBox="-26 -26 52 52" aria-hidden="true">
             <circle r="22" />
-            <path d="M-1.4-6.5-7.8 12M1.4-6.5 7.8 12M-5.4 5.4a13 13 0 0 0 10.8 0M0-11.6v-1.4" />
-            <circle r="2.2" cy="-8.6" />
+            <Emblem />
           </svg>
           <div>
             <h2>{t.creator.isOff}</h2>

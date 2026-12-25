@@ -25,7 +25,7 @@ from ..schemas import (
     RuleChange,
     RuleOrder,
 )
-from ..services import InServices
+from ..services import WITH_EXTRAS, InServices
 from .conversations import InPath
 
 router = APIRouter()
@@ -39,6 +39,7 @@ async def _in_creator_mode(services: InServices, token: Token = None) -> None:
 
 #: Everything that changes the assistant itself.
 IN_CREATOR_MODE = [Depends(_in_creator_mode)]
+_OWN = [*WITH_EXTRAS, *IN_CREATOR_MODE]
 
 
 @router.get("/creator")
@@ -70,38 +71,38 @@ async def change_passphrase(wanted: PassphraseChange, services: InServices) -> N
     await services.mode.set_passphrase(wanted.passphrase)
 
 
-@router.put("/creator/character", dependencies=IN_CREATOR_MODE)
+@router.put("/creator/character", dependencies=_OWN)
 async def change_character(wanted: Character, services: InServices) -> Character:
     return await services.database.run(lambda db: creator.set_character(db, wanted, "creator"))
 
 
-@router.post("/creator/rules", status_code=201, dependencies=IN_CREATOR_MODE)
+@router.post("/creator/rules", status_code=201, dependencies=_OWN)
 async def add_rule(new: NewRule, services: InServices) -> Rule:
     return await services.database.run(lambda db: creator.add_rule(db, new.text, "creator"))
 
 
-@router.put("/creator/rules/order", dependencies=IN_CREATOR_MODE)
+@router.put("/creator/rules/order", dependencies=_OWN)
 async def order_rules(wanted: RuleOrder, services: InServices) -> list[Rule]:
     return await services.database.run(lambda db: creator.order_rules(db, wanted.ids, "creator"))
 
 
-@router.patch("/creator/rules/{rule_id}", dependencies=IN_CREATOR_MODE)
+@router.patch("/creator/rules/{rule_id}", dependencies=_OWN)
 async def change_rule(rule_id: InPath, wanted: RuleChange, services: InServices) -> Rule:
     return await services.database.run(lambda db: creator.change_rule(db, rule_id, wanted, "creator"))
 
 
-@router.delete("/creator/rules/{rule_id}", status_code=204, dependencies=IN_CREATOR_MODE)
+@router.delete("/creator/rules/{rule_id}", status_code=204, dependencies=_OWN)
 async def delete_rule(rule_id: InPath, services: InServices) -> None:
     await services.database.run(lambda db: creator.delete_rule(db, rule_id, "creator"))
 
 
-@router.post("/creator/plan", dependencies=IN_CREATOR_MODE)
+@router.post("/creator/plan", dependencies=_OWN)
 async def plan_command(command: Command, services: InServices) -> CommandPlan:
     """What a command in plain words would change. Nothing is changed yet."""
     return await services.requests.wait_for(services.commands.plan(command.text, command.model))
 
 
-@router.post("/creator/plan/{plan_id}", dependencies=IN_CREATOR_MODE)
+@router.post("/creator/plan/{plan_id}", dependencies=_OWN)
 async def carry_out_plan(plan_id: InPath, choice: PlanChoice, services: InServices) -> int:
     """Makes the chosen changes of a plan. Returns how many."""
     done = await services.commands.carry_out(plan_id, choice.changes)

@@ -25,7 +25,9 @@ _ROOT = Path(__file__).resolve().parents[3]
 def main() -> None:
     options = argparse.ArgumentParser(prog="zehn", description="Runs Zehn on this computer.")
     options.add_argument("--key", action="store_true", help="ask for the DeepSeek key, check it and save it")
-    options.add_argument("--forget-passphrase", action="store_true", help="remove the passphrase of Creator Mode")
+    options.add_argument(
+        "--forget-passphrase", action="store_true", help="remove the passphrase before the permissions"
+    )
     options.add_argument("--go-back", action="store_true", help="go back to the version of the code before this one")
     options.add_argument("--window", action="store_true", help="also open the page in the browser")
     options.add_argument("--menu", choices=("on", "off"), help="put it into the menu of applications, or take it out")

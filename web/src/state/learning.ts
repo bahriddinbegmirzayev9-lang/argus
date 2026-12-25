@@ -1,3 +1,4 @@
+import { hasExtras } from '../app/extras'
 import { create } from 'zustand'
 import { api, codeOf, type ActiveWork, type Source, type Work } from '../api/client'
 import { resource } from './resource'
@@ -56,6 +57,7 @@ let asked = 0
 
 /** Asks what the server does for the library, and goes on asking while there is something. */
 export async function watchWork(): Promise<void> {
+  if (!hasExtras()) return
   window.clearTimeout(timer)
   const mine = ++asked
   let works: ActiveWork[]

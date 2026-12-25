@@ -8,6 +8,7 @@ import { isAddress, lessonsIn } from '../features/learning/understand'
 import { bring } from '../state/teaching'
 import { ask, matchCommands, useCommands, type Command } from './commands'
 import { pathOf } from './destinations'
+import { hasExtras } from './extras'
 import { useMediaQuery } from './hooks'
 
 /** Type to find a command, Enter to run it. Anything typed can also be asked as a question. */
@@ -48,7 +49,7 @@ export function CommandField({ onDone }: { onDone: () => void }) {
         },
       ]
     : []
-  const options = [...matchCommands(commands, text), ...words]
+  const options = [...matchCommands(commands, text), ...words.filter(({ id }) => id === 'ask' || hasExtras())]
   const current = Math.min(index, options.length - 1)
 
   const run = (command: Command | undefined) => {

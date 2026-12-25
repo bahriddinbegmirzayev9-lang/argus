@@ -1,3 +1,4 @@
+import { hasExtras } from '../app/extras'
 import { useEffect } from 'react'
 import { api, type Skill, type SkillVersion } from '../api/client'
 import { useActivity } from '../chat/activity'
@@ -26,7 +27,7 @@ export function useProposals() {
   const running = useActivity((s) => s.runs.map((run) => run.id).join(' '))
   const here = useTalk((s) => s.live?.steps.findLast((step) => step.tool === 'propose_skill' && step.status === 'done')?.id)
   useEffect(() => {
-    if (!online) return
+    if (!online || !hasExtras()) return
     void skills.load()
     void proposals.load()
   }, [online, running, here])

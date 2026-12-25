@@ -11,6 +11,11 @@ import { KINDS, levelOf, type Level } from '../../state/permissions'
 import { useServer } from '../../state/server'
 import { ComputerSwitches } from '../computer/Switches'
 import page from '../page.module.css'
+import { hasExtras } from '../../app/extras'
+import { creator } from '../../state/creator'
+import { Journal } from '../creator/Journal'
+import { Lock } from '../creator/Lock'
+import { Mode } from '../creator/Mode'
 import { Page, Panel } from '../Page'
 import { StepRow } from '../talk/Steps'
 import { AllowedForGood } from './Always'
@@ -187,6 +192,21 @@ function History() {
   )
 }
 
+/** Without a section for the creator, what protects the permissions has its place here. */
+function Guard() {
+  const { value } = creator.useLoaded()
+  const on = value?.until != null
+  return (
+    value && (
+      <>
+        <Mode until={value.until} />
+        <Lock locked={value.locked} on={on} />
+        <Journal on={on} />
+      </>
+    )
+  )
+}
+
 /** What the assistant may do, what it asks for, and what it did. */
 export function SecurityPage() {
   const t = useT()
@@ -236,6 +256,7 @@ export function SecurityPage() {
           )}
         </div>
         <div className={page.stack}>
+          {!hasExtras() && <Guard />}
           <History />
         </div>
       </div>

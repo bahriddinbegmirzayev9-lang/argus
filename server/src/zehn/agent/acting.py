@@ -209,6 +209,10 @@ class Acting:
             and rights.decide(permissions, tool.name, tool.least).answer != "refuse"
         ]
 
+    @property
+    def has_library(self) -> bool:
+        return any(tool.name == "add_source" for tool in self.tools)
+
     async def is_about_code(self, run: Run) -> bool:
         """Whether the conversation is about the program itself. Then nothing else has a place in it."""
         found = await self._database.run(lambda db: self._workshop.of_conversation(db, run.conversation_id))

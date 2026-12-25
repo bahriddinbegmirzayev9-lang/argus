@@ -10,7 +10,7 @@ import { useT } from '../i18n'
 import { useHands, useHandSettings, type HandAction } from '../state/hands'
 import { toggleTalking } from '../voice/talking'
 import { stopEverything } from './control'
-import { DESTINATIONS, pathOf, sectionOf } from './destinations'
+import { destinations, pathOf, sectionOf } from './destinations'
 import css from './HandLayer.module.css'
 import { useUi } from './ui'
 
@@ -78,8 +78,9 @@ export function HandLayer() {
     if (!on || !element) return
     const cursor = real ? createRealMouse((why) => (why === 'sign' ? stopHands() : useHands.setState({ onlyHere: true }))) : createCursor(setSelect)
     const step = (by: number) => {
-      const now = DESTINATIONS.findIndex((d) => d.id === (sectionOf(here.current) ?? 'home'))
-      void navigate(DESTINATIONS.at((now + by) % DESTINATIONS.length)!.path)
+      const all = destinations()
+      const now = all.findIndex((d) => d.id === (sectionOf(here.current) ?? 'home'))
+      void navigate(all.at((now + by) % all.length)!.path)
     }
     const carryOut: Record<HandAction, () => void> = {
       none: () => undefined,

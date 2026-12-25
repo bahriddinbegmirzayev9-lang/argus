@@ -7,11 +7,11 @@ A personal AI assistant that runs on your own Linux computer, does real work the
 
 - **Talk and work:** with a model on your own computer (through Ollama) or with DeepSeek. It plans tasks, reads and writes
   files in the folders you open for it, looks things up, and writes and runs small programs.
-- **Learn:** from books, web pages, videos, recordings and code. Answers name the page or the minute they come from.
 - **Use the computer, if you allow it:** look at the screen, open programs, use mouse and keyboard, run commands.
 - **Speak and point:** conversations by voice, and your hand in front of the camera as the mouse. Both are understood on
   your own computer.
-- **Get better:** skills that you have tested, and changes to its own code that you have looked through and can take back.
+- **More, if you turn it on:** learning from books, pages and videos, skills that you have tested, and changes to its own
+  code that you have looked through. These are [off at first](#what-is-off-unless-you-turn-it-on).
 
 ## Security is the point
 
@@ -83,11 +83,10 @@ memory. A cloud beside a model's name means that the conversation is sent over t
 
 - **Memory:** Zehn suggests what to remember, and you decide. Each memory can be marked so that no model on the
   internet ever gets it.
-- **Learning Center:** add files, links or your own words, see the next part.
-- **Creator:** turn on Creator Mode to change the rules and the character, in plain words or by hand. Everything
-  that is changed is in the journal, and most of it can be taken back.
+- **Permissions:** to give Zehn more, unlock them first, under **Security**. They lock themselves after 15 minutes without a
+  change. Taking something away needs no unlocking. The journal below shows what was changed, and most of it can be taken back.
 
-You can protect Creator Mode with a passphrase. If you forget it, this removes it:
+You can protect the unlocking with a passphrase. If you forget it, this removes it:
 
 ```bash
 uv run --project server zehn --forget-passphrase
@@ -102,8 +101,8 @@ it rest, or stop it.
   reading or for changing, also only for models on this computer. Hidden files, keys, and Zehn's own files stay closed.
 - **How much it does alone:** it advises, asks each time, leaves out risks without asking, asks before what matters (the
   usual choice), asks only about risks, or is always allowed. Deleting, opening an address that nobody gave it, and
-  changing your files after it has read something on the internet are what matters. Loosening any of this needs Creator
-  Mode, tightening never does.
+  changing your files after it has read something on the internet are what matters. Loosening any of this has to be
+  unlocked first, tightening never does.
 - **Full control:** one button under **Security** and under **Computer** opens your home folder, the screen, programs,
   terminals, the settings of the system, and commands with the real network. Zehn then does the work itself: it looks
   at your network, your system and your files without asking. It asks before it deletes, sends, buys or confirms
@@ -148,33 +147,63 @@ rights. **Computer** shows what Zehn sees, which programs it can open, and what 
 
 This works on X11. On Wayland, only the picture that the browser shares is available.
 
-### Skills
+## Talk with it
 
-What you want to be done in the same way each time can become a skill. In **Skills**, write a guide or a small program,
-or begin with an example. You can also ask in a conversation: “make a skill for me that …”. Zehn then writes and tries
-it, and you decide. A skill is used only after it has passed its tests and you have turned it on, and you can always go
-back to an earlier version.
+Under **Voice studio** there are natural voices to download, one for each language. They run on this computer. The Uzbek
+one may not be used commercially. Without them, Zehn speaks with simple voices.
 
-### Let it get better
+The round button at an empty message field begins a conversation by voice. Speak, stop for a moment, and Zehn answers
+aloud. Speak while it does, and it stops to listen. "Stop" makes it silent, "goodbye" ends the conversation. The microphone
+beside it only writes what you say into the field. Under every answer there is a button that reads it aloud.
 
-Under **Creator**, Zehn shows what keeps going wrong: a step that fails again and again, something you have refused
-several times, a skill that does not work. Ask it for a proposal, and it names one change: a rule, a skill, or something
-in its own program. You can put it in other words, accept it, or leave everything as it is.
-
-**Zehn's own code** is on the same page. Say what should be different, and Zehn changes a copy of its program, writes
-tests for it and runs all others. You see each changed line. Only what has passed everything can be installed, and only
-by you. Afterwards the new version is on trial for three minutes: if you do not say that it works, or if it does not
-even start, the former one comes back by itself. You can go back to any earlier version on the page, or without it:
+**Voice** has the language you speak, how long a pause may be, the voices, and a place to try your microphone. It is on only
+while its sign stands in the upper corner. What you say is written down on this computer, by a speech model
+for faster-whisper that is already in `~/.cache/huggingface/hub`, and the sound is forgotten. Voices need `espeak-ng`:
 
 ```bash
-uv run --project server zehn --go-back
+sudo apt install espeak-ng
 ```
 
-What protects you and your data cannot be changed this way: permissions, the sandbox, the journal, Creator Mode and this
-way of changing things. It needs a model with a large context, such as DeepSeek, and the tools for developers: `uv sync`
-in `server`, `npm install` in `web`, and [bubblewrap](https://github.com/containers/bubblewrap).
+These voices are simple and sound like a machine. With loudspeakers, Zehn may hear itself; headphones help.
 
-## Teach it
+## Work with your hands
+
+**Hands** turns the camera on, and off with one key. The pictures are looked at in the browser and go nowhere, not even
+to Zehn's server. The hand is the mouse of the whole computer, also while you look at another program:
+
+- The pointer follows your index finger.
+- **Thumb and index finger** together are the left button. Touch to click, twice to open something, hold to drag.
+- **Thumb and middle finger** together take hold of what is under the pointer. Move the hand, and the page goes along.
+- A ring around the pointer shows what the fingers do. The tab at the upper edge of the screen turns the hand off, and the
+  mouse on your table and the keyboard always go first.
+
+Press "Adapt to my hand" once: point at two dots, then pinch both ways. An open palm, a fist, a raised hand, a swipe, and
+two hands each do something that you can choose. The model for this comes from Google (7.8 MB), and is fetched only when you
+press the button on that page.
+
+**Workspace** holds up to twelve panels around the core: the conversation, what runs now, notes, and 3D objects, either ready-made solids with their formulas or your own STL, OBJ and GLB files. Move them with
+the mouse, the keyboard or your hand, and save arrangements under a name. It is a picture with depth on an ordinary
+screen, not a hologram.
+
+## What is off unless you turn it on
+
+Three parts are in this repository but not in a fresh Zehn: the **Learning Center**, **skills**, and **Creator Mode**, with
+the rules, the character and the changes to Zehn's own code. They reach furthest and need the most care. Without them, their
+pages are not there, the server refuses their addresses, and the model does not get their tools.
+
+To have them, write this line into `.env` in this folder and start Zehn again:
+
+```bash
+ZEHN_EXTRAS=on
+```
+
+Taking the line out hides them again. It deletes nothing that you made with them.
+
+- **Creator:** turn on Creator Mode to change the rules and the character, in plain words or by hand. Everything that is
+  changed is in the journal, and most of it can be taken back. It is also what unlocks the permissions then, and has the
+  same passphrase.
+
+### Teach it
 
 In the Learning Center, drop files, paste a link, or explain something in your own words. For each, Zehn asks whether
 models on the internet may read it, or only those on this computer.
@@ -202,44 +231,31 @@ the reason. Answers use the text of a source at once, and statements only after 
 model that runs in Ollama. The page offers to download it, and does so only when you press the button. The model knows
 Russian and English well and Uzbek only a little, so an Uzbek question in other words is still missed now and then.
 
-## Talk with it
+### Skills
 
-Under **Voice studio** there are natural voices to download, one for each language. They run on this computer. The Uzbek
-one may not be used commercially. Without them, Zehn speaks with simple voices.
+What you want to be done in the same way each time can become a skill. In **Skills**, write a guide or a small program,
+or begin with an example. You can also ask in a conversation: “make a skill for me that …”. Zehn then writes and tries
+it, and you decide. A skill is used only after it has passed its tests and you have turned it on, and you can always go
+back to an earlier version.
 
-The round button at an empty message field begins a conversation by voice. Speak, stop for a moment, and Zehn answers
-aloud. Speak while it does, and it stops to listen. "Stop" makes it silent, "goodbye" ends the conversation. The microphone
-beside it only writes what you say into the field. Under every answer there is a button that reads it aloud.
+### Let it get better
 
-**Voice** has the language you speak, how long a pause may be, the voices, and a place to try your microphone. It is on only
-while its sign stands in the upper corner. What you say is written down on this computer, by the speech models described
-above, and the sound is forgotten. Voices need `espeak-ng`:
+Under **Creator**, Zehn shows what keeps going wrong: a step that fails again and again, something you have refused
+several times, a skill that does not work. Ask it for a proposal, and it names one change: a rule, a skill, or something
+in its own program. You can put it in other words, accept it, or leave everything as it is.
+
+**Zehn's own code** is on the same page. Say what should be different, and Zehn changes a copy of its program, writes
+tests for it and runs all others. You see each changed line. Only what has passed everything can be installed, and only
+by you. Afterwards the new version is on trial for three minutes: if you do not say that it works, or if it does not
+even start, the former one comes back by itself. You can go back to any earlier version on the page, or without it:
 
 ```bash
-sudo apt install espeak-ng
+uv run --project server zehn --go-back
 ```
 
-These voices are simple and sound like a machine. With loudspeakers, Zehn may hear itself; headphones help.
-
-## Work with your hands
-
-**Hands** turns the camera on, and off with one key. The pictures are looked at in the browser and go nowhere, not even
-to Zehn's server. The hand is the mouse of the whole computer, also while you look at another program:
-
-- The pointer follows your index finger.
-- **Thumb and index finger** together are the left button. Touch to click, twice to open something, hold to drag.
-- **Thumb and middle finger** together take hold of what is under the pointer. Move the hand, and the page goes along.
-- A ring around the pointer shows what the fingers do. The tab at the upper edge of the screen turns the hand off, and the
-  mouse on your table and the keyboard always go first.
-
-Press "Adapt to my hand" once: point at two dots, then pinch both ways. An open palm, a fist, a raised hand, a swipe, and
-two hands each do something that you can choose. The model for this comes from Google (7.8 MB), and is fetched only when you
-press the button on that page.
-
-**Workspace** holds up to twelve panels around the core: the conversation, what runs now, notes, something from the
-library, and 3D objects, either ready-made solids with their formulas or your own STL, OBJ and GLB files. Move them with
-the mouse, the keyboard or your hand, and save arrangements under a name. It is a picture with depth on an ordinary
-screen, not a hologram.
+What protects you and your data cannot be changed this way: permissions, the sandbox, the journal, Creator Mode and this
+way of changing things. It needs a model with a large context, such as DeepSeek, and the tools for developers: `uv sync`
+in `server`, `npm install` in `web`, and [bubblewrap](https://github.com/containers/bubblewrap).
 
 ## Your data
 

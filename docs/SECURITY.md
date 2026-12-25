@@ -1,5 +1,9 @@
 # Security
 
+**In a fresh Zehn, the Learning Center, skills and Creator Mode are off.** `ZEHN_EXTRAS=on` in `.env` turns them on. Without it,
+the server answers 404 at their addresses and leaves their tools away from the model. The lock before the permissions is
+the same in both: where this document says Creator Mode, a Zehn without the extras says that the permissions are unlocked.
+
 What Zehn protects, from whom, how, and what is left over. Last gone through on 2026-12-24 (phase 11).
 
 ## What is worth protecting

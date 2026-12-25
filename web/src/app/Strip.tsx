@@ -16,6 +16,7 @@ import { useVoice } from '../state/voice'
 import { endVoice } from '../voice/talking'
 import { stopEverything } from './control'
 import { pathOf } from './destinations'
+import { hasExtras } from './extras'
 import { useMediaQuery, useNow } from './hooks'
 import css from './Shell.module.css'
 import { useUi } from './ui'
@@ -30,8 +31,8 @@ function CreatorSign({ until, short }: { until: number; short: boolean }) {
   const roomy = useMediaQuery('(min-width: 900px)') && !short
   const left = t.creator.left(Math.max(1, Math.ceil((until - useNow()) / 60_000)))
   return (
-    <Link to={pathOf('creator')} className={css.creator} aria-label={`${t.creator.on}, ${left}`} title={t.creator.on}>
-      <Icon name="creator" size={18} />
+    <Link to={pathOf(hasExtras() ? 'creator' : 'security')} className={css.creator} aria-label={`${t.creator.on}, ${left}`} title={t.creator.on}>
+      <Icon name={hasExtras() ? 'creator' : 'lock'} size={18} />
       {roomy && t.creator.on}
       <small aria-hidden="true">{left}</small>
     </Link>

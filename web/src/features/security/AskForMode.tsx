@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { hasExtras } from '../../app/extras'
 import { Dialog } from '../../design/controls'
 import { useT } from '../../i18n'
 import { useCreatorUntil } from '../../state/creator'
@@ -24,7 +25,7 @@ export function AskForMode({
     if (open && on) onReady()
   }, [open, on, onReady])
   return (
-    <Dialog open={open && !on} onClose={onClose} title={t.creator.on}>
+    <Dialog open={open && !on} onClose={onClose} title={hasExtras() ? t.creator.on : t.creator.turnOn}>
       <div className={css.dialog}>
         <p>{text ?? t.security.more}</p>
         <TurnOn focus />

@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
+import { createBrowserRouter, Navigate, Outlet, redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
 import { CommandCenter } from '../features/command-center/CommandCenter'
 import { ComputerPage } from '../features/computer/Computer'
 import { Conversations } from '../features/conversations/Conversations'
@@ -25,14 +25,19 @@ import { TasksPage } from '../features/tasks/Tasks'
 import { Voice } from '../features/voice/Voice'
 import { Crashed } from './Crashed'
 import { pathOf } from './destinations'
+import { hasExtras } from './extras'
 import { Shell } from './Shell'
 
 /** Where documents used to be. Links to them may still be in bookmarks. */
 function moved({ request }: LoaderFunctionArgs) {
+  if (!hasExtras()) return redirect('/')
   const search = new URL(request.url).searchParams
   const id = search.get('d')
   return redirect(id ? sourcePath(id, { p: Number(search.get('p')) || null }) : pathOf('learning'))
 }
+
+/** Pages that are not in every Zehn. */
+const Extras = () => (hasExtras() ? <Outlet /> : <Navigate to="/" replace />)
 
 export const routes: RouteObject[] = [
   {
@@ -47,33 +52,38 @@ export const routes: RouteObject[] = [
       { path: pathOf('tasks'), element: <TasksPage /> },
       { path: pathOf('memory'), element: <MemoryPage /> },
       {
-        path: pathOf('skills'),
-        children: [
-          { index: true, element: <SkillsPage /> },
-          { path: 'new', element: <SkillEditor /> },
-          { path: ':id', element: <SkillPage /> },
-          { path: ':id/edit', element: <SkillEditor /> },
-        ],
-      },
-      {
-        path: pathOf('learning'),
-        element: <Learning />,
+        element: <Extras />,
         children: [
           {
-            element: <Frame />,
+            path: pathOf('skills'),
             children: [
-              { index: true, element: <Library /> },
-              { path: 'known', element: <Known /> },
-              { path: 'tests', element: <Tests /> },
+              { index: true, element: <SkillsPage /> },
+              { path: 'new', element: <SkillEditor /> },
+              { path: ':id', element: <SkillPage /> },
+              { path: ':id/edit', element: <SkillEditor /> },
             ],
           },
-          { path: 'sources/:id', element: <SourcePage /> },
-          { path: 'tests/:id', element: <TestPage /> },
+          {
+            path: pathOf('learning'),
+            element: <Learning />,
+            children: [
+              {
+                element: <Frame />,
+                children: [
+                  { index: true, element: <Library /> },
+                  { path: 'known', element: <Known /> },
+                  { path: 'tests', element: <Tests /> },
+                ],
+              },
+              { path: 'sources/:id', element: <SourcePage /> },
+              { path: 'tests/:id', element: <TestPage /> },
+            ],
+          },
+          { path: 'knowledge', loader: moved, HydrateFallback: () => null },
+          { path: pathOf('creator'), element: <CreatorPage /> },
+          { path: `${pathOf('creator')}/code/:id`, element: <ChangePage /> },
         ],
       },
-      { path: 'knowledge', loader: moved, HydrateFallback: () => null },
-      { path: pathOf('creator'), element: <CreatorPage /> },
-      { path: `${pathOf('creator')}/code/:id`, element: <ChangePage /> },
       { path: pathOf('security'), element: <SecurityPage /> },
       { path: pathOf('computer'), element: <ComputerPage /> },
       { path: pathOf('spatial'), element: <SpatialPage /> },
