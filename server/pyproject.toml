@@ -1,0 +1,75 @@
+[project]
+name = "zehn"
+version = "0.2.0"
+description = "Local backend for Zehn, a personal AI workstation"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.168",
+  "faster-whisper>=1.2",
+  "httpx>=0.29",
+  "numpy>=2.5",
+  "pillow>=13",
+  "pydantic>=2.14",
+  "pypdf[crypto]>=7.4",
+  "python-dotenv>=1.2",
+  "python-xlib>=0.33",
+  "uvicorn>=0.58",
+  "yt-dlp>=2026.12",
+  "yt-dlp-ejs>=0.9",
+]
+
+[project.scripts]
+zehn = "zehn.__main__:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17",
+    "types-python-xlib>=0.33.0.20261206",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zehn"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["error"]
+markers = ["live: talks to real models. Run with `uv run pytest -m live`."]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 118
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ASYNC", "B", "E", "F", "I", "PTH", "RUF", "S", "SIM", "UP"]
+# The interface's own texts use letters such as ʻ on purpose.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = "faster_whisper.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# It runs with the Python of the system, whose libraries are not here.
+module = "zehn.desktop.tree_helper"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "gi.*"
+ignore_missing_imports = true

@@ -1,0 +1,139 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--graphite-4) transparent;
+}
+html {
+  background: var(--void);
+  color: var(--ink);
+  font: 400 var(--text-m) / 1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body,
+#root {
+  min-height: 100dvh;
+}
+body {
+  overflow: hidden;
+}
+h1,
+h2,
+h3 {
+  font-weight: 480;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+/* No specificity, so a component can show focus in its own way. */
+:where(:focus-visible) {
+  outline: 2px solid var(--light-ink);
+  outline-offset: 2px;
+}
+h1:focus {
+  outline: none;
+}
+::selection {
+  background: color-mix(in oklab, var(--light) 45%, transparent);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+code,
+pre {
+  font-family: var(--font-reading);
+  font-stretch: 75%;
+}
+.reading {
+  font-family: var(--font-reading);
+  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+  /* A full mono space would tear a number from its unit. */
+  word-spacing: -0.38em;
+}
+
+/* Glass: dark, thick, lit from above. The edge is brighter where light lands. */
+/* No specificity, so a component can place its own glass. */
+:where(.glass) {
+  position: relative;
+}
+.glass {
+  background:
+    linear-gradient(180deg, rgb(214 226 255 / 0.05), rgb(214 226 255 / 0.012) 38%, transparent),
+    var(--glass);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow:
+    0 28px 60px -28px rgb(0 0 0 / 0.85),
+    0 2px 8px rgb(0 0 0 / 0.3);
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    176deg,
+    rgb(220 230 255 / 0.3),
+    rgb(220 230 255 / 0.08) 28%,
+    rgb(220 230 255 / 0.045) 70%,
+    rgb(220 230 255 / 0.1)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* Blur is the most expensive effect on an integrated GPU. */
+:root[data-tier='low'] .glass,
+:root[data-contrast='high'] .glass {
+  backdrop-filter: none;
+  background: var(--glass-solid);
+}
+/* In a browser that cannot blur, what lies behind would be readable through it. */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: var(--glass-solid);
+  }
+}
+:root[data-contrast='high'] .glass::before {
+  background: var(--hairline);
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}

@@ -1,0 +1,106 @@
+.sky svg {
+  display: block;
+  width: 100%;
+  /* Below the list, the column is much wider than the map needs. */
+  max-width: 460px;
+  margin-inline: auto;
+  overflow: visible;
+}
+.lines {
+  fill: none;
+  stroke: rgb(196 210 255 / 0.13);
+  stroke-width: 1;
+}
+.lines [data-last] {
+  stroke: rgb(196 210 255 / 0.3);
+}
+.name {
+  fill: var(--ink-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+.name:hover {
+  fill: var(--ink);
+}
+.name[data-empty] {
+  fill: var(--ink-3);
+  pointer-events: none;
+}
+.age {
+  fill: var(--ink-3);
+  font-size: 11.5px;
+}
+.now {
+  fill: var(--ink-2);
+  transition: fill var(--medium);
+}
+.now[data-lit] {
+  fill: var(--light-ink);
+}
+.ray {
+  fill: none;
+  stroke: var(--light-ink);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  opacity: 0.75;
+  animation: reach 500ms var(--ease);
+}
+@keyframes reach {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.star {
+  fill: var(--ink);
+  stroke: none;
+  cursor: pointer;
+  transition: opacity var(--medium);
+}
+.star[data-local] {
+  fill: var(--void);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.star[data-suggested] {
+  fill: var(--void);
+  stroke: var(--light-ink);
+  stroke-width: 1.4;
+}
+.star[data-paused] {
+  opacity: 0.45;
+}
+.star[data-faint] {
+  opacity: 0.16;
+}
+.star[data-lit]:not([data-local]) {
+  fill: var(--light-ink);
+}
+.star[data-lit][data-local] {
+  stroke: var(--light-ink);
+}
+.star .near {
+  fill: transparent;
+  stroke: none;
+}
+.star[data-open] .near {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+.markIcon {
+  flex: none;
+}
+.markIcon .star {
+  cursor: inherit;
+}
+
+.sky figcaption {
+  min-height: 4.6em;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.sky figcaption[data-said] {
+  color: var(--ink);
+}

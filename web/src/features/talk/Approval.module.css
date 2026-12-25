@@ -1,0 +1,108 @@
+/* The one place where an answer waits for the user. It carries the core's light, and nothing else on the page does. */
+.approval {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 6px 0 10px;
+  padding: 18px 20px 20px;
+  border-radius: var(--r-l);
+  background: var(--graphite-2);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--light-ink) 45%, transparent),
+    0 0 40px -12px var(--light);
+}
+.approval h3 {
+  font-size: var(--text-l);
+  font-weight: 420;
+}
+.approval h3 em {
+  font-style: normal;
+  font-weight: 560;
+}
+.reason {
+  max-width: 64ch;
+  color: var(--ink-2);
+}
+.warning {
+  color: var(--warn);
+}
+.program {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.picture {
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  object-position: left;
+  border-radius: var(--r-s);
+}
+.exact,
+.paths,
+.lines {
+  max-height: 300px;
+  padding: 12px 14px;
+  overflow: auto;
+  border-radius: var(--r-s);
+  background: var(--well);
+  font-family: var(--font-reading);
+  font-size: var(--text-s);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.lines {
+  white-space: pre-wrap;
+}
+.lines span {
+  display: block;
+  color: var(--ink-3);
+}
+.lines span[data-kind='new'] {
+  color: var(--ink);
+}
+.lines span[data-kind='gone'] {
+  color: var(--warn);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--warn) 45%, transparent);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choices button[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+/* What "always" would cover, before it holds. */
+.forGood {
+  display: grid;
+  gap: 12px;
+}
+.forGood > p:first-child {
+  font-weight: 480;
+}
+.forGood ul {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  list-style: none;
+}
+.forGood li {
+  display: grid;
+  gap: 2px;
+}
+.forGood strong {
+  font-weight: 480;
+}
+.forGood small {
+  max-width: 64ch;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}

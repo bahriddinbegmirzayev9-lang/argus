@@ -1,0 +1,87 @@
+/* A logbook as in a conversation: one line, and a mark for each task. */
+.tasks {
+  display: grid;
+}
+.task {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  justify-items: start;
+  padding: 0 0 40px 34px;
+}
+.task::before {
+  content: '';
+  position: absolute;
+  top: 0.8em;
+  bottom: -0.8em;
+  left: 5px;
+  width: 1px;
+  background: rgb(196 210 255 / 0.26);
+}
+.task:last-child::before {
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+.mark {
+  position: absolute;
+  top: 0.62em;
+  left: 1px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+.task[data-status='stopped'] .mark {
+  background: linear-gradient(90deg, var(--ink-2) 50%, var(--void) 50%);
+}
+.task[data-status='failed'] .mark {
+  border-color: var(--warn);
+  background: var(--warn);
+}
+.task[data-status='running'] .mark {
+  border-color: var(--light-ink);
+  background: var(--light-ink);
+  box-shadow:
+    0 0 14px 2px var(--light),
+    0 0 0 4px var(--light-soft);
+}
+.head h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--text-l);
+  font-weight: 460;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.head a {
+  text-decoration: none;
+}
+.head a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.2em;
+}
+.current {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--light-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.current span {
+  color: var(--ink-2);
+}
+.changes {
+  display: grid;
+  gap: 3px;
+  padding: 10px 14px;
+  border-radius: var(--r-m);
+  background: var(--well);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.changes span {
+  color: var(--ink-3);
+}

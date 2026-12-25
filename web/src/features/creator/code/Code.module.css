@@ -1,0 +1,234 @@
+.wish {
+  margin-top: 18px;
+}
+.wish p {
+  margin-top: 10px;
+}
+.missing {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.part {
+  margin-top: 24px;
+}
+.part h3 {
+  margin-bottom: 6px;
+  font-size: var(--text-m);
+}
+.part > p {
+  margin-bottom: 8px;
+}
+.rows > li,
+.versions > li {
+  display: grid;
+  gap: 4px 16px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+.rows > li {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.versions > li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.rows > li:first-child,
+.versions > li:first-child {
+  border-top: 0;
+}
+.rows > li > div,
+.versions > li > div {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+.rows a,
+.versions a {
+  /* A long wish is shown in full on its own page. */
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.24em;
+}
+.rows a:hover,
+.versions a:hover {
+  text-decoration-color: var(--ink-3);
+}
+.rows small,
+.versions small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.versions strong {
+  font-weight: 480;
+}
+.versions span {
+  color: var(--ink-2);
+}
+
+/* Written, tested, in use, small. */
+.way {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 9px;
+  margin-top: 8px;
+}
+.way i {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border: 1.25px solid var(--ink-3);
+  border-radius: 50%;
+}
+.way i[data-done] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.way i + i::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 8px;
+  height: 1px;
+  translate: 0 -0.5px;
+  background: var(--hairline-strong);
+}
+.way i[data-done] + i[data-done]::before {
+  background: var(--ink-2);
+}
+
+/* The page of a change. */
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.trouble {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 20px 24px;
+  border-radius: var(--r-l);
+}
+.trouble h2 {
+  font-size: var(--text-l);
+}
+.trouble p {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+.trouble pre {
+  width: 100%;
+}
+.output {
+  max-height: 260px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  overflow: auto;
+  border-radius: var(--r-s);
+  background: var(--well);
+  font-family: var(--font-reading);
+  font-size: var(--text-s);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.lines {
+  max-height: min(70dvh, 640px);
+  margin-top: 6px;
+}
+
+/* A file that has not been looked at is hollow. */
+.files,
+.checks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.files {
+  margin-top: 12px;
+}
+.files > li,
+.checks > li {
+  position: relative;
+  padding: 10px 0 10px 24px;
+}
+.files > li {
+  border-top: 1px solid var(--hairline);
+}
+.files > li::before,
+.checks > li::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+.files > li[data-seen]::before,
+.checks > li[data-outcome='passed']::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.checks > li[data-outcome='failed']::before {
+  border-color: var(--warn);
+}
+.files > li > button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.files > li > button svg {
+  align-self: center;
+  color: var(--ink-3);
+  transition: rotate var(--fast) var(--ease);
+}
+.files > li > button[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+.files code {
+  font-family: var(--font-reading);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.files > li > button > span {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.files small,
+.checks small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.checks strong {
+  font-weight: 480;
+}
+.look {
+  display: flex;
+  gap: 8px;
+  max-width: 68ch;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.look svg {
+  flex: none;
+  margin-top: 0.16em;
+  color: var(--warn);
+}

@@ -1,0 +1,58 @@
+.section {
+  scroll-margin-top: 76px;
+}
+.backups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--hairline);
+}
+.backups li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px;
+  align-items: center;
+  padding: 7px 0;
+}
+.backups strong {
+  font-weight: 400;
+}
+.backups small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.backups small:last-child {
+  display: block;
+}
+.backups code {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.export {
+  padding-bottom: 0;
+}
+.export a {
+  justify-self: start;
+}
+.mode {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 14px 16px;
+  border-radius: var(--r-m);
+  background: var(--well);
+}
+@media (max-width: 760px) {
+  .backups li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .backups li > div {
+    grid-column: 1 / -1;
+  }
+  .backups li > button:nth-of-type(1) {
+    justify-self: start;
+    margin-left: -14px;
+  }
+}

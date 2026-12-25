@@ -1,0 +1,51 @@
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 4px 0 4px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.lines {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  height: 22px;
+}
+.lines i {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ink-3);
+  transform: scaleY(0.14);
+}
+.lines[data-on] i {
+  background: var(--light-ink);
+}
+.strip p {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  font-size: var(--text-s);
+}
+.strip p > span {
+  flex: none;
+  max-width: 100%;
+  color: var(--light-ink);
+}
+.strip q {
+  overflow: hidden;
+  color: var(--ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  quotes: none;
+}
+@container composer (max-width: 460px) {
+  .strip p {
+    display: grid;
+    gap: 0;
+  }
+}

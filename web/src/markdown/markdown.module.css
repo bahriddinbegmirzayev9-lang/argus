@@ -1,0 +1,308 @@
+.markdown {
+  font-size: 1rem;
+  line-height: 1.66;
+  overflow-wrap: anywhere;
+}
+.markdown > * + *,
+.markdown li > * + *,
+.markdown blockquote > * + * {
+  margin-top: 0.8em;
+}
+.markdown :is(h3, h4, h5, h6) {
+  margin-top: 1.7em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.markdown > :is(h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+.markdown :is(h3, h4, h5, h6) + * {
+  margin-top: 0.55em;
+}
+.markdown [data-level='1'] {
+  font-size: 1.375rem;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+}
+.markdown [data-level='2'] {
+  font-size: 1.1875rem;
+}
+.markdown [data-level='3'],
+.markdown [data-level='4'] {
+  font-size: 1rem;
+}
+.markdown [data-level='4'] {
+  color: var(--ink-2);
+}
+.markdown strong {
+  font-weight: 620;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.55em;
+}
+.markdown ul {
+  list-style: disc;
+}
+.markdown ul ul {
+  list-style: circle;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li {
+  padding-left: 0.2em;
+}
+.markdown li + li {
+  margin-top: 0.3em;
+}
+.markdown [data-loose] > li + li {
+  margin-top: 0.8em;
+}
+.markdown li > :is(ul, ol) {
+  margin-top: 0.3em;
+}
+.markdown li::marker {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.markdown li[data-task] {
+  list-style: none;
+}
+/* Hollow is open, solid is done: the same point as in the icons. */
+.task {
+  float: left;
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0.55em 0 0 -1.32em;
+  border: 1.4px solid var(--ink-3);
+  border-radius: 50%;
+}
+.task[data-done='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.markdown blockquote {
+  padding-left: 1.1em;
+  border-left: 2px solid var(--hairline-strong);
+  color: var(--ink-2);
+}
+.markdown hr {
+  margin-block: 1.8em;
+  border: 0;
+  border-top: 1px solid var(--hairline-strong);
+}
+.markdown a {
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.22em;
+}
+.markdown a:hover {
+  text-decoration-color: currentColor;
+}
+.markdown sup,
+.markdown sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+.markdown kbd {
+  padding: 0.1em 0.42em;
+  border-radius: 5px;
+  background: var(--graphite-3);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  font: inherit;
+  font-size: 0.86em;
+}
+.markdown mark {
+  border-radius: 3px;
+  background: rgb(214 226 255 / 0.18);
+  color: inherit;
+}
+.raw {
+  color: var(--ink-3);
+}
+.picture {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  vertical-align: -0.2em;
+}
+.note {
+  display: flex;
+  gap: 0.6em;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.inline {
+  padding: 0.16em 0.4em;
+  border-radius: 6px;
+  background: var(--graphite-3);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: 0.84em;
+}
+
+.table {
+  overflow-x: auto;
+  border-radius: var(--r-s);
+}
+.table table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.table :is(th, td) {
+  min-width: 5em;
+  max-width: 34em;
+  padding: 0.6em 1.4em 0.6em 0;
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  border-bottom: 1px solid var(--hairline-strong);
+  color: var(--ink-2);
+  font-weight: 520;
+}
+.table tr + tr td {
+  border-top: 1px solid var(--hairline);
+}
+
+.code {
+  overflow: hidden;
+  border-radius: var(--r-m);
+  background: var(--graphite-1);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.code figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 0 16px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.code figcaption button {
+  scale: 0.86;
+}
+.code pre {
+  overflow-x: auto;
+  padding: 4px 16px 16px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 4;
+  overflow-wrap: normal;
+}
+.code pre:focus-visible {
+  outline-offset: -3px;
+}
+/* Tinted graphite: enough to tell parts of code apart, without competing with the light. */
+.code :global(:is(.hljs-comment, .hljs-quote)) {
+  color: #7f889b;
+  font-style: italic;
+}
+.code :global(:is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type, .hljs-doctag, .hljs-section)) {
+  color: #b7c3f5;
+}
+.code :global(:is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-tag)) {
+  color: #bcd9bd;
+}
+.code :global(:is(.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-meta, .hljs-link)) {
+  color: #e6c9a2;
+}
+.code :global(:is(.hljs-title, .hljs-name, .hljs-selector-id, .hljs-selector-class)) {
+  color: #f2f5fc;
+  font-weight: 600;
+}
+.code :global(:is(.hljs-attr, .hljs-attribute, .hljs-built_in, .hljs-variable, .hljs-template-variable)) {
+  color: #a9d6df;
+}
+.code :global(.hljs-deletion) {
+  color: #eeb4ae;
+}
+.code :global(.hljs-emphasis) {
+  font-style: italic;
+}
+.code :global(.hljs-strong) {
+  font-weight: 700;
+}
+
+.formula[data-source] {
+  color: var(--ink-2);
+  font-family: var(--font-reading);
+  font-size: 0.84em;
+  font-stretch: 75%;
+  white-space: pre-wrap;
+}
+/* A formula and the mark after it. Only one that is wider than the text is divided. */
+.kept {
+  display: inline-block;
+  max-width: 100%;
+}
+.formula[data-display] {
+  display: block;
+  overflow: auto hidden;
+  padding-block: 0.4em;
+}
+.markdown > .formula[data-display] {
+  margin-block: 1em;
+}
+.formula :global(.katex) {
+  font-size: 1.12em;
+}
+.formula :global(.katex-display) {
+  margin: 0;
+  text-align: left;
+}
+.formula :global(.katex-display > .katex) {
+  text-align: left;
+}
+
+/* New words arrive as light and cool into ink. */
+.fresh {
+  animation: cool 620ms var(--ease);
+}
+@keyframes cool {
+  from {
+    color: transparent;
+  }
+  30% {
+    color: var(--light-ink);
+  }
+}
+.point {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.2em;
+  border-radius: 50%;
+  background: var(--light-ink);
+  box-shadow: 0 0 0.9em 0.1em var(--light);
+  vertical-align: 0.06em;
+}
+:root[data-motion='reduced'] .fresh {
+  animation: none;
+}
+
+/* The number of a source, raised like a footnote. */
+.cite {
+  display: inline-block;
+  min-width: 1.5em;
+  margin: 0 1px 0 3px;
+  padding: 0 0.36em;
+  border: 0;
+  border-radius: 5px;
+  background: rgb(214 226 255 / 0.1);
+  color: var(--ink-2);
+  font: 500 0.6875rem / 1.5 var(--font-reading);
+  text-align: center;
+  vertical-align: 0.32em;
+  transition:
+    background-color var(--fast),
+    color var(--fast);
+}
+.cite:hover,
+.cite[aria-expanded='true'] {
+  background: rgb(214 226 255 / 0.2);
+  color: var(--ink);
+}

@@ -1,0 +1,223 @@
+.picture {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  /* The drawing takes its colour from here. */
+  color: var(--light-ink);
+}
+.picture video,
+.picture canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.picture video {
+  object-fit: cover;
+  scale: -1 1;
+  opacity: 0.72;
+}
+.picture:not([data-on='true']) video {
+  display: none;
+}
+.picture p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--ink-3);
+}
+.missing {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 18px;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.missing h3 {
+  font-size: inherit;
+}
+.missing p {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin: 14px 0 10px;
+}
+.line p {
+  color: var(--ink-2);
+}
+.later {
+  margin-top: 8px;
+}
+.device {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.pad {
+  position: relative;
+  height: 210px;
+  margin-bottom: 10px;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.pad > * {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.pad > i {
+  width: 74px;
+  height: 74px;
+  border: 1.5px dashed var(--ink-3);
+}
+.pad > i[data-lit] {
+  border: 1.5px solid var(--light-ink);
+}
+.pad > button {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid var(--light-ink);
+  background: var(--graphite-3);
+  cursor: grab;
+  /* A finger on a screen would scroll the page instead. */
+  touch-action: none;
+}
+.pad > button[data-carried] {
+  background: var(--light-ink);
+  cursor: grabbing;
+}
+.signs {
+  container-type: inline-size;
+  display: grid;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.signs li {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) minmax(0, 11.5rem);
+  gap: 6px 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+.signs li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.signs h3 {
+  font-size: inherit;
+}
+.signs i {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+.signs i[data-lit] {
+  border-color: var(--light-ink);
+  background: var(--light-ink);
+}
+@container (max-width: 470px) {
+  .signs li {
+    grid-template-columns: 9px minmax(0, 1fr);
+  }
+  .signs li > :last-child {
+    grid-column: 2;
+  }
+}
+.calibration {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(5 6 9 / 0.94);
+  color: var(--ink);
+}
+.calibration > div {
+  display: grid;
+  gap: 14px;
+  place-items: center;
+  align-content: center;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+.calibration h2 {
+  max-width: 26ch;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+.calibration p {
+  max-width: 46ch;
+  color: var(--ink-2);
+}
+.calibration > i {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--light-ink) 6px, transparent 7px),
+    conic-gradient(var(--light-ink) calc(var(--part) * 1turn), var(--graphite-4) 0);
+  mask: radial-gradient(circle, #000 9px, transparent 10px 23px, #000 24px);
+}
+.kept {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 14px;
+}
+.gaze {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 6px 0 14px;
+}
+.gaze > span {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 58px;
+  border-radius: var(--r-s);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+/* Hollow while the user looks elsewhere. */
+.gaze i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  transition:
+    left 260ms linear,
+    top 260ms linear;
+}
+.gaze i[data-here] {
+  border-color: var(--light);
+  background: var(--light);
+}
+.gaze p {
+  margin: 0;
+  color: var(--ink-2);
+}

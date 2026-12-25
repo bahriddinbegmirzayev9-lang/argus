@@ -1,0 +1,66 @@
+.scale {
+  --inset: 5px;
+  display: grid;
+  padding-inline: var(--inset);
+}
+/* Where Zehn learned something. A hollow point still waits for the user. */
+.marks {
+  position: relative;
+  height: 12px;
+}
+.marks i {
+  position: absolute;
+  top: 1px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.marks i[data-waiting] {
+  border: 1.4px solid var(--ink-2);
+  background: var(--graphite-1);
+}
+.bar {
+  position: relative;
+  /* Easy to hit, though the strip itself is thin. */
+  padding-block: 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: none;
+}
+.bar > span:first-child {
+  height: 10px;
+  border-radius: 5px;
+}
+/* Where the text is open now. */
+.hand {
+  position: absolute;
+  inset-block: 3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--light-ink);
+  box-shadow: 0 0 0 2.5px var(--graphite-1);
+  transition: left var(--fast) linear;
+}
+.ticks {
+  position: relative;
+  height: 24px;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+.ticks span {
+  position: absolute;
+  top: 7px;
+  translate: -50% 0;
+}
+.ticks span::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  width: 1px;
+  height: 5px;
+  background: var(--hairline-strong);
+}

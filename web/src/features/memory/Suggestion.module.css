@@ -1,0 +1,35 @@
+.suggestion {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 640px;
+  overflow-wrap: anywhere;
+}
+.suggestion + .suggestion {
+  margin-top: 12px;
+}
+.suggestion small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.suggestion [role='alert'] {
+  color: var(--warn);
+  font-size: var(--text-s);
+}
+.suggestion > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+@media (max-width: 480px) {
+  .suggestion > div {
+    gap: 0;
+  }
+  .suggestion button + button {
+    padding-inline: 11px;
+  }
+  .suggestion button + button svg {
+    display: none;
+  }
+}

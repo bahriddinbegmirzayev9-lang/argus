@@ -1,0 +1,119 @@
+.given {
+  display: grid;
+  gap: 10px;
+  margin: 2px 0 6px 3px;
+  padding: 2px 0 2px 18px;
+  border-left: 1px solid var(--hairline-strong);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.given ul {
+  display: grid;
+  gap: 5px;
+}
+.given li {
+  overflow-wrap: anywhere;
+}
+.given a {
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.given a:hover {
+  color: var(--ink);
+}
+.given li :global(.reading) {
+  display: inline-block;
+  min-width: 1.9em;
+  color: var(--ink-3);
+}
+.given small {
+  margin-left: 8px;
+  color: var(--ink-3);
+  font-size: inherit;
+}
+.given p {
+  max-width: 62ch;
+}
+
+.source {
+  width: min(440px, calc(100vw - 20px));
+  max-width: none;
+  padding: 16px 18px 18px;
+  overflow-wrap: anywhere;
+}
+.source a {
+  font-weight: 500;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.source small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.source small:empty {
+  display: none;
+}
+.source > strong {
+  display: block;
+  margin-top: 12px;
+  font-weight: 400;
+}
+.source > div {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.source :is([role='heading'], strong) {
+  font-size: inherit;
+}
+
+/* On the line of the conversation, with a lit mark. It is open while something is asked. */
+.learned {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 18px;
+}
+.learned > span {
+  top: 6px;
+  background: var(--light-ink);
+}
+.learned > span[data-asks] {
+  border: 1.5px solid var(--light-ink);
+  background: var(--void);
+}
+.learned h3 {
+  color: var(--ink-2);
+  font-size: var(--text-m);
+}
+.remembered {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.remembered p {
+  display: inline;
+}
+/* In the line of the text, without pushing its lines apart. */
+.remembered button {
+  margin-block: -8px;
+}
+.remembered a {
+  color: var(--ink);
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.remembered small,
+.remembered [role='alert'] {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-size: inherit;
+}
+.remembered [role='alert'] {
+  color: var(--warn);
+}

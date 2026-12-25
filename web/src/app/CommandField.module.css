@@ -1,0 +1,50 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 10px 0 20px;
+  color: var(--ink-3);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+.field input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+.list {
+  max-height: min(344px, 42dvh);
+  overflow: auto;
+  padding: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 6px 12px;
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.option[aria-selected='true'] {
+  background: rgb(200 214 255 / 0.085);
+  color: var(--ink);
+}
+.option[aria-selected='true'] :global(.dot) {
+  color: var(--light-ink);
+}
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

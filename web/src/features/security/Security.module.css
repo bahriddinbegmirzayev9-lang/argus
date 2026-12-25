@@ -1,0 +1,274 @@
+.level {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+.level h3 {
+  font-size: inherit;
+}
+.level p {
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+/* What is allowed for good: a part of the choice above it, so it is a little further in. */
+.forGood {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 16px 18px;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.forGood h4 {
+  font-size: inherit;
+}
+.forGood ul {
+  display: grid;
+  list-style: none;
+}
+.forGood li {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+.forGood li:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.forGood li > div {
+  display: grid;
+  gap: 2px;
+}
+.forGood strong {
+  font-weight: 480;
+}
+.forGood small {
+  max-width: 58ch;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.more {
+  display: flex;
+  gap: 10px;
+  max-width: 64ch;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.more svg {
+  flex: none;
+  margin-top: 0.12em;
+}
+
+.folders {
+  display: grid;
+  margin: 10px 0 16px;
+}
+.folders li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+.folders li:first-child {
+  border-top: 0;
+}
+.folders li > div:first-child {
+  display: grid;
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.folders strong {
+  font-weight: 480;
+}
+.folders small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.path {
+  font-family: var(--font-reading);
+  font-size: var(--text-xs) !important;
+  overflow-wrap: anywhere;
+}
+.rights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tools {
+  display: grid;
+  /* Two columns where there is room, so that seventeen of them stay in view. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0 32px;
+  margin-top: 8px;
+}
+.tools li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  border-top: 1px solid var(--hairline);
+}
+.tools li > span {
+  display: grid;
+}
+.tools select {
+  flex: none;
+  width: 140px;
+}
+.rights select {
+  width: auto;
+  max-width: 100%;
+}
+.main h2 {
+  font-size: var(--text-l);
+}
+.tools li[data-missing] > span {
+  color: var(--ink-3);
+}
+.tools small {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.everything {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+/* The same line with marks as in a conversation. */
+.history {
+  --mark: 3px;
+  --indent: 22px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 12px 0 0;
+  padding-left: var(--indent);
+}
+.history + button {
+  margin-top: 14px;
+}
+.history small,
+.history small a {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 22px 24px;
+}
+.dialog h3 {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-weight: 420;
+}
+.chooser {
+  display: grid;
+  gap: 8px;
+}
+.chooser ul {
+  max-height: 34dvh;
+  overflow: auto;
+  border-radius: var(--r-m);
+  background: var(--well);
+}
+.chooser button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.chooser button:hover {
+  background: rgb(214 226 255 / 0.07);
+}
+.chooser svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.up {
+  rotate: -90deg;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* Full control: what is done without asking, what is asked, and what stays closed. */
+.howFull {
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+.parts {
+  display: grid;
+  margin: 14px 0;
+}
+.parts > div {
+  display: grid;
+  gap: 2px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+.parts > div:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.parts dt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.parts dt > i {
+  width: 13px;
+  height: 13px;
+}
+.parts dt > svg {
+  width: 17px;
+  height: 17px;
+  margin: 0 -2px;
+}
+.parts dd {
+  max-width: 62ch;
+  padding-left: 25px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.leaves {
+  max-width: 64ch;
+  margin-bottom: 16px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}

@@ -1,0 +1,30 @@
+{
+  "same": [
+    ["oʻzbek", "o'zbek", "o‘zbek", "ozbek", "O`ZBEK", "ўзбек"],
+    ["Baxtiyor", "Bahtiyor", "Бахтиёр", "Баҳтиёр"],
+    ["dunyo", "дунё"],
+    ["siyosat", "сиёсат"],
+    ["yordam", "ёрдам"],
+    ["ёжик", "ежик"],
+    ["отчёт", "отчет"],
+    ["yetti", "етти"],
+    ["choʻl", "чўл"],
+    ["shahar", "шаҳар", "ШАҲАР"],
+    ["сеть", "сет"],
+    ["café", "cafe"]
+  ],
+  "simple": {
+    "Oʻqituvchi": "oqituvchi",
+    "Ўқитувчи": "oqituvchi",
+    "Елена Ёлкина": "yelena yelkina",
+    "объявление": "obyavleniye",
+    "Цирк и акция": "sirk i aksiya",
+    "позиция": "pozitsiya",
+    "дарё": "darye",
+    "daryo": "darye",
+    "съезд": "syezd",
+    "яхши": "yahshi",
+    "Straße": "strasse",
+    "İstanbul": "istanbul"
+  }
+}

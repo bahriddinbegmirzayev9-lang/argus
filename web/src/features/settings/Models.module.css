@@ -1,0 +1,73 @@
+.provider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Lit means connected. */
+.provider::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1.4px solid var(--ink-3);
+  border-radius: 50%;
+}
+.provider[data-ok]::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.provider + p {
+  padding-left: 18px;
+}
+.key {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.key h3 {
+  color: var(--ink);
+  font-size: var(--text-m);
+}
+.key ol {
+  display: grid;
+  gap: 6px;
+  max-width: 68ch;
+  padding-left: 1.5em;
+  list-style: decimal;
+}
+.key p {
+  max-width: 68ch;
+}
+.key ol code {
+  display: table;
+  margin-top: 6px;
+}
+.key a {
+  justify-self: start;
+  color: var(--ink);
+  text-underline-offset: 0.24em;
+}
+.key code,
+.exposed code {
+  padding: 0.2em 0.5em;
+  border-radius: 6px;
+  background: var(--graphite-3);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.exposed {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 18px;
+  color: var(--warn);
+  font-size: var(--text-s);
+}
+.exposed p {
+  display: flex;
+  gap: 10px;
+}

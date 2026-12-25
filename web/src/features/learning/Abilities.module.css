@@ -1,0 +1,83 @@
+/* A solid point stands for what works here, a hollow one for what is missing. */
+.abilities {
+  display: grid;
+}
+.abilities li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--hairline);
+}
+.abilities li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.abilities li:last-child {
+  padding-bottom: 0;
+}
+.abilities li::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1.25px solid var(--ink-3);
+  border-radius: 50%;
+  translate: 0 -1px;
+}
+.abilities li[data-ready]::before {
+  background: var(--ink-3);
+}
+.abilities li > div {
+  flex: 1;
+  min-width: 0;
+}
+.abilities small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.abilities button {
+  margin: 10px 0 2px;
+}
+.speech {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+.speech > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.speech dd {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.speech select {
+  width: 100%;
+}
+.fetching {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3rem auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+.fetching > :nth-child(2) {
+  text-align: right;
+}
+.abilities .fetching button {
+  margin: 0;
+}
+.abilities .failed,
+.failed {
+  color: var(--warn);
+  font-size: var(--text-s);
+}

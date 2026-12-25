@@ -1,0 +1,314 @@
+.main,
+.aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.quiet {
+  color: var(--ink-3);
+  max-width: 62ch;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bar select {
+  width: auto;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.row {
+  border-top: 1px solid var(--hairline);
+  scroll-margin: 90px 0 24px;
+}
+.row:first-child {
+  border-top: 0;
+}
+.row > button {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  width: 100%;
+  padding: 13px 10px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  text-align: left;
+}
+.row > button:hover {
+  background: rgb(214 226 255 / 0.045);
+}
+.row > button > svg {
+  align-self: start;
+  margin-top: 0.22em;
+}
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.row[data-open] .text {
+  color: var(--ink-3);
+  -webkit-line-clamp: 1;
+}
+.row small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.row time {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 6px 10px 26px 40px;
+}
+.words {
+  display: grid;
+  gap: 6px;
+}
+.words textarea {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+.words label {
+  font-size: var(--text-s);
+}
+.words p {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.words > div {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, max-content);
+  gap: 14px 24px;
+  align-items: center;
+}
+.choices > select {
+  width: auto;
+}
+.choices > :is(select, button) {
+  justify-self: end;
+}
+.choices small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.origin {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.origin q {
+  color: var(--ink-2);
+}
+.origin a {
+  color: var(--ink-2);
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.origin a:hover {
+  color: var(--ink);
+}
+.history h4 {
+  font-size: var(--text-m);
+  font-weight: 480;
+}
+.history li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 6px 0;
+  color: var(--ink-2);
+}
+.history small {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.remove {
+  justify-self: start;
+  margin-left: -16px;
+}
+.remove:hover,
+.danger:hover {
+  color: var(--warn);
+}
+.failed {
+  color: var(--warn);
+  font-size: var(--text-s);
+}
+
+/* Something waits for the user here. */
+.attention {
+  padding: 20px 22px;
+  border-radius: var(--r-l);
+}
+.attention h2 {
+  margin-bottom: 14px;
+  font-size: var(--text-l);
+}
+.suggested,
+.conflicts {
+  display: grid;
+  gap: 20px;
+}
+.suggested li {
+  display: flex;
+  gap: 14px;
+}
+.suggested li > svg {
+  margin-top: 0.24em;
+}
+.conflicts li {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.conflicts li > div {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+}
+.reason {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+
+.trial {
+  display: grid;
+  gap: 14px;
+  color: var(--ink-2);
+}
+.trial ul {
+  display: grid;
+}
+.trial li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 10px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.trial li:first-child {
+  border-top: 0;
+}
+.trial li > svg {
+  margin-top: 0.24em;
+}
+.trial li > :global(.reading) {
+  color: var(--ink-3);
+}
+.trial small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.trial li p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.trial a {
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+
+.policy {
+  display: grid;
+  gap: 20px;
+}
+.policy h3 {
+  margin-bottom: 8px;
+  font-size: var(--text-m);
+}
+.policy p {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.policy p:empty {
+  display: none;
+}
+.switched {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.switched h3 {
+  margin-bottom: 0;
+}
+
+.dialog {
+  display: grid;
+  gap: 20px;
+  padding: 10px 22px 24px;
+}
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.candidates {
+  display: grid;
+  gap: 12px;
+  /* The title above and the buttons below stay in view. */
+  max-height: min(56dvh, 520px);
+  margin-inline: -6px;
+  padding: 4px 6px;
+  overflow: auto;
+}
+.candidates li > div {
+  padding-left: 32px;
+  color: var(--ink-3);
+}
+.candidates small {
+  font-size: var(--text-s);
+}
+
+@media (max-width: 760px) {
+  .editor {
+    padding-left: 10px;
+  }
+  .choices {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .history li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .history li > p {
+    grid-column: 1 / -1;
+  }
+}

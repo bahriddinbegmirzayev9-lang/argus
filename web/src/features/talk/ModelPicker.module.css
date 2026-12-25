@@ -1,0 +1,95 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  white-space: nowrap;
+}
+.button:hover {
+  background: rgb(214 226 255 / 0.06);
+  color: var(--ink);
+}
+.button[data-framed] {
+  border-color: var(--hairline-strong);
+}
+.button[data-gone] {
+  color: var(--warn);
+}
+.button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.button small {
+  color: var(--ink-3);
+  font-size: inherit;
+}
+@media (max-width: 760px) {
+  .button small {
+    display: none;
+  }
+}
+.button > svg:last-child {
+  rotate: 90deg;
+  opacity: 0.7;
+}
+
+/* A narrow panel of the workspace has room for the signs only. The button's label still says the rest. */
+@container composer (max-width: 330px) {
+  .button:not([data-framed]) {
+    gap: 2px;
+    padding: 0 8px;
+  }
+  .button:not([data-framed]) > :is(span, small) {
+    display: none;
+  }
+}
+
+.panel {
+  width: min(380px, calc(100vw - 20px));
+}
+.group {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: var(--text-s);
+}
+.group p {
+  padding: 2px 12px 6px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.group fieldset {
+  margin: 8px 8px 6px;
+}
+.group fieldset label > span {
+  padding-inline: 8px;
+}
+.group > button:last-child {
+  justify-self: start;
+  padding-inline: 12px;
+}
+.choice {
+  justify-content: space-between;
+  color: var(--ink);
+}
+.choice small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}

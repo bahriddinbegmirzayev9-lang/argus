@@ -1,0 +1,226 @@
+.steps,
+.steps ol {
+  display: grid;
+  /* Without this, a long address would push the row out of view instead of ending in dots. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+/* A step is a smaller mark on the same line as the messages. */
+.step,
+.said {
+  position: relative;
+}
+.mark {
+  --size: 7px;
+  position: absolute;
+  top: 12px;
+  left: calc(var(--mark) - var(--indent, 38px) - var(--size) / 2 + 0.5px);
+  width: var(--size);
+  height: var(--size);
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+.step[data-status='waiting'] .mark,
+.step[data-status='refused'] .mark,
+.step[data-status='stopped'] .mark,
+.step[data-undone] .mark,
+.said[data-waiting] .mark {
+  background: var(--void);
+}
+.step[data-status='failed'] .mark {
+  border-color: var(--warn);
+  background: linear-gradient(90deg, var(--warn) 50%, var(--void) 50%);
+}
+.step[data-status='running'] .mark,
+.step[data-status='asking'] .mark {
+  border-color: var(--light-ink);
+  background: var(--light-ink);
+  box-shadow: 0 0 10px 1px var(--light);
+}
+.step[data-status='asking'] .mark {
+  background: var(--void);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.line > button:first-child {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  min-height: 32px;
+  margin-left: -4px;
+  padding: 4px 8px 4px 4px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-align: left;
+}
+.line > button:first-child:not(:disabled):hover {
+  color: var(--ink);
+}
+.name {
+  flex: none;
+}
+.about {
+  overflow: hidden;
+  color: var(--ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.step[data-undone] .about,
+.step[data-undone] .name {
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-3);
+}
+.time {
+  flex: none;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.line > button:not(:first-child) {
+  width: 32px;
+  min-height: 32px;
+  border-radius: 10px;
+}
+.outcome,
+.failed {
+  margin: -2px 0 6px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.step[data-status='failed'] .outcome,
+.failed {
+  color: var(--warn);
+}
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 2px 0 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline-strong);
+  font-size: var(--text-s);
+}
+.details h4 {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  font-weight: 420;
+}
+.details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  overflow-wrap: anywhere;
+}
+.details pre {
+  max-height: 260px;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: var(--r-s);
+  background: var(--well);
+  color: var(--ink-2);
+  font-family: var(--font-reading);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.said p {
+  width: fit-content;
+  max-width: 100%;
+  padding: 7px 14px 8px;
+  border-radius: 14px;
+  background: var(--graphite-2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.said[data-waiting] p {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.said small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+
+.plan h3,
+.changes h3 {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-weight: 420;
+}
+.items {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 10px;
+}
+.items li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--ink-2);
+}
+.items li::before {
+  content: '';
+  position: absolute;
+  top: 0.42em;
+  left: 3px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+.items li[data-state='done']::before {
+  border-color: var(--ink-2);
+  background: var(--ink-2);
+}
+.items li[data-state='doing'] {
+  color: var(--ink);
+}
+.items li[data-state='doing']::before {
+  border-color: var(--light-ink);
+  background: linear-gradient(90deg, var(--light-ink) 50%, transparent 50%);
+  box-shadow: 0 0 10px 1px var(--light);
+}
+.items li[data-state='dropped'] {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+
+.changes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  justify-items: start;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: var(--r-m);
+  background: var(--well);
+  font-size: var(--text-m);
+}
+.changes ul {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.changes li > span:first-child {
+  color: var(--ink-3);
+}
+.changes a {
+  color: var(--ink);
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.22em;
+}
+@media (max-width: 760px) {
+  .mark {
+    left: calc(var(--mark) - var(--indent, 24px) - var(--size) / 2 + 0.5px);
+  }
+}

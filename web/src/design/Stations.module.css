@@ -1,0 +1,77 @@
+/* Stations of one way. The line between them is lit as far as something has come. */
+.stations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 6px 14px;
+}
+.stations li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  justify-items: start;
+  padding: 22px 24px 0 0;
+}
+.stations li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+  background: var(--graphite-1);
+}
+.stations li[data-done]::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.stations li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 0;
+  left: 11px;
+  height: 1px;
+  background: var(--hairline-strong);
+}
+.stations li[data-done]:has(+ [data-done])::after {
+  background: var(--ink-2);
+}
+.stations h3 {
+  font-size: var(--text-m);
+}
+.stations p {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.stations button {
+  margin-top: 10px;
+}
+.stations small {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+@media (max-width: 760px) {
+  .stations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .stations li {
+    padding: 0 0 0 26px;
+  }
+  .stations li::before {
+    top: 5px;
+  }
+  .stations li:not(:last-child)::after {
+    top: 16px;
+    right: auto;
+    bottom: -23px;
+    left: 5px;
+    width: 1px;
+    height: auto;
+  }
+}

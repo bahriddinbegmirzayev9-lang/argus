@@ -1,0 +1,40 @@
+.strip {
+  --read: color-mix(in oklab, var(--ink-3) 52%, transparent);
+  --studied: color-mix(in oklab, var(--ink) 82%, transparent);
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.strip > span {
+  position: absolute;
+  inset: 0;
+}
+.progress {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: 3px;
+  background: var(--light);
+  transition: width 900ms linear;
+}
+.progress[data-unknown] {
+  width: 26%;
+  background: linear-gradient(90deg, transparent, var(--light), transparent);
+  animation: pass 2.2s var(--ease) infinite alternate;
+}
+@keyframes pass {
+  from {
+    left: -13%;
+  }
+  to {
+    left: 87%;
+  }
+}
+/* Without motion it rests in the middle: something goes on, and nobody knows how long. */
+:root[data-motion='reduced'] .progress[data-unknown] {
+  left: 37%;
+  animation: none;
+}

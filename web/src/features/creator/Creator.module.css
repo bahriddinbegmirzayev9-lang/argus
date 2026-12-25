@@ -1,0 +1,355 @@
+/* The mode: lit while changes are possible, and the ring shows for how long. */
+.mode {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: var(--r-l);
+}
+.mode[data-on] {
+  background:
+    radial-gradient(320px 220% at 0 50%, color-mix(in oklab, var(--light) 16%, transparent), transparent),
+    var(--glass);
+}
+.mode h2 {
+  font-size: var(--text-l);
+}
+.mode > div p {
+  max-width: 58ch;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.mode > [role='alert'] {
+  grid-column: 2 / -1;
+}
+.ring {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+.ring circle:first-child {
+  opacity: 0.45;
+}
+.ring circle:last-child {
+  fill: var(--ink-3);
+  stroke: none;
+}
+.mode[data-on] .ring {
+  stroke: var(--light-ink);
+}
+.mode[data-on] .ring circle:nth-child(2) {
+  stroke-width: 2.4;
+}
+.mode[data-on] .ring circle:last-child {
+  fill: var(--light-ink);
+}
+.turnOn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.turnOn input {
+  width: 260px;
+}
+.turnOn p {
+  flex-basis: 100%;
+}
+/* With a passphrase to type, or a reason why it did not work, it needs a line of its own. */
+.mode > .turnOn:has(input, p) {
+  grid-column: 2 / -1;
+  margin-top: 8px;
+}
+
+.command {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+.command textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 34dvh;
+  padding: 10px 14px;
+  resize: none;
+  field-sizing: content;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-m);
+  background: var(--well);
+  line-height: 1.5;
+  outline: none;
+}
+.command textarea:focus {
+  border-color: var(--light-ink);
+}
+.command textarea:disabled {
+  opacity: 0.55;
+}
+.command textarea::placeholder {
+  color: var(--ink-3);
+}
+.command > button {
+  min-height: 44px;
+}
+.command + p {
+  margin-top: 10px;
+}
+
+.plan {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+.plan h3 {
+  font-size: var(--text-m);
+}
+.plan ul {
+  display: grid;
+  gap: 16px;
+}
+.plan li {
+  overflow-wrap: anywhere;
+}
+.plan li strong {
+  font-weight: 480;
+}
+.plan li p {
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+.plan li small {
+  color: var(--warn);
+  font-size: var(--text-s);
+}
+.plan li .before,
+.before {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-3);
+}
+.cannot {
+  display: flex;
+  gap: 12px;
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+.cannot svg {
+  margin-top: 0.14em;
+}
+
+.rules {
+  display: grid;
+  margin: 8px 0 0;
+}
+.rules + form {
+  margin-top: 14px;
+}
+.rules li {
+  display: grid;
+  grid-template-columns: 1.8em minmax(0, 1fr) auto auto;
+  gap: 4px 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hairline);
+}
+.rules li:first-child {
+  border-top: 0;
+}
+.rules li > span {
+  align-self: start;
+  padding-top: 0.55em;
+  color: var(--ink-3);
+}
+.rules li > p {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.rules li[data-off] > p {
+  color: var(--ink-3);
+}
+.rules li > form {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: 10px;
+}
+.tools {
+  display: flex;
+}
+.tools button {
+  width: 34px;
+  min-height: 34px;
+}
+.tools .up svg {
+  rotate: 180deg;
+}
+
+.character {
+  margin-top: 14px;
+}
+.character select {
+  width: 200px;
+}
+.written {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+.written input {
+  margin-bottom: 12px;
+}
+.written > div {
+  margin-top: 6px;
+}
+
+.journal {
+  display: grid;
+  margin: 12px 0 0;
+}
+.journal + button {
+  margin-top: 10px;
+}
+/* A logbook: a line with a mark for every change. */
+.journal li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding: 0 0 18px 22px;
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.journal li::before {
+  content: '';
+  position: absolute;
+  top: 0.5em;
+  bottom: -0.5em;
+  left: 3px;
+  width: 1px;
+  background: var(--hairline-strong);
+}
+.journal li:last-child::before {
+  display: none;
+}
+.journal li::after {
+  content: '';
+  position: absolute;
+  top: 0.46em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+.journal li[data-undone]::after {
+  border: 1.3px solid var(--ink-3);
+  background: var(--graphite-1);
+}
+.journal strong {
+  font-weight: 480;
+}
+.journal p {
+  color: var(--ink-2);
+}
+/* The words that led to the changes below them. */
+.journal q {
+  margin-bottom: 2px;
+  color: var(--ink-2);
+  font-style: italic;
+}
+.journal small {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  width: 100%;
+}
+.change[data-undone] :is(strong, p) {
+  color: var(--ink-3);
+}
+.change button {
+  width: 34px;
+  min-height: 34px;
+  margin: -5px -6px -5px 0;
+}
+
+.lock {
+  display: grid;
+  gap: 12px;
+}
+.dialog {
+  display: grid;
+  gap: 14px;
+  padding: 10px 22px 24px;
+}
+.dialog p:not([role]) {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.dialog code {
+  display: table;
+  margin-top: 6px;
+  padding: 0.2em 0.5em;
+  border-radius: 6px;
+  background: var(--graphite-3);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+  .mode {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 18px;
+  }
+  .mode > :is(form, button) {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    margin-top: 8px;
+  }
+  .turnOn > :is(input, button) {
+    flex: 1 1 100%;
+  }
+  .command {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rules li {
+    grid-template-columns: 1.8em minmax(0, 1fr) auto;
+  }
+  .rules li > p {
+    grid-column: 2;
+  }
+  .rules li > [role='switch'] {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .tools {
+    grid-column: 2 / -1;
+    margin-left: -8px;
+  }
+  .rules li > form {
+    grid-column: 2 / -1;
+  }
+}

@@ -1,0 +1,96 @@
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 300px;
+  min-height: 48px;
+  padding: 6px 14px 6px 12px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: rgb(214 226 255 / 0.05);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-align: left;
+}
+button.file:hover {
+  background: rgb(214 226 255 / 0.09);
+  color: var(--ink);
+}
+li.file {
+  padding-right: 4px;
+}
+.name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name small {
+  display: block;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+}
+.file[data-failed] {
+  max-width: 420px;
+  color: var(--warn);
+}
+.file[data-failed] small {
+  color: var(--warn);
+  white-space: normal;
+}
+.thumb {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-left: -4px;
+  border-radius: var(--r-s);
+  object-fit: cover;
+}
+.picture {
+  display: block;
+  /* Here and in pixels: a percentage does not count when the frame's own width is worked out. */
+  max-width: 320px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--graphite-3);
+}
+.picture img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 240px;
+}
+.full {
+  display: block;
+  max-width: 100%;
+  max-height: 72dvh;
+  margin: 12px auto 22px;
+  border-radius: var(--r-s);
+}
+.document {
+  padding: 0 22px 22px;
+}
+.document p {
+  margin-bottom: 14px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.document pre {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

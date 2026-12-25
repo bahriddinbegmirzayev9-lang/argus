@@ -1,0 +1,203 @@
+.wrap {
+  pointer-events: auto;
+  width: 100%;
+}
+.problem {
+  display: flex;
+  gap: 10px;
+  padding: 0 18px 12px;
+  color: var(--warn);
+  font-size: var(--text-s);
+}
+.problem svg {
+  margin-top: 0.12em;
+}
+.composer {
+  container: composer / inline-size;
+  display: grid;
+  padding: 6px 8px 8px;
+  border-radius: 24px;
+  transition: box-shadow var(--medium) var(--ease);
+}
+/* The light under the field is the core's own light. */
+.composer::after {
+  content: '';
+  position: absolute;
+  inset: auto 14% -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--light), transparent);
+  opacity: 0.55;
+  transition: opacity var(--medium);
+}
+.composer:focus-within::after,
+.composer[data-holding]::after {
+  opacity: 1;
+}
+.composer:has(textarea:focus-visible) {
+  outline: 1px solid color-mix(in oklab, var(--light-ink) 55%, transparent);
+  outline-offset: 0;
+}
+:root[data-contrast='high'] .composer:has(textarea:focus-visible) {
+  outline: 2px solid var(--light-ink);
+}
+.files {
+  padding: 8px 6px 4px;
+}
+.field {
+  width: 100%;
+  min-height: 48px;
+  max-height: min(38dvh, 420px);
+  padding: 12px 12px 8px;
+  resize: none;
+  field-sizing: content;
+  border: 0;
+  background: none;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  outline: none;
+}
+.field::placeholder {
+  color: var(--ink-3);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.gap {
+  flex: 1;
+}
+.send,
+.talk,
+.stop {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  transition:
+    background-color var(--fast),
+    color var(--fast),
+    transform var(--fast);
+}
+.send {
+  background: var(--ink);
+  color: var(--void);
+}
+.send:hover:not(:disabled) {
+  background: #fff;
+}
+.send:active:not(:disabled),
+.talk:active,
+.stop:active {
+  transform: scale(0.94);
+}
+.send:disabled {
+  background: rgb(214 226 255 / 0.07);
+  color: var(--ink-3);
+  cursor: default;
+}
+.talk,
+.stop {
+  background: var(--light-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--light) 65%, transparent);
+  color: var(--light-ink);
+}
+.stop:disabled {
+  opacity: 0.5;
+}
+
+.gauge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+}
+.gauge circle {
+  stroke: var(--ink-2);
+}
+.gauge:hover circle {
+  stroke: var(--ink);
+}
+.gauge[data-full] circle {
+  stroke: var(--warn);
+}
+.context {
+  padding: 10px 12px;
+  max-width: 300px;
+}
+.context strong {
+  font-weight: 520;
+}
+.context p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.memory {
+  display: grid;
+  gap: 8px;
+  width: min(340px, calc(100vw - 20px));
+  padding: 10px 12px 4px;
+}
+.memory > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.memory strong {
+  font-weight: 520;
+}
+.memory p {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.memory > button {
+  justify-self: start;
+  margin-left: -12px;
+}
+
+.drop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(4 5 8 / 0.9);
+  font-size: var(--text-xl);
+  pointer-events: none;
+}
+.drop::before {
+  content: '';
+  position: absolute;
+  inset: var(--gutter);
+  border: 1px solid var(--light);
+  border-radius: var(--r-l);
+  box-shadow: inset 0 0 90px -20px var(--light);
+}
+
+/* In a narrow panel of the workspace. How full the context is, is shown only once it matters. */
+@container composer (max-width: 330px) {
+  .tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0;
+  }
+  .tools > button:not(.send, .talk, .stop) {
+    width: 36px;
+  }
+  .gauge:not([data-full]) {
+    display: none;
+  }
+}

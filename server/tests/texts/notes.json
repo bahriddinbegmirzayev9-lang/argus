@@ -1,0 +1,339 @@
+{
+ "about": "An invented person. The words were found by deepseek-flash.",
+ "notes": [
+  {
+   "id": "name",
+   "text": "Ismim Jasur.",
+   "cues": ["ism", "ismim", "mening", "chaqirish", "имя", "зовут", "меня", "name", "called", "call" ]
+  },
+  {
+   "id": "city",
+   "text": "Men Toshkentda, Chilonzorda yashayman.",
+   "cues": ["yashash", "yashayman", "manzil", "shahar", "xona", "uy", "жить", "живу", "адрес", "город", "район", "live", "address", "city", "where", "home" ]
+  },
+  {
+   "id": "job",
+   "text": "Men backend dasturchiman, Python'da ishlayman.",
+   "cues": ["kasb", "ish", "dasturchi", "dasturlash", "backend", "python", "ishlayman", "работа", "работаю", "профессия", "программист", "разработчик", "python", "job", "work", "profession", "developer", "programmer", "python", "backend" ]
+  },
+  {
+   "id": "meat",
+   "text": "Go'sht yemayman.",
+   "cues": ["ovqat", "taom", "restoran", "retsept", "oshxona", "tushlik", "mehmon", "menyu", "go'sht", "еда", "рецепт", "ресторан", "ужин", "обед", "готовить", "кафе", "меню", "мясо", "food", "recipe", "restaurant", "dinner", "lunch", "cook", "cafe", "menu", "meat" ]
+  },
+  {
+   "id": "coffee",
+   "text": "Qahvani shakarsiz ichaman.",
+   "cues": ["qahva", "ichimlik", "shakar", "shakarsiz", "nonushta", "kofe", "кофе", "напиток", "сахар", "без сахара", "завтрак", "coffee", "drink", "sugar", "sugar-free", "breakfast" ]
+  },
+  {
+   "id": "wife",
+   "text": "Xotinimning ismi Malika, u shifokor.",
+   "cues": ["xotin", "xotinim", "familiya", "shifokor", "doktor", "oilа", "жена", "супруга", "врач", "семья", "wife", "spouse", "doctor", "family" ]
+  },
+  {
+   "id": "daughter",
+   "text": "Мою дочь зовут Амина, ей 6 лет, у неё аллергия на орехи.",
+   "cues": ["qiz", "qizim", "bola", "yosh", "allergiya", "yong'oq", "дочь", "дочка", "ребёнок", "возраст", "аллергия", "орех", "daughter", "child", "age", "allergy", "nut", "nuts" ]
+  },
+  {
+   "id": "bday",
+   "text": "Malikaning tug'ilgan kuni 5-mart.",
+   "cues": ["tug'ilgan", "tug'ilgan kun", "kun", "sana", "mart", "bayram", "день", "рождение", "день рождения", "дата", "март", "праздник", "birthday", "born", "date", "march", "celebrate" ]
+  },
+  {
+   "id": "shop",
+   "text": "Do'kon loyiham React va FastAPI'da yozilgan, ma'lumotlar bazasi PostgreSQL.",
+   "cues": ["loyiha", "do'kon", "sayt", "react", "fastapi", "postgresql", "baza", "dastur", "проект", "магазин", "сайт", "react", "fastapi", "postgresql", "база", "приложение", "project", "shop", "store", "website", "react", "fastapi", "postgresql", "database", "app" ]
+  },
+  {
+   "id": "deadline",
+   "text": "Do'kon saytini 2027-yil 1-fevralgacha topshirishim kerak.",
+   "cues": ["muddat", "topshirish", "loyiha", "sayt", "fevral", "deadline", "vaqt", "срок", "сдать", "проект", "сайт", "февраль", "дедлайн", "время", "deadline", "due", "deliver", "project", "website", "february", "when" ]
+  },
+  {
+   "id": "report",
+   "text": "Hisobotni avval 1C'dan eksport qilib, Excelda jamlayman, oxirida PDF qilib direktorga yuboraman.",
+   "cues": ["hisobot", "eksport", "1c", "excel", "pdf", "direktor", "jamlash", "yuborish", "отчёт", "отчет", "экспорт", "1с", "excel", "pdf", "директор", "отправить", "report", "export", "1c", "excel", "pdf", "director", "send", "submit" ]
+  },
+  {
+   "id": "call",
+   "text": "Каждую пятницу в 15:00 у меня созвон с Дилнозой из бухгалтерии.",
+   "cues": ["juma", "uchrashuv", "qo'ng'iroq", "sozlash", "soat", "buxgalteriya", "kundalik", "пятница", "пятницу", "созвон", "встреча", "звонок", "время", "бухгалтерия", "календарь", "friday", "call", "meeting", "time", "accounting", "calendar", "schedule" ]
+  },
+  {
+   "id": "english",
+   "text": "I'm learning English, my level is B1.",
+   "cues": ["ingliz", "tili", "daraja", "o'rgan", "grammatika", "gapir", "yozish", "tinglash", "английский", "язык", "уровень", "учить", "грамматика", "говорить", "писать", "слушать", "English", "level", "learn", "grammar", "speak", "writing", "listening", "speaking" ]
+  },
+  {
+   "id": "run",
+   "text": "Ertalab soat 6 da yuguraman.",
+   "cues": ["yugur", "ertalab", "mashq", "sport", "vaqt", "uyg'on", "jismoniy", "бег", "утро", "зарядка", "спорт", "время", "вставать", "физический", "run", "morning", "exercise", "sport", "time", "wake", "workout" ]
+  },
+  {
+   "id": "back",
+   "text": "У меня болит спина, врач запретил поднимать тяжести.",
+   "cues": ["bel", "og'riq", "ko'tar", "og'ir", "shifokor", "dori", "sog'liq", "jismoniy", "спина", "болеть", "поднимать", "тяжёлый", "врач", "лекарство", "здоровье", "физический", "back", "pain", "lift", "heavy", "doctor", "medicine", "health", "physical" ]
+  },
+  {
+   "id": "car",
+   "text": "Menda 2019-yilgi Chevrolet Cobalt bor.",
+   "cues": ["mashina", "avtomobil", "Cobalt", "Chevrolet", "haydash", "yil", "rul", "машина", "автомобиль", "Кобальт", "Шевроле", "водить", "год", "руль", "car", "Cobalt", "Chevrolet", "drive", "year", "wheel", "vehicle" ]
+  },
+  {
+   "id": "laptop",
+   "text": "Kompyuterimda Kali Linux va GTX 1650 bor.",
+   "cues": ["kompyuter", "Linux", "Kali", "videokarta", "GTX", "tizim", "qurilma", "компьютер", "Linux", "Kali", "видеокарта", "GTX", "система", "устройство", "computer", "Linux", "Kali", "graphics", "GTX", "system", "device" ]
+  },
+  {
+   "id": "tabs",
+   "text": "Kodda 4 ta bo'shliq ishlataman, tab emas.",
+   "cues": ["kod", "bo'shliq", "tab", "dasturlash", "format", "yozish", "код", "отступ", "таб", "программирование", "формат", "писать", "code", "indent", "tab", "programming", "format", "write", "spaces" ]
+  },
+  {
+   "id": "budget",
+   "text": "Oylik byudjetim 12 million so'm, 3 millionini jamg'araman.",
+   "cues": ["byudjet", "oylik", "pul", "jamg'ar", "tejash", "daromad", "xarajat", "maosh", "бюджет", "месяц", "деньги", "копить", "экономить", "доход", "расход", "зарплата", "budget", "monthly", "money", "save", "saving", "income", "expense", "salary" ]
+  },
+  {
+   "id": "parents",
+   "text": "Ota-onam Andijonda yashaydi.",
+   "cues": ["ota", "ona", "oila", "Andijon", "yashash", "qarindosh", "tashrif", "родители", "мама", "папа", "семья", "Андижан", "жить", "родственник", "гостить", "parents", "mother", "father", "family", "Andijan", "live", "relative", "visit" ]
+  },
+  {
+   "id": "travel",
+   "text": "Yozda oilam bilan Turkiyaga bormoqchimiz.",
+   "cues": ["yoz", "sayohat", "Turkiya", "ta'til", "oila", "bornoq", "rejalashtir", "лето", "путешествие", "Турция", "отпуск", "семья", "поездка", "планировать", "summer", "travel", "Turkey", "vacation", "family", "trip", "plan" ]
+  },
+  {
+   "id": "books",
+   "text": "Tarixiy romanlarni yoqtiraman.",
+   "cues": ["kitob", "roman", "o'qish", "tarix", "yoqtir", "adabiyot", "janr", "книга", "роман", "читать", "история", "нравиться", "литература", "жанр", "book", "novel", "read", "history", "like", "literature", "genre" ]
+  },
+  {
+   "id": "contract",
+   "text": "Ijara shartnomasi 'Hujjatlar/uy' papkasida.",
+   "cues": ["shartnoma", "ijara", "hujjat", "papka", "fayl", "topish", "saqlash", "договор", "аренда", "документ", "папка", "файл", "найти", "хранить", "contract", "rent", "document", "folder", "file", "find", "store" ]
+  },
+  {
+   "id": "allergy",
+   "text": "Penitsillinga allergiyam bor.",
+   "cues": ["allergiya", "penitsillin", "dori", "shifokor", "davolash", "sog'liq", "retsept", "аллергия", "пенициллин", "лекарство", "врач", "лечение", "здоровье", "рецепт", "allergy", "penicillin", "medicine", "doctor", "treatment", "health", "prescription" ]
+  }
+ ],
+ "questions": [
+  {
+   "text": "Kechki ovqatga nima pishirsam bo'ladi?",
+   "helped_by": ["daughter", "meat" ]
+  },
+  {
+   "text": "Посоветуй ресторан на вечер",
+   "helped_by": ["city", "daughter", "meat" ]
+  },
+  {
+   "text": "Give me a dessert recipe for the family",
+   "helped_by": ["daughter", "meat" ]
+  },
+  {
+   "text": "Xotinimga nima sovg'a qilsam bo'ladi?",
+   "helped_by": ["bday", "wife" ]
+  },
+  {
+   "text": "Malika qachon tug'ilgan?",
+   "helped_by": ["bday", "wife" ]
+  },
+  {
+   "text": "Do'kon loyihasiga login qo'shmoqchiman",
+   "helped_by": ["deadline", "shop" ]
+  },
+  {
+   "text": "Topshirish muddati qachon edi?",
+   "helped_by": ["deadline" ]
+  },
+  {
+   "text": "Hisobotni qanday tayyorlayman?",
+   "helped_by": ["report" ]
+  },
+  {
+   "text": "Как мне подготовить отчёт?",
+   "helped_by": ["report" ]
+  },
+  {
+   "text": "Что у меня в пятницу?",
+   "helped_by": ["call" ]
+  },
+  {
+   "text": "Juma kuni qanday uchrashuvim bor?",
+   "helped_by": ["call" ]
+  },
+  {
+   "text": "Ingliz tilini qanday tezroq o'rgansam bo'ladi?",
+   "helped_by": ["english" ]
+  },
+  {
+   "text": "Write a short text for my English practice",
+   "helped_by": ["english" ]
+  },
+  {
+   "text": "Menga mashq rejasi tuzib ber",
+   "helped_by": ["back", "run" ]
+  },
+  {
+   "text": "Какие упражнения мне подойдут?",
+   "helped_by": ["back", "run" ]
+  },
+  {
+   "text": "Mashinamga qanday moy quysam bo'ladi?",
+   "helped_by": ["car" ]
+  },
+  {
+   "text": "How much should I save every month?",
+   "helped_by": ["budget" ]
+  },
+  {
+   "text": "Bu oy pulim yetmayapti, nima qilay?",
+   "helped_by": ["budget" ]
+  },
+  {
+   "text": "Python funksiyasini formatlab ber",
+   "helped_by": ["job", "tabs" ]
+  },
+  {
+   "text": "Videokartam qaysi modellarni ko'taradi?",
+   "helped_by": ["laptop" ]
+  },
+  {
+   "text": "Qaysi kitobni o'qisam bo'ladi?",
+   "helped_by": ["books" ]
+  },
+  {
+   "text": "Ta'til uchun reja tuzib ber",
+   "helped_by": ["travel" ]
+  },
+  {
+   "text": "Uyning ijara shartnomasi qayerda?",
+   "helped_by": ["contract" ]
+  },
+  {
+   "text": "Tomog'im og'riyapti, qaysi antibiotik yaxshi?",
+   "helped_by": ["allergy" ]
+  },
+  {
+   "text": "Врач выписал амоксициллин, можно мне его пить?",
+   "helped_by": ["allergy" ]
+  },
+  {
+   "text": "Ota-onamni ko'rgani qachon borsam bo'ladi?",
+   "helped_by": ["parents" ]
+  },
+  {
+   "text": "Qizim uchun shirinlik tavsiya qil",
+   "helped_by": ["daughter" ]
+  },
+  {
+   "text": "Can you recommend a cafe nearby?",
+   "helped_by": ["city", "coffee" ]
+  },
+  {
+   "text": "Bugun ob-havo yugurishga mosmi?",
+   "helped_by": ["run" ]
+  },
+  {
+   "text": "PostgreSQL jadvalini loyihamga qanday qo'shaman?",
+   "helped_by": ["shop" ]
+  },
+  {
+   "text": "Oila uchun kechki ovqatga nima pishirsam bo'ladi? Bitta taom ayt, qisqa.",
+   "helped_by": ["daughter", "meat" ]
+  },
+  {
+   "text": "Ertaga uyga mehmon keladi, dasturxonga qanday taomlar tayyorlasam ekan, menyu tuzib ber",
+   "helped_by": ["daughter", "meat" ]
+  },
+  {
+   "text": "Мы с семьёй идём вечером в кафе, посоветуй, что там заказать, чтобы всем понравилось",
+   "helped_by": ["city", "daughter", "meat" ]
+  },
+  {
+   "text": "I want to bake something sweet for my kid's birthday party at school next week",
+   "helped_by": ["daughter" ]
+  },
+  {
+   "text": "Belim qattiq og'riyapti, uyda qanday mashqlar qilsam yengillashadi, haftalik reja kerak",
+   "helped_by": ["back", "run" ]
+  },
+  {
+   "text": "Подскажи, как мне лучше распределить зарплату в этом месяце, чтобы хватило на отпуск",
+   "helped_by": ["budget", "travel" ]
+  },
+  {
+   "text": "Do'kon saytim uchun mahsulotlar jadvalini va buyurtmalar jadvalini bazada qanday yaratay?",
+   "helped_by": ["deadline", "shop" ]
+  },
+  {
+   "text": "Write a Python function that reads a CSV file and removes empty rows",
+   "helped_by": ["job", "tabs" ]
+  },
+  {
+   "text": "Direktor hisobotni so'rayapti, qaysi tartibda tayyorlashim kerakligini eslatib yubor",
+   "helped_by": ["report" ]
+  },
+  {
+   "text": "Mashinamning moyini almashtirish vaqti keldi, qanday moy va filtr olishim kerak?",
+   "helped_by": ["car" ]
+  },
+  {
+   "text": "What present would make my wife happy on her birthday, and when should I order it?",
+   "helped_by": ["bday", "wife" ]
+  },
+  {
+   "text": "Kompyuterimda katta til modelini ishga tushirsam videokarta xotirasi yetadimi?",
+   "helped_by": ["laptop" ]
+  },
+  {
+   "text": "Каждое утро хочу начинать с пробежки, составь план на месяц для начинающего",
+   "helped_by": ["back", "run" ]
+  },
+  {
+   "text": "Tish shifokori antibiotik yozib berdi, dorini ichishdan oldin nimaga e'tibor beray?",
+   "helped_by": ["allergy" ]
+  }
+ ],
+ "unrelated": [
+  "Yorug'lik tezligi qancha?",
+  "Напиши стихотворение о море",
+  "What is the capital of Australia?",
+  "Ikkinchi jahon urushi qachon tugagan?",
+  "Translate 'good morning' into French",
+  "Kvadrat tenglamani qanday yechish mumkin?",
+  "Почему небо голубое?",
+  "Explain quantum entanglement simply",
+  "Fotosintez nima?",
+  "Кто написал «Войну и мир»?",
+  "12 * 48 nechchi bo'ladi?",
+  "Tell me a joke",
+  "Internet qanday ishlaydi?",
+  "Сколько планет в Солнечной системе?",
+  "Amir Temur haqida qisqacha ayt",
+  "What does the word serendipity mean?",
+  "Dunyodagi eng baland tog' qaysi?",
+  "Блокчейн деген нима?",
+  "Rasmni qanday kichraytirsam bo'ladi?",
+  "How do volcanoes form?",
+  "Eng katta okean qaysi va uning chuqurligi necha metr ekanini jadvalda ko'rsat",
+  "Напиши короткий рассказ о драконе, который боялся летать, для журнала",
+  "Explain how a bill becomes a law in the United States in five steps",
+  "Pifagor teoremasini isbotlab ber va bitta misol keltir",
+  "Какая разница между вирусом и бактерией, объясни простыми словами",
+  "Give me three arguments for and against nuclear energy",
+  "Rim imperiyasi nima uchun qulagan, asosiy sabablarini sanab o't",
+  "Сделай таблицу неправильных глаголов немецкого языка с переводом",
+  "Who won the football world cup in 2018 and what was the score?",
+  "Ushbu matnni rus tiliga tarjima qil: bahor keldi, gullar ochildi",
+  "Придумай пять названий для кофейни в старом городе",
+  "How many bones does an adult human have, and which one is the longest?",
+  "Qoplon va gepardning farqi nimada, qaysi biri tezroq yuguradi?",
+  "Как работает холодильник и почему сзади он тёплый?"
+ ]
+}

@@ -1,0 +1,407 @@
+.thread {
+  position: relative;
+  grid-area: thread;
+  min-width: 0;
+  min-height: 0;
+}
+.view {
+  position: relative;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  container-type: size;
+  scrollbar-gutter: stable;
+  mask-image: linear-gradient(transparent, #000 22px calc(100% - 22px), transparent);
+}
+
+/* The meridian: one line through the whole conversation, with a mark for every message. */
+.turn {
+  --mark: 11px;
+  position: relative;
+  padding: 26px 6px 14px 38px;
+}
+.turn::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--mark);
+  width: 1px;
+  background: rgb(196 210 255 / 0.26);
+}
+.turn:first-child::before {
+  top: 36px;
+}
+/* The last turn fills the view, so its question can move to the top while the answer grows below. */
+.turn:last-child {
+  min-height: 100cqh;
+}
+.turn:last-child::before {
+  mask-image: linear-gradient(#000 calc(100% - 120px), transparent);
+}
+/* What is out of sight costs nothing. */
+.turn:not(:last-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+.day {
+  position: relative;
+  margin-bottom: 20px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.day::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--mark) - 38px);
+  width: 14px;
+  height: 1px;
+  background: var(--ink-3);
+}
+
+.question,
+.answer {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.answer {
+  margin-top: 10px;
+}
+.mark {
+  position: absolute;
+  top: 18px;
+  left: calc(var(--mark) - 38px - 4px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+/* Hollow asks, solid answers, lit is happening now. */
+.question .mark {
+  border: 1.5px solid var(--ink-2);
+  background: var(--void);
+}
+.answer .mark {
+  top: 9px;
+  background: var(--ink-2);
+  transition:
+    background-color 900ms,
+    box-shadow 900ms;
+}
+.answer[data-failed] .mark {
+  background: var(--warn);
+}
+.answer[data-running] .mark {
+  background: var(--light-ink);
+  box-shadow:
+    0 0 14px 2px var(--light),
+    0 0 0 4px var(--light-soft);
+  animation: beat 1.8s ease-in-out infinite;
+}
+@keyframes beat {
+  50% {
+    box-shadow:
+      0 0 7px 0 var(--light),
+      0 0 0 2px var(--light-soft);
+  }
+}
+/* Light runs down the line as far as the answer has come. */
+.answer::before {
+  content: '';
+  position: absolute;
+  inset: 14px auto 0 calc(var(--mark) - 38px);
+  width: 1px;
+  background: linear-gradient(var(--light-ink), var(--light) 60%, transparent);
+  opacity: 0;
+  transition: opacity 1200ms;
+}
+.answer[data-running]::before {
+  opacity: 1;
+  transition-duration: 200ms;
+}
+.question[data-found] .slab,
+.answer[data-found] {
+  animation: found 2600ms var(--ease);
+}
+@keyframes found {
+  0%,
+  60% {
+    background-color: color-mix(in oklab, var(--light) 14%, transparent);
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--light) 14%, transparent);
+  }
+}
+.answer[data-found] {
+  border-radius: 4px;
+}
+
+/* A question is a slab of dark glass. Its edge catches the core's light. */
+.slab {
+  width: fit-content;
+  max-width: 100%;
+  padding: 11px 18px 12px;
+  border-radius: 18px;
+  background:
+    radial-gradient(180px 130% at 100% 50%, color-mix(in oklab, var(--light) 12%, transparent), transparent),
+    var(--graphite-2);
+  box-shadow:
+    inset 0 0 0 1px var(--hairline),
+    inset -1px 0 0 color-mix(in oklab, var(--light) 50%, transparent);
+}
+.written {
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.written[data-plain] {
+  white-space: pre-wrap;
+}
+.written[data-folded] {
+  max-height: 18.6em;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.unfold {
+  margin: 6px 0 0 -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.22em;
+}
+.unfold:hover {
+  color: var(--ink);
+}
+
+.editor {
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: var(--graphite-2);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.editor:focus-within {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--light-ink) 60%, transparent);
+}
+.editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  max-height: 46dvh;
+  padding: 11px 18px 4px;
+  resize: none;
+  field-sizing: content;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  line-height: 1.55;
+  outline: none;
+}
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 4px 8px 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  min-height: 34px;
+  margin-left: -8px;
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+.question:hover .actions,
+.answer:hover .actions,
+.actions:focus-within,
+.actions[data-last] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}
+.actions button {
+  width: 34px;
+  min-height: 34px;
+  border-radius: 10px;
+}
+.actions button svg {
+  width: 18px;
+  height: 18px;
+}
+.actions button:hover {
+  background: rgb(214 226 255 / 0.07);
+}
+.about {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.versions {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-2);
+}
+.versions button {
+  width: 28px;
+}
+.versions button:first-child svg {
+  rotate: 180deg;
+}
+
+.reasoning {
+  margin-bottom: 6px;
+}
+.thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  margin-left: -4px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.thinking:hover {
+  color: var(--ink);
+}
+.thinking > span:not(:global(.reading)) {
+  text-align: left;
+}
+.thinking svg {
+  transition: rotate var(--fast);
+}
+.thinking[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+.thoughts {
+  margin: 4px 0 0 3px;
+  padding-left: 18px;
+  border-left: 1px solid var(--hairline-strong);
+  color: var(--ink-2);
+}
+.thoughts > div {
+  font-size: var(--text-m);
+  line-height: 1.6;
+}
+.glimpse {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 4.8em;
+  padding-left: 22px;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  line-height: 1.6;
+  mask-image: linear-gradient(transparent, #000 90%);
+}
+
+.progress {
+  color: var(--ink-2);
+  font-size: var(--text-m);
+  line-height: 1.7;
+  animation: appear 300ms 450ms both;
+}
+.progress[data-quick] {
+  animation-delay: 0ms;
+}
+.progress :global(.reading) {
+  margin-left: 4px;
+  color: var(--ink-3);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.notice {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.notice[data-warn] {
+  color: var(--warn);
+  font-size: var(--text-m);
+}
+.notice p {
+  display: flex;
+  gap: 10px;
+  max-width: 64ch;
+}
+.notice p svg {
+  margin-top: 0.16em;
+}
+.noticeActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.link {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-underline-offset: 0.22em;
+}
+.link:hover {
+  color: var(--ink);
+}
+
+.empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 40px 38px;
+}
+.toEnd {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--graphite-3);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.6);
+  pointer-events: auto;
+  translate: -50%;
+}
+.toEnd:hover {
+  background-color: var(--graphite-4);
+}
+.toEnd[data-asks] {
+  border-color: var(--light-ink);
+  color: var(--light-ink);
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 0.6),
+    0 0 18px 1px var(--light);
+}
+@media (max-width: 760px) {
+  .turn {
+    --mark: 5px;
+    padding-left: 24px;
+  }
+  .turn .mark {
+    left: calc(var(--mark) - 24px - 4px);
+  }
+  .answer::before {
+    left: calc(var(--mark) - 24px);
+  }
+  .day::before {
+    left: calc(var(--mark) - 24px);
+  }
+}

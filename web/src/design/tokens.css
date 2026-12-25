@@ -1,0 +1,68 @@
+/*
+ * One rule shapes everything here: colour is information. Surfaces are graphite.
+ * The only saturated colour is --light, which follows the assistant's state.
+ */
+@property --light {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4d7dff;
+}
+
+:root {
+  color-scheme: dark;
+
+  --void: #050609;
+  --graphite-1: #0a0c11;
+  --graphite-2: #10131a;
+  --graphite-3: #181c26;
+  --graphite-4: #232935;
+
+  --ink: #e9edf6;
+  --ink-2: #aab2c4;
+  --ink-3: #8790a4;
+
+  --hairline: rgb(196 210 255 / 0.09);
+  --hairline-strong: rgb(196 210 255 / 0.18);
+  --glass: rgb(12 14 20 / 0.62);
+  --glass-solid: #0d1017;
+  --well: rgb(3 4 7 / 0.5);
+
+  --light: #4d7dff;
+  --light-ink: color-mix(in oklab, var(--light) 58%, white);
+  --light-soft: color-mix(in oklab, var(--light) 16%, transparent);
+  --warn: #ffbf73;
+  transition: --light 700ms cubic-bezier(0.2, 0, 0.1, 1);
+
+  --font: 'Onest Variable', system-ui, sans-serif;
+  /* Measurements and code. */
+  --font-reading: 'Martian Mono Variable', ui-monospace, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-s: 0.875rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 20px;
+
+  --ease: cubic-bezier(0.2, 0, 0.1, 1);
+  --fast: 140ms;
+  --medium: 260ms;
+
+  --gutter: 14px;
+  --rail: 64px;
+}
+
+:root[data-contrast='high'] {
+  --void: #000;
+  --ink-2: #d5dbe8;
+  --ink-3: #b7bfd0;
+  --hairline: rgb(210 220 255 / 0.4);
+  --hairline-strong: rgb(220 230 255 / 0.7);
+  --glass: #07090d;
+  --glass-solid: #07090d;
+  --well: #000;
+}

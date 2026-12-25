@@ -1,0 +1,329 @@
+.skip {
+  position: fixed;
+  z-index: 10;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: var(--r-m);
+  background: var(--ink);
+  color: var(--void);
+  transform: translateY(-80px);
+}
+.skip:focus {
+  transform: none;
+}
+.shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  /* The second row belongs to what has to be asked on every page. */
+  grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr);
+  height: 100dvh;
+  /* The core lies underneath and takes the pointer wherever nothing covers it. */
+  pointer-events: none;
+}
+.shell[data-phone='true'] {
+  grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
+}
+.main {
+  grid-area: 1 / -2;
+  min-width: 0;
+  outline: none;
+}
+.page {
+  height: 100%;
+}
+.strip {
+  position: absolute;
+  z-index: 3;
+  top: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  gap: 8px;
+}
+.strip > * {
+  pointer-events: auto;
+  background-color: var(--graphite-1);
+}
+.creator {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-m);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--light) 55%, transparent);
+  color: var(--light-ink);
+  font-size: var(--text-s);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.creator:hover {
+  box-shadow: inset 0 0 0 1px var(--light);
+}
+.creator small {
+  color: var(--ink-2);
+  font-size: inherit;
+  font-weight: 400;
+}
+.notices {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--gutter) + 50px);
+  right: var(--gutter);
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  width: min(360px, calc(100vw - 2 * var(--gutter)));
+}
+.notices > * {
+  pointer-events: auto;
+  max-width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--r-m);
+  background: var(--graphite-2);
+  box-shadow:
+    inset 0 0 0 1px var(--hairline-strong),
+    0 14px 40px rgb(0 0 0 / 0.55);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+  animation: notice 260ms var(--ease);
+}
+.notices a {
+  text-decoration: none;
+}
+.notices button {
+  margin-left: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--light-ink);
+  font-weight: 500;
+}
+.notices button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.notices a:hover {
+  background: var(--graphite-3);
+}
+.notices i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--light-ink);
+  box-shadow: 0 0 10px 1px var(--light);
+  vertical-align: 0.08em;
+}
+/* It waits for the user, and nothing is there yet. */
+.notices a[data-asks] i {
+  background: none;
+  box-shadow:
+    inset 0 0 0 1.5px var(--light-ink),
+    0 0 10px 1px var(--light);
+}
+@keyframes notice {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.keys {
+  display: inline-flex;
+  gap: 4px;
+  margin-inline: 4px -6px;
+}
+
+.rail {
+  grid-area: 1 / 1 / 3;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: var(--rail);
+  margin: var(--gutter) 0 var(--gutter) var(--gutter);
+  padding: 12px 10px;
+  border-radius: var(--r-l);
+  transition: width var(--medium) var(--ease);
+}
+.rail[data-expanded='true'] {
+  width: 232px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 9px;
+  border-radius: var(--r-m);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 520;
+  text-decoration: none;
+}
+.groups {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-inline: -4px;
+  padding-inline: 4px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.groups ul + ul {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--fast);
+}
+.link:hover,
+.link[aria-current] {
+  color: var(--ink);
+}
+.link[aria-current] :global(.dot) {
+  fill: var(--light-ink);
+}
+.link > svg,
+.link > span:last-child {
+  position: relative;
+}
+/* Something there waits for a decision. As everywhere, what asks is hollow. */
+.link[data-asks]::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 31px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.here {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(210 222 255 / 0.12), rgb(210 222 255 / 0.055));
+  box-shadow: inset 0 1px 0 rgb(220 230 255 / 0.12);
+}
+.fold {
+  align-self: flex-start;
+  margin-left: 2px;
+}
+.rail[data-expanded='true'] .fold svg {
+  transform: rotate(180deg);
+}
+
+.tabs {
+  grid-area: 3 / 1;
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 10px max(10px, env(safe-area-inset-bottom));
+  padding: 6px;
+  border-radius: var(--r-l);
+}
+.tab {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 7px 0 5px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.tab[aria-current] {
+  background: rgb(210 222 255 / 0.09);
+  color: var(--ink);
+}
+.tab[aria-current] :global(.dot) {
+  fill: var(--light-ink);
+}
+
+.sections {
+  display: grid;
+  gap: 14px;
+  padding: 6px 14px 18px;
+}
+.sections h3,
+.shortcutsHead {
+  padding: 6px 10px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.sectionLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 0 10px;
+  border-radius: var(--r-m);
+  text-decoration: none;
+}
+.sectionLink[aria-current] {
+  background: rgb(210 222 255 / 0.09);
+}
+.sectionLink small {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.shortcuts {
+  padding: 6px 22px 10px;
+}
+.shortcuts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+.shortcuts dt {
+  color: var(--ink-2);
+}
+.shortcuts dd {
+  display: flex;
+  gap: 4px;
+}
+.shortcutsHead {
+  padding: 10px 22px 0;
+}
+.twoColumns {
+  columns: 2 220px;
+  column-gap: 32px;
+  padding-bottom: 20px;
+}
+.twoColumns > div {
+  break-inside: avoid;
+}
+
+.crashed {
+  pointer-events: auto;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 46ch;
+  padding: 96px 32px;
+}

@@ -1,0 +1,420 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-m);
+  background: linear-gradient(180deg, rgb(214 226 255 / 0.09), rgb(214 226 255 / 0.03));
+  font-size: var(--text-s);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--fast),
+    border-color var(--fast),
+    transform var(--fast);
+}
+.button:hover {
+  background-color: rgb(214 226 255 / 0.07);
+  border-color: rgb(196 210 255 / 0.32);
+}
+.button:active {
+  transform: scale(0.98);
+}
+/* One that keeps the focus, so that the keyboard goes on working, only says that it is disabled. */
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.active {
+  border-color: color-mix(in oklab, var(--light) 60%, transparent);
+  background: var(--light-soft);
+  color: var(--light-ink);
+}
+.icon {
+  width: 40px;
+  padding: 0;
+  flex: none;
+}
+.quiet {
+  border-color: transparent;
+  background: none;
+  color: var(--ink-2);
+}
+.quiet:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.segment {
+  position: relative;
+  flex: 1 1 auto;
+}
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segment span {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  white-space: nowrap;
+  transition:
+    background-color var(--fast),
+    color var(--fast);
+}
+.segment input:hover + span {
+  color: var(--ink);
+}
+.segment input:checked + span {
+  background: var(--graphite-4);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(220 230 255 / 0.14),
+    0 2px 6px rgb(0 0 0 / 0.4);
+}
+.segment input:focus-visible + span {
+  outline: 2px solid var(--light-ink);
+  outline-offset: 1px;
+}
+
+.even {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 38rem);
+}
+.even .segment span {
+  height: 100%;
+  padding: 7px 10px;
+  text-align: center;
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  .even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.segmented:disabled {
+  opacity: 0.55;
+}
+
+.switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--graphite-4);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  transition: background-color var(--medium) var(--ease);
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition:
+    transform var(--medium) var(--ease),
+    background-color var(--medium);
+}
+.switch[aria-checked='true'] {
+  background: color-mix(in oklab, var(--light) 70%, var(--graphite-3));
+}
+.switch[aria-checked='true']::after {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+.select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 34px 0 12px;
+  appearance: none;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-m);
+  /* The browser's own arrow sticks to the edge. */
+  background: var(--graphite-2)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%239aa3b7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E")
+    right 11px center / 12px 12px no-repeat;
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-m);
+  background: var(--well);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--light-ink);
+}
+.input:disabled {
+  opacity: 0.55;
+}
+.input::placeholder {
+  color: var(--ink-3);
+}
+.box {
+  display: block;
+  max-height: 40dvh;
+  padding-block: 10px;
+  resize: none;
+  field-sizing: content;
+  line-height: 1.5;
+}
+
+.check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+.check input {
+  position: absolute;
+  opacity: 0;
+}
+.check input + span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1em;
+  border-radius: 6px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1.4px var(--ink-3);
+  color: transparent;
+}
+.check input:checked + span {
+  background: color-mix(in oklab, var(--light) 70%, var(--graphite-3));
+  box-shadow: none;
+  color: #fff;
+}
+.check input:focus-visible + span {
+  outline: 2px solid var(--light-ink);
+  outline-offset: 2px;
+}
+.check > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--graphite-3);
+  box-shadow:
+    inset 0 0 0 1px var(--hairline-strong),
+    inset 0 -2px 0 rgb(0 0 0 / 0.35);
+  color: var(--ink-2);
+  font: 500 0.75rem var(--font);
+}
+
+.dialog {
+  /* The stage lets clicks through to the core. What lies above everything must not inherit that. */
+  pointer-events: auto;
+  position: fixed;
+  margin: 12vh auto auto;
+  width: min(640px, calc(100vw - 24px));
+  max-height: 74dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-l);
+  color: inherit;
+  overflow: visible;
+  transition:
+    opacity var(--medium) var(--ease),
+    transform var(--medium) var(--ease);
+}
+.wide {
+  width: min(1040px, calc(100vw - 24px));
+  max-height: 88dvh;
+  margin-top: 5vh;
+}
+.wide .dialogBody {
+  max-height: 88dvh;
+}
+.dialog::backdrop {
+  background: rgb(2 3 5 / 0.62);
+}
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+}
+.dialogBody {
+  position: relative;
+  max-height: 74dvh;
+  overflow: auto;
+  border-radius: inherit;
+}
+.dialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  padding: 16px 12px 4px 22px;
+  font-size: var(--text-l);
+}
+
+.anchor {
+  display: contents;
+}
+.popover {
+  pointer-events: auto;
+  position: fixed;
+  inset: auto;
+  min-width: 220px;
+  max-width: min(400px, calc(100vw - 20px));
+  padding: 8px;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--r-l);
+  color: inherit;
+  transition:
+    opacity var(--fast),
+    transform var(--fast) var(--ease),
+    display var(--fast) allow-discrete,
+    overlay var(--fast) allow-discrete;
+}
+.popover:not(:popover-open) {
+  opacity: 0;
+  transform: translateY(4px);
+}
+@starting-style {
+  .popover:popover-open {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-align: left;
+}
+.choice:hover,
+.choice:focus-visible {
+  background: rgb(200 214 255 / 0.085);
+  color: var(--ink);
+}
+.choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.danger {
+  color: var(--warn);
+}
+.danger:hover {
+  color: var(--warn);
+}
+
+/* Long labels in large text on a small phone take two lines. */
+@media (max-width: 480px) {
+  .button {
+    padding-block: 6px;
+    white-space: normal;
+  }
+  .icon {
+    padding: 0;
+  }
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  margin-top: 16px;
+}
+.slider > label {
+  font-weight: 500;
+}
+.slider > output {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.slider > small {
+  grid-column: 1 / -1;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.slider > input {
+  --at: 50%;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(90deg, var(--light-ink) var(--at), var(--graphite-4) 0) center / 100% 3px no-repeat;
+  cursor: pointer;
+}
+.slider > input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  border: 1.5px solid var(--light-ink);
+  border-radius: 50%;
+  background: var(--graphite-1);
+}
+.slider > input::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--light-ink);
+  border-radius: 50%;
+  background: var(--graphite-1);
+}
+.slider > input:active::-webkit-slider-thumb {
+  background: var(--light-ink);
+}

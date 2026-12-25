@@ -1,0 +1,176 @@
+.scroll {
+  /* What is hidden from the eye is placed in here too. Otherwise it would make the whole window longer. */
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--graphite-4) transparent;
+}
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-content: start;
+  max-width: 1080px;
+  min-height: 100%;
+  padding: 84px clamp(16px, 4vw, 56px) 48px;
+}
+.page[data-wide] {
+  max-width: 1340px;
+}
+/* What a page is about, and beside it what belongs to it. */
+.beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 392px);
+  gap: 18px 30px;
+  align-items: start;
+}
+@media (max-width: 1240px) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.head {
+  margin-bottom: 10px;
+}
+.head h1 {
+  font-size: var(--text-2xl);
+  font-weight: 420;
+  letter-spacing: -0.015em;
+}
+.head p {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: var(--text-l);
+}
+.panel {
+  padding: 22px 24px;
+  border-radius: var(--r-l);
+}
+.panel > h2 {
+  margin-bottom: 14px;
+  font-size: var(--text-l);
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.stack {
+  display: grid;
+  /* Without this, a wide table or a long word would stretch every panel. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.muted {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.facts > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.facts dt {
+  color: var(--ink-2);
+}
+.facts dd {
+  text-align: right;
+}
+.list {
+  display: grid;
+}
+.list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--hairline);
+}
+.list li:first-child {
+  border-top: 0;
+}
+.list li:last-child,
+.facts > div:last-child {
+  padding-bottom: 0;
+}
+.list li::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1.25px solid var(--ink-3);
+  border-radius: 50%;
+  translate: 0 -1px;
+}
+/* What holds now has a solid mark. An open one is still to come. */
+.solid li::before {
+  background: var(--ink-3);
+}
+.row {
+  display: grid;
+  /* The choices wrap before the words beside them get too little room. */
+  grid-template-columns: minmax(13rem, 1fr) fit-content(65%);
+  gap: 10px 32px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+.row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.row:last-child {
+  padding-bottom: 0;
+}
+.row h3 {
+  font-size: inherit;
+}
+.row p {
+  max-width: 52ch;
+  margin-top: 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.failed {
+  color: var(--warn);
+  font-size: var(--text-s);
+}
+/* A link that starts a download, beside buttons. */
+.link {
+  color: var(--ink-2);
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.link:hover {
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .page {
+    padding-top: 76px;
+  }
+  .head h1 {
+    font-size: 1.875rem;
+  }
+  .panel {
+    padding: 18px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row:has([role='switch']) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

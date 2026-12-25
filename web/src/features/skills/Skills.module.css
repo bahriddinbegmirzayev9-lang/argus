@@ -1,0 +1,479 @@
+/* The list. */
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+.row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.row:last-child {
+  padding-bottom: 0;
+}
+.row > div {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.row > div a {
+  justify-self: start;
+  font-size: 1rem;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.24em;
+}
+.row > div a:hover {
+  text-decoration-color: var(--ink-3);
+}
+.row p {
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.row small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+/* The way of a skill, small: written, tested, in use. */
+.way {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 9px;
+  align-self: start;
+  margin-top: 7px;
+}
+.way i {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border: 1.25px solid var(--ink-3);
+  border-radius: 50%;
+}
+.way i[data-done] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.way i + i::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 8px;
+  height: 1px;
+  translate: 0 -0.5px;
+  background: var(--hairline-strong);
+}
+.way i[data-done] + i[data-done]::before {
+  background: var(--ink-2);
+}
+.review {
+  padding: 8px 2px;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.review:hover {
+  text-decoration-color: currentColor;
+}
+
+.none {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+.begin {
+  margin: 22px 0 10px;
+  font-size: var(--text-m);
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+.examples a {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-m);
+  text-decoration: none;
+  transition: border-color var(--fast) var(--ease);
+}
+.examples a:hover {
+  border-color: var(--hairline-strong);
+}
+.examples strong {
+  font-weight: 500;
+}
+.examples span {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.examples small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+
+/* One skill. */
+.purpose {
+  max-width: 68ch;
+}
+.proposal {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 18px 22px 20px;
+  border-radius: var(--r-l);
+}
+.proposal h2 {
+  font-size: var(--text-l);
+}
+.proposal > p {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+.proposal .warning {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+  color: var(--warn);
+}
+.warning svg {
+  margin-top: 3px;
+}
+.changes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.changes h3,
+.tests > li > h4 {
+  margin-bottom: 6px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+.text,
+.answer {
+  max-height: 260px;
+  padding: 10px 14px;
+  overflow: auto;
+  border-radius: var(--r-s);
+  background: var(--well);
+  overflow-wrap: anywhere;
+}
+.text {
+  font-family: var(--font-reading);
+  font-size: var(--text-s);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.text:empty {
+  display: none;
+}
+.given {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  gap: 8px 18px;
+  margin-bottom: 14px;
+}
+.given > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.given dt {
+  overflow-wrap: anywhere;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  line-height: 1.7;
+}
+.given dd {
+  overflow-wrap: anywhere;
+}
+.given dd pre {
+  margin-top: 6px;
+}
+.given small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+/* A long program must not push its tests out of sight. */
+.source pre {
+  max-height: 56dvh;
+}
+.tests {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+/* Right is solid, wrong and not yet known are hollow. As everywhere, only what needs a look has a colour. */
+.tests > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-left: 24px;
+}
+.tests > li::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+.tests > li[data-outcome='passed']::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.tests > li[data-outcome='failed']::before {
+  border-color: var(--warn);
+}
+.tests > li > h3 {
+  font-size: var(--text-m);
+}
+.tests > li > h4 {
+  margin: 10px 0 2px;
+}
+.tests > li > small,
+.tests > li > h3 small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+.tests > li[data-outcome='failed'] > h3 small {
+  color: var(--warn);
+}
+.tests > li > p {
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.tests > li > p:last-of-type {
+  margin-top: 6px;
+}
+.versions,
+.uses {
+  display: grid;
+}
+.versions li,
+.uses li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.versions li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.uses li:first-child {
+  margin-top: 8px;
+}
+.versions a,
+.uses a {
+  justify-self: start;
+  max-width: 100%;
+  overflow: hidden;
+  text-decoration-color: transparent;
+  text-overflow: ellipsis;
+  text-underline-offset: 0.24em;
+  white-space: nowrap;
+}
+.versions a:hover,
+.uses a:hover,
+.versions a[aria-current] {
+  text-decoration-color: var(--ink-3);
+}
+.versions a[aria-current] {
+  font-weight: 560;
+}
+.versions small,
+.uses small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.uses li[data-failed] small {
+  color: var(--warn);
+}
+
+/* Writing one. */
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 860px;
+}
+.from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  color: var(--ink-2);
+}
+.from > :last-child {
+  flex: 0 1 320px;
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  justify-items: start;
+}
+.field > :is(label, span) {
+  color: var(--ink-2);
+}
+.field > :is(input, textarea, ul) {
+  width: 100%;
+}
+.field + .field {
+  margin-top: 18px;
+}
+.field > p {
+  max-width: 68ch;
+}
+/* Text in which every space counts. */
+.code {
+  font-family: var(--font-reading);
+  font-size: var(--text-s);
+  line-height: 1.6;
+  tab-size: 4;
+}
+.program {
+  max-height: 60dvh;
+}
+.inputs {
+  display: grid;
+  gap: 10px;
+}
+.inputs li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) auto minmax(0, 5fr) auto auto;
+  gap: 10px;
+  align-items: center;
+}
+.inputs input[aria-invalid] {
+  border-color: var(--warn);
+}
+.test {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 16px;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+.test legend {
+  float: left;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.test > button {
+  position: absolute;
+  top: 8px;
+  right: 0;
+}
+.test + button {
+  margin-top: 16px;
+}
+.file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+.switched {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+.save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+/* A skill that an answer has proposed. */
+.offers {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.offers li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-m);
+}
+.offers li > svg {
+  align-self: start;
+  margin-top: 1px;
+  color: var(--ink-2);
+}
+.offers li > div {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+.offers strong {
+  font-weight: 500;
+}
+.offers p {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.offers small {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+
+@media (max-width: 760px) {
+  .inputs {
+    gap: 24px;
+  }
+  .inputs li {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .inputs li > :last-child {
+    justify-self: end;
+  }
+  .inputs li > :nth-child(1) {
+    grid-column: 1 / 3;
+  }
+  .inputs li > :nth-child(2) {
+    grid-column: 3;
+  }
+  .inputs li > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .inputs li > :nth-child(4) {
+    grid-column: 1 / 3;
+  }
+  .given {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .offers li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .offers li > a {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

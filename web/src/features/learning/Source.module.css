@@ -1,0 +1,280 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.head > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 32px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  text-decoration: none;
+}
+.head > a:first-child:hover {
+  color: var(--ink);
+}
+.head > a:first-child svg {
+  rotate: 180deg;
+}
+.head > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+}
+.head > div > svg {
+  color: var(--ink-3);
+}
+.head h1 {
+  font-size: var(--text-xl);
+  font-weight: 420;
+  letter-spacing: -0.01em;
+}
+.head > p {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.head p a {
+  margin-left: 10px;
+  color: var(--ink-2);
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.head p a:hover {
+  color: var(--ink);
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 18px 34px;
+  align-items: start;
+}
+.sides h2 {
+  font-size: var(--text-l);
+}
+.beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+.learned {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.learned > h2 {
+  padding-top: 18px;
+}
+.reader {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 84px - 24px);
+  border-radius: var(--r-l);
+}
+.reader > h2 {
+  padding: 18px 24px 12px;
+}
+.reader > [role='alert'] {
+  padding: 0 24px 24px;
+}
+.text {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 24px 28px;
+  border-radius: 0 0 var(--r-l) var(--r-l);
+}
+/* Without room for both sides, one of them is shown, and the page scrolls. */
+@media (max-width: 1240px) {
+  .sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sides[data-view='notes'] .reader,
+  .sides[data-view='text'] .learned {
+    display: none;
+  }
+  .reader {
+    position: static;
+    max-height: none;
+  }
+  .text {
+    overflow: visible;
+    padding-block: 22px 28px;
+  }
+}
+
+/* A book has thousands of these. Only what is seen is laid out. */
+.piece {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+.words {
+  color: var(--ink-2);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.words strong {
+  color: var(--ink);
+  font-weight: 480;
+}
+.piece[data-code] .words,
+.words :is(code, pre) {
+  font: var(--text-xs) / 1.75 var(--font-reading);
+  font-stretch: 87.5%;
+}
+.words pre {
+  margin-block: 0.4em 0.9em;
+  white-space: pre-wrap;
+}
+.words hr {
+  margin-block: 1em;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+.piece small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.moment :is(button, a) {
+  margin-left: -8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.moment :is(button, a):hover {
+  background: rgb(214 226 255 / 0.07);
+  color: var(--ink);
+}
+/* A recording is heard from where its text is clicked. */
+.text [data-at] {
+  transition: color var(--medium);
+}
+.text[data-heard] [data-at] {
+  cursor: pointer;
+}
+.text[data-heard] [data-at]:hover,
+.text [data-said] {
+  color: var(--ink);
+}
+.page {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  margin-top: 10px;
+}
+.file {
+  margin-top: 26px;
+  padding-bottom: 8px;
+  color: var(--ink-2) !important;
+  overflow-wrap: anywhere;
+}
+.file a {
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.piece:first-child > small:first-child {
+  margin-top: 0;
+}
+/* What a model saw stands apart from what the source says itself. */
+.piece[data-origin='seen'] .words {
+  padding-left: 16px;
+  border-left: 1px solid var(--hairline-strong);
+}
+.remark {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 8px;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.picture {
+  display: block;
+  max-width: 100%;
+  margin: 14px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+}
+.picture img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: #fff;
+}
+.shown {
+  display: grid;
+  place-items: center;
+  padding: 8px 22px 24px;
+}
+.shown img {
+  max-width: 100%;
+  max-height: 76dvh;
+  border-radius: var(--r-s);
+  background: #fff;
+}
+/* The words that a statement, an answer or a search pointed at. */
+.text [data-wanted] {
+  padding: 2px 0;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--light) 24%, transparent);
+  color: var(--ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Within a marked passage, what is being said still stands out. */
+.text [data-wanted] [data-said] {
+  background: color-mix(in oklab, var(--light) 36%, transparent);
+}
+
+.tests {
+  display: grid;
+}
+.tests li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.tests li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.tests li:last-child {
+  padding-bottom: 0;
+}
+.tests a {
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+
+@media (max-width: 760px) {
+  .head > div {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .head > div > svg {
+    display: none;
+  }
+}

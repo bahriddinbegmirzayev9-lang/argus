@@ -1,0 +1,164 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.now strong {
+  font-size: var(--text-xl);
+  font-weight: 420;
+}
+.light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 18px var(--light);
+}
+.timer {
+  margin-left: auto;
+}
+.detail {
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+.tableWrap {
+  max-height: 360px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--graphite-4) transparent;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  padding: 0 16px 8px 0;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+  font-weight: 450;
+  text-align: left;
+}
+.table td {
+  padding: 10px 16px 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.table td:first-child {
+  width: 1%;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.table th[scope='row'] {
+  padding: 10px 16px 10px 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 400;
+}
+.numbers td,
+.numbers th:not(:first-child) {
+  width: auto;
+  text-align: right;
+}
+.numbers :is(td, th):last-child {
+  padding-right: 0;
+}
+.numbers small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.footnote {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.runs li {
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.runs li > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.runs li > ol {
+  margin-top: 12px;
+}
+.step {
+  overflow: hidden;
+  color: var(--light-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.step span {
+  color: var(--ink-2);
+}
+.runs li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.runs a {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.connections {
+  display: grid;
+  gap: 12px;
+}
+.connections li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+}
+.connections li > span:first-child {
+  color: var(--ink-2);
+}
+.connections p {
+  width: 100%;
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.setUp {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: var(--text-s);
+  text-underline-offset: 0.24em;
+}
+.problems {
+  display: grid;
+  gap: 14px;
+}
+.problems p {
+  font-size: var(--text-s);
+}
+.problems :is(a, span) {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .numbers :is(td, th):not(:last-child) {
+    padding-right: 8px;
+  }
+}

@@ -1,0 +1,189 @@
+.known {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 18px 40px;
+  align-items: start;
+}
+.none {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.topics {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-height: calc(100dvh - 84px - 24px);
+  overflow: auto;
+}
+.topics header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 12px;
+}
+.topics h3 {
+  font-size: var(--text-m);
+  overflow-wrap: anywhere;
+}
+.topics nav,
+.topics li button,
+.topics > button {
+  width: 100%;
+}
+.topics li button,
+.topics > button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--ink-2);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.topics button:not([popovertarget]):hover {
+  color: var(--ink);
+  background: rgb(214 226 255 / 0.045);
+}
+.topics button[aria-current] {
+  background: var(--graphite-3);
+  color: var(--ink);
+}
+.topics button > :global(.reading) {
+  color: var(--ink-3);
+}
+/* Something in it waits for the user. */
+.topics button[data-asks] > :global(.reading) {
+  color: var(--light-ink);
+}
+
+.chosen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+}
+.chosen header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.chosen header > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+.chosen h2 {
+  font-size: var(--text-l);
+  overflow-wrap: anywhere;
+}
+.chosen h2 a {
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.chosen > section > h2 {
+  margin-bottom: 8px;
+}
+
+.uncompared {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  color: var(--ink-2);
+}
+.conflicts {
+  padding: 22px 24px;
+  border-radius: var(--r-l);
+}
+.conflicts h2 {
+  font-size: var(--text-l);
+}
+.conflicts > p {
+  margin-top: 4px;
+}
+.conflicts > ul {
+  display: grid;
+  gap: 26px;
+  margin-top: 18px;
+}
+.conflicts li {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+/* Two that stand against each other, with the same weight. */
+.against {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.against > div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  padding: 16px 18px 18px;
+  overflow-wrap: anywhere;
+}
+.against > div + div {
+  border-left: 1px solid var(--hairline);
+}
+.against p {
+  font-size: 1rem;
+}
+.against small,
+.against q {
+  color: var(--ink-3);
+  font-size: var(--text-s);
+}
+.against small a {
+  color: var(--ink-2);
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.24em;
+}
+.against button {
+  margin-top: 6px;
+}
+
+@media (max-width: 1240px) {
+  .sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sides > select {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .against {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .against > div + div {
+    border-top: 1px solid var(--hairline);
+    border-left: 0;
+  }
+  .conflicts {
+    padding: 18px;
+  }
+  .chosen header > div:last-child {
+    margin-left: 0;
+  }
+}

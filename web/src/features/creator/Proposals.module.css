@@ -1,0 +1,61 @@
+.none {
+  margin-top: 14px;
+}
+/* Each waits for a decision, so its point is hollow. */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.list > li {
+  position: relative;
+  padding: 18px 0 18px 24px;
+  border-top: 1px solid var(--hairline);
+}
+.list > li:first-child {
+  margin-top: 16px;
+}
+.list > li:last-child {
+  padding-bottom: 0;
+}
+.list > li::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--light-ink);
+  border-radius: 50%;
+}
+.list > li[data-settled]::before {
+  border-color: var(--ink-3);
+  background: var(--ink-3);
+}
+.list h3 {
+  font-size: var(--text-m);
+}
+.list h4 {
+  margin: 16px 0 8px;
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+.list p {
+  max-width: 68ch;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.list small {
+  display: block;
+  color: var(--ink-3);
+}
+.list textarea {
+  width: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}

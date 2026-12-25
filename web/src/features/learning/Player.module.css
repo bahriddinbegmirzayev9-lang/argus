@@ -1,0 +1,107 @@
+.player {
+  display: grid;
+  gap: 16px 26px;
+  align-items: center;
+}
+.player[data-stills] {
+  grid-template-columns: 224px minmax(0, 1fr);
+}
+.still {
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+  transition: box-shadow var(--fast);
+}
+.still:hover {
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+.still img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.player .controls {
+  margin-bottom: 6px;
+}
+.controls select {
+  flex: none;
+  width: auto;
+  margin-left: auto;
+}
+.play {
+  border-radius: 50%;
+}
+.time {
+  color: var(--ink);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.controls i,
+.small i {
+  color: var(--ink-3);
+  font-style: normal;
+}
+/* The hand moves on between two reports of the sound. */
+.player[data-playing] [role='slider'] > span:last-child {
+  transition: left 260ms linear;
+}
+
+.large {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 8px 22px 22px;
+}
+.large > img {
+  justify-self: center;
+  max-width: 100%;
+  /* The name above it and the controls below stay in view. */
+  max-height: calc(88dvh - 154px);
+  border-radius: var(--r-s);
+  background: var(--well);
+}
+.leaf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: var(--text-xs);
+}
+.large select {
+  margin-left: 0;
+}
+.leaf > button:first-child svg {
+  rotate: 180deg;
+}
+
+.small {
+  position: sticky;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  align-self: center;
+  margin: 14px 0;
+  padding: 6px 20px 6px 6px;
+  border-radius: 28px;
+  /* The text goes on underneath. */
+  background-color: var(--glass-solid);
+}
+
+@media (max-width: 760px) {
+  .player[data-stills] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls {
+    flex-wrap: wrap;
+  }
+}

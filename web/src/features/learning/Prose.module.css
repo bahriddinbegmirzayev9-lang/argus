@@ -1,0 +1,32 @@
+.heading {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 480;
+}
+.heading[aria-level='3'] {
+  font-size: 1.1875rem;
+}
+.table {
+  overflow-x: auto;
+  margin-block: 0.4em 0.9em;
+  white-space: normal;
+}
+.table table {
+  border-collapse: collapse;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.table :is(th, td) {
+  min-width: 4em;
+  max-width: 28em;
+  padding: 0.5em 1.4em 0.5em 0;
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  border-bottom: 1px solid var(--hairline-strong);
+  font-weight: 520;
+}
+.table tr + tr td {
+  border-top: 1px solid var(--hairline);
+}

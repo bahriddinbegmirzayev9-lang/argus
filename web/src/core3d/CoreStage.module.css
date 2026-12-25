@@ -1,0 +1,98 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  background: var(--void);
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  transition: opacity 600ms var(--ease);
+  animation: arrive 1400ms var(--ease);
+}
+.stage:not([data-view='away']) .canvas {
+  opacity: 1;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+/* In other sections its light stays at the edge, away from what is being read. */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 100%, transparent 18vmin, var(--void) 88vmin);
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+}
+.stage[data-view='away']::after {
+  opacity: 1;
+}
+/* In a narrower window the text reaches the edge, and so do the times and buttons at the end of a row. */
+@media (max-width: 1240px) {
+  .stage[data-view='away'] .canvas {
+    opacity: 0.24;
+  }
+  .stage[data-view='away']::after {
+    background: radial-gradient(circle at 100% 100%, transparent 8vmin, var(--void) 74vmin);
+  }
+}
+
+/* Without WebGL the core is a flat drawing. */
+.space {
+  position: relative;
+  container-type: size;
+}
+.space[data-flat],
+.space[data-flat]:active {
+  cursor: default;
+}
+.flat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: arrive 1400ms var(--ease);
+}
+.flat path {
+  stroke-width: 0.9;
+}
+/* The corner where the 3D core rests in other sections. */
+.corner {
+  --radius: min(62vh, 42vw);
+  position: absolute;
+  right: calc(var(--radius) * -0.98);
+  bottom: calc(var(--radius) * -0.98);
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+  opacity: 0.5;
+}
+@media (max-width: 1240px) {
+  .corner {
+    opacity: 0.24;
+  }
+}
+/* Twenty steps a second look smooth at this speed and spare a computer that has to draw without help. */
+.slow {
+  animation: turn 90s steps(1800) infinite;
+}
+.slower {
+  animation: turn 150s steps(3000) infinite reverse;
+}
+/* Beside the title of a conversation there is room for the star only. */
+@container (max-width: 90px) {
+  .flat path {
+    stroke-width: 3.4;
+  }
+  .slower,
+  .scale {
+    display: none;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
