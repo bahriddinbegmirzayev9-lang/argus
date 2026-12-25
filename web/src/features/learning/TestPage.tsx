@@ -234,8 +234,8 @@ function Question({
   )
 }
 
-/** What Zehn answered. The right answers stay hidden for questions that the user has not answered yet. */
-function ZehnAnswers({ quiz }: { quiz: Quiz }) {
+/** What Argus answered. The right answers stay hidden for questions that the user has not answered yet. */
+function ArgusAnswers({ quiz }: { quiz: Quiz }) {
   const t = useT()
   const [open, setOpen] = useState(false)
   const answers = answersOf(quiz, 'zehn')
@@ -292,8 +292,8 @@ function Score({ quiz }: { quiz: Quiz }) {
   )
 }
 
-/** Has Zehn answer the same questions, as proof of what it knows. */
-function Zehn({ quiz, localOnly, reload }: { quiz: Quiz; localOnly: boolean; reload: () => Promise<unknown> }) {
+/** Has Argus answer the same questions, as proof of what it knows. */
+function Argus({ quiz, localOnly, reload }: { quiz: Quiz; localOnly: boolean; reload: () => Promise<unknown> }) {
   const t = useT()
   const running = useQuizzing((s) => s.examined.includes(quiz.id))
   const worker = useWorker(localOnly)
@@ -328,7 +328,7 @@ function Zehn({ quiz, localOnly, reload }: { quiz: Quiz; localOnly: boolean; rel
           {errorText(t, failed)}
         </p>
       )}
-      <ZehnAnswers quiz={quiz} />
+      <ArgusAnswers quiz={quiz} />
     </section>
   )
 }
@@ -413,7 +413,7 @@ function Opened({ quiz, setQuiz, reload }: { quiz: Quiz; setQuiz: (quiz: Quiz) =
           )}
         </section>
       )}
-      <Zehn quiz={quiz} localOnly={localOnly} reload={reload} />
+      <Argus quiz={quiz} localOnly={localOnly} reload={reload} />
       <Confirm
         open={asking}
         title={t.learning.tests.removeTitle}

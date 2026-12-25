@@ -8,9 +8,9 @@ import { forgetEverything, openApp } from '../../testing/openApp'
 beforeEach(forgetEverything)
 afterEach(() => vi.unstubAllGlobals())
 
-const PATH = '/home/kimdir/zehn/.env'
+const PATH = '/home/kimdir/argus/.env'
 const status = (values: Partial<ServerStatus> = {}): ServerStatus => ({
-  name: 'Zehn', version: '0.2.0', started_at: Date.now() - 65_000, database_bytes: 1024, file_bytes: 1024,
+  name: 'Argus', version: '0.2.0', started_at: Date.now() - 65_000, database_bytes: 1024, file_bytes: 1024,
   conversations: 3, env_exposed: false, env_path: PATH, trial: null, ...values,
 })
 const deepseek = { ...MODELS.providers[0]!, id: 'deepseek', label: 'DeepSeek' }

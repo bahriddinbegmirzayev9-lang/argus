@@ -10,11 +10,11 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.config import Settings
-from zehn.errors import AppError, ErrorCode
-from zehn.files import media
-from zehn.knowledge.service import kind_of
-from zehn.speech import listen
+from argus.config import Settings
+from argus.errors import AppError, ErrorCode
+from argus.files import media
+from argus.knowledge.service import kind_of
+from argus.speech import listen
 
 from .support import FakeProvider, texts
 from .test_conversations import finished, send

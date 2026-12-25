@@ -31,7 +31,7 @@ export function turnCore({ phase, scale, turn }: Grip) {
 /** What a sign may do while another program is in front. Anything else would change a page that nobody looks at. */
 const ANYWHERE: readonly HandAction[] = ['stop', 'camera_off']
 
-/** A list of a page can only be opened by a real press, so it is shown in Zehn's own way. */
+/** A list of a page can only be opened by a real press, so it is shown in Argus's own way. */
 function ChooseFrom({ select, onClose }: { select: HTMLSelectElement | null; onClose: () => void }) {
   const t = useT()
   return (

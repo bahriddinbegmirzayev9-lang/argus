@@ -16,7 +16,7 @@ const BEGINS = 11
 const GOES_ON = 6
 /** Of the last pieces, so many have to be loud. */
 const LOUD = { of: 6, usual: 4 } as const
-/** While Zehn speaks, it has to be clearer that somebody else does. */
+/** While Argus speaks, it has to be clearer that somebody else does. */
 const LOUD_OVER = { of: 15, usual: 11 } as const
 const OVER = 7
 /** So long it only listens to how loud its own voice arrives. (Pieces) */
@@ -46,7 +46,7 @@ export function loudness(piece: Int16Array): number {
 
 export class Turns {
   private room = -60
-  /** How loud Zehn's own voice arrives here, although the browser takes most of it away. */
+  /** How loud Argus's own voice arrives here, although the browser takes most of it away. */
   private own = -100
   /** For how long it has spoken since this began, in pieces. */
   private spoken = 0
@@ -68,7 +68,7 @@ export class Turns {
     return this.said !== null
   }
 
-  /** The next 20 ms. `over` tells that Zehn is speaking itself at this moment. */
+  /** The next 20 ms. `over` tells that Argus is speaking itself at this moment. */
   hear(piece: Int16Array, over = false): Heard | null {
     const db = loudness(piece)
     this.notice(db, over)

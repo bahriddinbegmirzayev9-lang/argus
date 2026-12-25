@@ -258,7 +258,7 @@ describe('a question for permission', () => {
     await user.click(within(mode).getByRole('button', { name: en.creator.turnOn }))
     await waitFor(() => expect(posted(`steps/${step.id}/decide`)[0]?.body).toEqual({ decision: 'once', words: '' }))
     const [put] = server.calls.filter((c) => c.method === 'PUT' && c.path === 'permissions')
-    expect(put).toMatchObject({ body: { ...now, always: ['files', 'commands', 'internet'] }, headers: { 'x-zehn-creator': 'token-1' } })
+    expect(put).toMatchObject({ body: { ...now, always: ['files', 'commands', 'internet'] }, headers: { 'x-argus-creator': 'token-1' } })
   })
 
   it('is not offered "always" where nothing settles it for good', async () => {

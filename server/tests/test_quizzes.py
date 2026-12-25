@@ -1,4 +1,4 @@
-"""Tests of understanding: written by a model, answered by the user or by Zehn itself."""
+"""Tests of understanding: written by a model, answered by the user or by Argus itself."""
 
 import re
 from collections.abc import Callable
@@ -7,12 +7,12 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.errors import ErrorCode, ProviderError
-from zehn.knowledge.examining import _fitting, _option, _shares, _word_for_word
-from zehn.knowledge.notes import exact
-from zehn.knowledge.quizzes import Item, NewItem
-from zehn.providers.base import Model, Request
-from zehn.schemas import NewQuiz, QuizKind
+from argus.errors import ErrorCode, ProviderError
+from argus.knowledge.examining import _fitting, _option, _shares, _word_for_word
+from argus.knowledge.notes import exact
+from argus.knowledge.quizzes import Item, NewItem
+from argus.providers.base import Model, Request
+from argus.schemas import NewQuiz, QuizKind
 
 from .support import MODEL, FakeProvider
 from .test_library import add, read, settled
@@ -323,7 +323,7 @@ async def test_about_a_topic(api: Api, provider: FakeProvider) -> None:
     assert (await compose(api, 409, topic_id=empty["id"]))["error"]["code"] == "file_no_text"
 
 
-# Zehn takes the test
+# Argus takes the test
 
 
 def solves(known: bool = True, **answers: str) -> Callable[[Request], dict[str, Any]]:
@@ -335,7 +335,7 @@ def solves(known: bool = True, **answers: str) -> Callable[[Request], dict[str, 
     return solve
 
 
-async def test_zehn_takes_the_same_test(api: Api, provider: FakeProvider, quiz: dict[str, Any]) -> None:
+async def test_argus_takes_the_same_test(api: Api, provider: FakeProvider, quiz: dict[str, Any]) -> None:
     right = quiz["questions"][0]["options"].index("100 gradusda") + 1
     solve = solves(Dengiz=f"{right}.", Muz="nol", Togʻda="Bosim past, suv erta qaynaydi.")
     provider.json["_Solution"] = [solve, solve, solve]
@@ -355,7 +355,7 @@ async def test_zehn_takes_the_same_test(api: Api, provider: FakeProvider, quiz: 
     assert (await read(api, quiz["source_id"]))["source"]["check"]["right"] == 3
 
 
-async def test_zehn_says_when_the_library_does_not_know(
+async def test_argus_says_when_the_library_does_not_know(
     api: Api, provider: FakeProvider, quiz: dict[str, Any]
 ) -> None:
     provider.json["_Solution"] = [solves(known=False)] * 3

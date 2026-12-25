@@ -59,7 +59,7 @@ test('what is long is cut at a quiet place, and goes on', () => {
   expect(said[0]!.sound.length / 16_000).toBeCloseTo(24.5, 0)
 })
 
-test('while Zehn speaks, its own voice in the microphone is no interruption', () => {
+test('while Argus speaks, its own voice in the microphone is no interruption', () => {
   const turns = new Turns()
   const echo = piece(-46)
   play(turns, [[QUIET, 1000]])
@@ -68,11 +68,11 @@ test('while Zehn speaks, its own voice in the microphone is no interruption', ()
 })
 
 test.each([
-  ['Zehn, bugun havo qanday?', 'Bugun havo qanday?'],
-  ['hey Zen what time is it', 'What time is it'],
-  ['Зен, включи свет', 'Включи свет'],
-  ['Salom, Zehn!', ''],
-  ['Bugun Zehn bilan gaplashdim', null],
+  ['Argus, bugun havo qanday?', 'Bugun havo qanday?'],
+  ['hey Argos what time is it', 'What time is it'],
+  ['Аргус, включи свет', 'Включи свет'],
+  ['Salom, Argus!', ''],
+  ['Bugun Argus bilan gaplashdim', null],
   ['Zebra', null],
   ['', null],
 ])('the name in %j', (heard, meant) => {

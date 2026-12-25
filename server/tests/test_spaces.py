@@ -6,8 +6,8 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn import spaces
-from zehn.config import Settings
+from argus import spaces
+from argus.config import Settings
 
 type Api = httpx.AsyncClient
 

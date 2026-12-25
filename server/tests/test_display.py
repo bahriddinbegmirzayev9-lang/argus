@@ -12,13 +12,13 @@ from Xlib import XK, X
 from Xlib.display import Display
 from Xlib.ext import composite, xtest
 
-from zehn.desktop.air import Air, Does, Move
-from zehn.desktop.eye import Eye
-from zehn.desktop.pointing import Mark
-from zehn.desktop.ring import Ring
-from zehn.desktop.session import look
-from zehn.desktop.sign import Sign
-from zehn.desktop.x11 import Interrupted, Screen
+from argus.desktop.air import Air, Does, Move
+from argus.desktop.eye import Eye
+from argus.desktop.pointing import Mark
+from argus.desktop.ring import Ring
+from argus.desktop.session import look
+from argus.desktop.sign import Sign
+from argus.desktop.x11 import Interrupted, Screen
 
 pytestmark = pytest.mark.skipif(shutil.which("Xvfb") is None, reason="Xvfb is missing")
 
@@ -195,7 +195,7 @@ def test_the_sign_is_on_top_and_can_be_clicked(made: Made, screen: Screen, displ
 
     def shows() -> bool:
         found = screen.under(sign.area[0] + 20, sign.area[1] + 20)
-        return found is not None and found.app == "zehn-sign"
+        return found is not None and found.app == "argus-sign"
 
     until(shows)
     x, y, width, height = sign.area
@@ -229,10 +229,10 @@ def test_escape_twice_does_the_same_but_only_by_the_user(
 
     assert stops("Escape", "Escape") == 0
     # On this display there is no keyboard but that of programs, so here it stands for the user's.
-    monkeypatch.setattr("zehn.desktop.sign.own_keyboards", lambda _: set())
+    monkeypatch.setattr("argus.desktop.sign.own_keyboards", lambda _: set())
     assert stops("Escape", "Escape") == 1
     assert stops("Escape", "Tab", "Escape") == 0
-    monkeypatch.setattr("zehn.desktop.sign._Escape._WITHIN", 0.1)
+    monkeypatch.setattr("argus.desktop.sign._Escape._WITHIN", 0.1)
     assert stops("Escape", "Escape", pause=0.2) == 0
 
 
@@ -296,8 +296,8 @@ def test_open_menus_are_noticed(made: Made, screen: Screen, display: str) -> Non
 def test_the_sign_of_the_hand_makes_itself_small(
     made: Made, screen: Screen, display: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("zehn.desktop.sign._READ", 0.3)
-    monkeypatch.setattr("zehn.desktop.sign._LEAVE", 0.2)
+    monkeypatch.setattr("argus.desktop.sign._READ", 0.3)
+    monkeypatch.setattr("argus.desktop.sign._LEAVE", 0.2)
     screen.move(600, 400)
     clicks: list[bool] = []
     sign = Sign(display, "uz", lambda: clicks.append(True), whose="hand")
@@ -456,8 +456,8 @@ def test_that_the_user_does_something_is_noticed(made: Made, screen: Screen, eye
 
 
 def test_nobody_watches_without_a_reason(screen: Screen, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("zehn.desktop.eye._TURN", 0.01)
-    monkeypatch.setattr("zehn.desktop.eye._REST", 0.05)
+    monkeypatch.setattr("argus.desktop.eye._TURN", 0.01)
+    monkeypatch.setattr("argus.desktop.eye._REST", 0.05)
     first = screen.watch()
     assert first is not None and screen.watch() is first
     until(lambda: not first.is_open)

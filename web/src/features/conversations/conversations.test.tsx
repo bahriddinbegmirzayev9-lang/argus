@@ -189,7 +189,7 @@ describe('a saved file', () => {
   it('has a name that every file system accepts', () => {
     expect(fileName('Byudjet: 2026/27 "yakuniy"?')).toBe('Byudjet 2026 27 yakuniy.md')
     expect(fileName('../../etc/passwd')).toBe('etc passwd.md')
-    expect(fileName('...')).toBe('Zehn.md')
+    expect(fileName('...')).toBe('Argus.md')
     expect(fileName('a'.repeat(300))).toHaveLength(83)
   })
 

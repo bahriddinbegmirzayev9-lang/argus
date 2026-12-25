@@ -14,7 +14,7 @@ import { PAUSES, Turns } from './turns'
 import { afterName, isEcho, languageOf, orderIn } from './words'
 
 /**
- * Talking with Zehn. The microphone is on from `startVoice` to `endVoice`, and only then. The sound goes to the
+ * Talking with Argus. The microphone is on from `startVoice` to `endVoice`, and only then. The sound goes to the
  * server on this computer, which writes it down and forgets it.
  */
 
@@ -41,7 +41,7 @@ let session = 0
 let turns = new Turns()
 /** What was said in this turn so far. */
 let parts: string[] = []
-/** Zehn was speaking when this turn began. */
+/** Argus was speaking when this turn began. */
 let during = false
 /** When what is being said began. */
 let spokeFrom = 0

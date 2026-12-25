@@ -12,13 +12,13 @@ import httpx
 import numpy as np
 import pytest
 
-from zehn.config import Settings
-from zehn.exactly import Exact
-from zehn.knowledge.folder import Arrived
-from zehn.links import fetch
-from zehn.voice import natural
-from zehn.voice.cyrillic import cyrillic
-from zehn.voice.mouth import even, numbers_of, paced, parts_of
+from argus.config import Settings
+from argus.exactly import Exact
+from argus.knowledge.folder import Arrived
+from argus.links import fetch
+from argus.voice import natural
+from argus.voice.cyrillic import cyrillic
+from argus.voice.mouth import even, numbers_of, paced, parts_of
 
 type Api = httpx.AsyncClient
 
@@ -132,7 +132,7 @@ async def test_what_the_program_says_becomes_a_sound(
         "    sys.stdout.buffer.write(json.dumps({'rate': 16000, 'bytes': len(said)}).encode() + b'\\n' + said)\n"
         "    sys.stdout.buffer.flush()\n"
     )
-    monkeypatch.setattr("zehn.voice.helper.sandbox.apart", lambda *_, **__: [sys.executable, str(program)])
+    monkeypatch.setattr("argus.voice.helper.sandbox.apart", lambda *_, **__: [sys.executable, str(program)])
     await api.post("/api/voice/natural/uz-girl")
     await arrived(api)
     said = await api.post("/api/voice/say", json={"text": "24 ta oʻrik", "voice": "natural/uz-girl", "speed": 1.2})

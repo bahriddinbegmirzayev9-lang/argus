@@ -1,15 +1,17 @@
 import asyncio
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
 import pytest
 from pydantic import BaseModel, Field
 
-from zehn.config import read_environment
-from zehn.errors import ErrorCode, ProviderError
-from zehn.providers import transport
-from zehn.providers.base import (
+from argus.chat.prompt import system_prompt
+from argus.config import read_environment
+from argus.errors import ErrorCode, ProviderError
+from argus.providers import transport
+from argus.providers.base import (
     Calling,
     EmbeddingModel,
     Event,
@@ -27,10 +29,11 @@ from zehn.providers.base import (
     ToolCall,
     Usage,
 )
-from zehn.providers.deepseek import Access, DeepSeek
-from zehn.providers.ollama import Ollama, Options
-from zehn.providers.registry import Registry, usual_model
-from zehn.providers.structured import ask
+from argus.providers.deepseek import Access, DeepSeek
+from argus.providers.names import renamed
+from argus.providers.ollama import Ollama, Options
+from argus.providers.registry import Registry, usual_model
+from argus.providers.structured import ask
 
 from .support import FakeProvider, answer, ndjson, replying, sse
 
@@ -426,7 +429,7 @@ def test_the_key_file_is_read_again_every_time(tmp_path: Path, monkeypatch: pyte
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     env = tmp_path / ".env"
     assert read_environment(env) == {}
-    env.write_text("DEEPSEEK_API_KEY=  sk-one \nOTHER=x\nZEHN_PORT=\n")
+    env.write_text("DEEPSEEK_API_KEY=  sk-one \nOTHER=x\nARGUS_PORT=\n")
     assert read_environment(env) == {"DEEPSEEK_API_KEY": "sk-one"}
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-two")
     assert read_environment(env)["DEEPSEEK_API_KEY"] == "sk-two"
@@ -485,3 +488,33 @@ async def test_ollama_fetches_a_model() -> None:
         with pytest.raises(ProviderError) as failure:
             _ = [step async for step in provider.fetch("bge-m3")]
         assert failure.value.code is code
+
+
+def test_models_have_names_of_argus_and_say_what_they_are() -> None:
+    def model(provider: str, name: str, label: str, local: bool = False) -> Model:
+        return Model(provider, name, label, 8192, 4096, local=local)
+
+    shown = renamed(
+        [
+            model("deepseek", "deepseek-flash", "DeepSeek-V4.1-Flash"),
+            model("deepseek", "deepseek-v4-pro", "DeepSeek-V4-Pro"),
+            model("ollama", "qwen3:4b-instruct", "qwen3:4b-instruct", True),
+            model("ollama", "qwen3-coder:30b", "qwen3-coder:30b", True),
+            model("ollama", "qwen3:4b", "qwen3:4b", True),
+            model("ollama", "gemma3:4b", "gemma3:4b", True),
+        ]
+    )
+    assert [one.label for one in shown] == [
+        "Argus Flash",
+        "Argus Pro",
+        "Argus Local 4B Instruct",
+        "Argus Local Coder 30B",
+        "Argus Local 4B (qwen3:4b)",
+        "Argus Local 4B (gemma3:4b)",
+    ]
+    assert shown[0].origin == "DeepSeek-V4.1-Flash"
+
+
+def test_the_model_is_told_what_it_is() -> None:
+    told = system_prompt(datetime(2026, 12, 25, tzinfo=UTC), origin="DeepSeek-V4.1-Flash")
+    assert "The language model that writes your answers is DeepSeek-V4.1-Flash" in told

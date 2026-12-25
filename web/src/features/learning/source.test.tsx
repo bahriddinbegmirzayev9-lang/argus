@@ -66,7 +66,7 @@ const marked = () => [...reader().querySelectorAll('mark')].map((mark) => mark.t
 const said = (text: string) => within(learned()).getByRole('button', { name: new RegExp(`^${text}`) })
 
 describe('a source', () => {
-  it('shows what it is, what it says, and that Zehn may use it', async () => {
+  it('shows what it is, what it says, and that Argus may use it', async () => {
     await openSource()
     const head = screen.getByRole('heading', { level: 1 }).closest('header')!
     expect(head).toHaveTextContent(`PDF, 2 pages, 2 KB, ${en.learning.used(2)}`)
@@ -177,7 +177,7 @@ describe('a source', () => {
     expect(screen.getByText(en.learning.removed)).toBeInTheDocument()
   })
 
-  it('says what Zehn does not know of it', async () => {
+  it('says what Argus does not know of it', async () => {
     await openSource({
       text_chars: 400_000,
       gaps: [
@@ -201,7 +201,7 @@ describe('a source', () => {
   })
 })
 
-describe('how far Zehn has come', () => {
+describe('how far Argus has come', () => {
   const step = (name: string) => screen.getByRole('heading', { level: 3, name }).closest('li')!
 
   it('studies the rest, shows how it goes on, and can be stopped', async () => {
@@ -251,7 +251,7 @@ describe('how far Zehn has come', () => {
     expect(step(en.learning.steps.tested)).toHaveTextContent(en.learning.score(5, 6))
     const link = await screen.findByRole('link', { name: en.learning.tests.questions(6) })
     expect(link).toHaveAttribute('href', '/learning/tests/quiz')
-    expect(link.closest('li')).toHaveTextContent(`You: ${en.learning.tests.untaken}Zehn: 5 of 6`)
+    expect(link.closest('li')).toHaveTextContent(`You: ${en.learning.tests.untaken}Argus: 5 of 6`)
     await user.click(button(en.learning.test))
     expect(screen.getByRole('combobox', { name: en.learning.tests.about })).toHaveDisplayValue('Fizika.pdf')
   })

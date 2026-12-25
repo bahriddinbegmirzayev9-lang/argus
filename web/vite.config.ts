@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config'
 
 const server: ProxyOptions = {
   // The Python server. It checks the address and origin of the page, so both are passed on unchanged.
-  target: `http://127.0.0.1:${process.env.ZEHN_PORT ?? 8765}`,
+  target: `http://127.0.0.1:${process.env.ARGUS_PORT ?? 8765}`,
   changeOrigin: false,
   // If the server ends in the middle of an answer, the page has to see that, as it does without a proxy.
   configure: (proxy) =>
@@ -16,9 +16,9 @@ const server: ProxyOptions = {
 }
 /** What the Python server writes into the page, for the development server. */
 const extras: Plugin = {
-  name: 'zehn-extras',
+  name: 'argus-extras',
   apply: 'serve',
-  transformIndexHtml: (html) => (loadEnv('', '..', 'ZEHN_').ZEHN_EXTRAS === 'on' ? html.replace('<html ', '<html data-extras="on" ') : html),
+  transformIndexHtml: (html) => (loadEnv('', '..', 'ARGUS_').ARGUS_EXTRAS === 'on' ? html.replace('<html ', '<html data-extras="on" ') : html),
 }
 const proxy = { '/api': server }
 

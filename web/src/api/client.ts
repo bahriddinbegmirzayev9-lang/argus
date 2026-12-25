@@ -178,7 +178,7 @@ async function call(path: string, init: RequestInit = {}): Promise<Response> {
   let response: Response
   try {
     // The first header proves that the request comes from this page: other sites cannot send it.
-    const proof = { 'x-zehn': '1', ...(creatorToken && { 'x-zehn-creator': creatorToken }) }
+    const proof = { 'x-argus': '1', ...(creatorToken && { 'x-argus-creator': creatorToken }) }
     response = await fetch(`/api/${path}`, { ...init, headers: { ...proof, ...init.headers } })
   } catch (error) {
     if (init.signal?.aborted) throw error
@@ -259,7 +259,7 @@ export const api = {
   programs: () => get<DesktopProgram[]>('desktop/programs'),
   openProgram: (id: string) => change<undefined>('POST', `desktop/programs/${encodeURIComponent(id)}/open`),
   /** What the user's hand does goes to the real mouse. `on` is false once the user has clicked on the sign. */
-  /** Lets Zehn watch the screen for as long as this goes on. It ends with `signal`, or when the server ends it. */
+  /** Lets Argus watch the screen for as long as this goes on. It ends with `signal`, or when the server ends it. */
   watchScreen: async (
     language: Schemas['LiveWish']['language'],
     signal: AbortSignal,
@@ -441,7 +441,7 @@ export const api = {
     change<Judged>('POST', `quizzes/${id}/answers`, { item_id, answer, model }),
   /** The user begins from the start. */
   quizAgain: (id: string) => change<Quiz>('POST', `quizzes/${id}/again`),
-  /** Zehn answers the questions. Each answer can be seen as soon as it is there. */
+  /** Argus answers the questions. Each answer can be seen as soon as it is there. */
   examine: (id: string, model: string | null) => change<Quiz>('POST', `quizzes/${id}/take`, { model }),
 
   creator: () => get<CreatorState>('creator'),

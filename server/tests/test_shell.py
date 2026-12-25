@@ -10,12 +10,12 @@ from pathlib import Path
 
 import pytest
 
-from zehn import sandbox
-from zehn.agent.looking import goes_elsewhere, is_light, names_hidden, needs_more, targets
-from zehn.agent.shell import examine
-from zehn.config import Settings
-from zehn.errors import AppError, ErrorCode
-from zehn.security import connection_owner
+from argus import sandbox
+from argus.agent.looking import goes_elsewhere, is_light, names_hidden, needs_more, targets
+from argus.agent.shell import examine
+from argus.config import Settings
+from argus.errors import AppError, ErrorCode
+from argus.security import connection_owner
 
 from .support import FakeProvider, Step, answer, wants
 from .test_agent import Api, allow, asked, decide, finished, send, told
@@ -488,7 +488,7 @@ async def test_one_yes_is_enough_for_the_ordinary_commands_of_a_task(
     api: Api, provider: FakeProvider, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # For a moment after a command, no yes counts: it could have pressed the button itself.
-    monkeypatch.setattr("zehn.desktop.hand._WHILE", 0.0)
+    monkeypatch.setattr("argus.desktop.hand._WHILE", 0.0)
     await allow(api, commands=True, autonomy="full")
     place = tmp_path / "joy"
     place.mkdir()

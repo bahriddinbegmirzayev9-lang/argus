@@ -2,7 +2,7 @@ import { PRODUCT } from '../app/product'
 import { plain } from '../i18n/plain'
 import type { Language } from '../state/settings'
 
-/** What is understood without a model: its own name, "stop", and Zehn's own voice coming back. */
+/** What is understood without a model: its own name, "stop", and Argus's own voice coming back. */
 
 const wordsOf = (text: string) => plain(text).match(/[\p{L}\p{N}]+/gu) ?? []
 const phrases = (...list: string[]) => new Set(list.map((one) => wordsOf(one).join(' ')))
@@ -28,10 +28,10 @@ export function orderIn(text: string): Order | null {
 
 const NAME = plain(PRODUCT.name)
 /** How the recognisers write the name, which none of them has learned. */
-const SPELLINGS = new Set([NAME, 'zen', 'zeyn', 'zein', 'zain', 'zane', 'zehin', 'zehni', 'dzen', 'dzehn', 'zeh', 'zehnn', 'sehn', 'zexn'])
+const SPELLINGS = new Set([NAME, 'argos', 'arguz', 'argis', 'argas', 'arkus', 'argu', 'agus', 'argust', 'orgus', 'urgus', 'argues'])
 const CALLS = new Set(['hey', 'ey', 'hoy', 'hay', 'salom', 'hi', 'ok', 'okey', 'okay', 'privet', 'alo', 'hello'])
 
-/** The rest of what was said, if it began with the name. Null if it was not meant for Zehn. */
+/** The rest of what was said, if it began with the name. Null if it was not meant for Argus. */
 export function afterName(text: string): string | null {
   const parts = text.trim().split(/\s+/)
   const at = CALLS.has(wordsOf(parts[0] ?? '')[0] ?? '') ? 1 : 0
@@ -41,7 +41,7 @@ export function afterName(text: string): string | null {
   return rest.charAt(0).toUpperCase() + rest.slice(1)
 }
 
-/** Whether something is what Zehn has just said itself. The recogniser does not hear every word rightly. */
+/** Whether something is what Argus has just said itself. The recogniser does not hear every word rightly. */
 export function isEcho(heard: string, said: readonly string[]): boolean {
   const words = wordsOf(heard)
   if (words.length === 0) return true

@@ -3,11 +3,11 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from zehn.chat.context import build, estimate_tokens
-from zehn.chat.prompt import system_prompt
-from zehn.errors import ErrorCode, ProviderError
-from zehn.providers.base import Image
-from zehn.schemas import Attachment, Message
+from argus.chat.context import build, estimate_tokens
+from argus.chat.prompt import system_prompt
+from argus.errors import ErrorCode, ProviderError
+from argus.providers.base import Image
+from argus.schemas import Attachment, Message
 
 from .support import MODEL, SEEING
 

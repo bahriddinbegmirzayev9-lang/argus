@@ -13,20 +13,20 @@ from typing import Any
 import pytest
 from PIL import Image
 
-from zehn.desktop import live as living
-from zehn.desktop import tree
-from zehn.desktop.bridge import Desktop
-from zehn.desktop.live import Live
-from zehn.desktop.tree import Tree
-from zehn.providers.base import Request
-from zehn.schemas import LiveState
+from argus.desktop import live as living
+from argus.desktop import tree
+from argus.desktop.bridge import Desktop
+from argus.desktop.live import Live
+from argus.desktop.tree import Tree
+from argus.providers.base import Request
+from argus.schemas import LiveState
 
 from .desktop import BROWSER, CALCULATOR, EDITOR, KEYS, FakeScreen, desktop_with, part
 from .support import FakeProvider, answer, wants
 from .test_agent import allow, finished, send
 from .test_desktop import EYES, Api, Start
 
-PAGE = replace(BROWSER, title="Salom · Zehn — Mozilla Firefox")
+PAGE = replace(BROWSER, title="Salom · Argus — Mozilla Firefox")
 
 
 async def _yes() -> bool:
@@ -382,7 +382,7 @@ async def test_the_next_place_is_shown_once_the_user_has_done_the_first(
         return True
 
     monkeypatch.setattr(desktop, "point_out", point)
-    monkeypatch.setattr("zehn.agent.desk._LONGEST_WAIT", 1)
+    monkeypatch.setattr("argus.agent.desk._LONGEST_WAIT", 1)
     screen.pressed = 0.0
     shown = {"control": 2, "words": "Shuni bosing"}
     provider.scripts = [

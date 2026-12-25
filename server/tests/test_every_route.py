@@ -7,9 +7,9 @@ from typing import Any
 import httpx
 import pytest
 
+from argus.app import create_app
+from argus.config import Settings
 from tests.conftest import Api
-from zehn.app import create_app
-from zehn.config import Settings
 
 #: They look at what is asked themselves: only what loosens a rule needs the creator.
 DECIDE_THEMSELVES = {
@@ -26,7 +26,7 @@ def nothing_outside(monkeypatch: pytest.MonkeyPatch) -> None:
     async def resolve(*_: object) -> list[str]:
         raise OSError("No test asks the internet.")
 
-    monkeypatch.setattr("zehn.links.fetch.resolve", resolve)
+    monkeypatch.setattr("argus.links.fetch.resolve", resolve)
 
 
 @pytest.fixture
@@ -79,7 +79,7 @@ def asked(
     }
     content = about.get("requestBody", {}).get("content", {})
     body = next(iter(content.items()), None)
-    headers = {"x-zehn": "1", "x-file-name": "a.txt"}
+    headers = {"x-argus": "1", "x-file-name": "a.txt"}
     if body is None:
         return httpx.Request(method, f"http://127.0.0.1:8765{path}", params=query, headers=headers)
     kind, inside = body
@@ -89,11 +89,11 @@ def asked(
 
 
 async def test_nothing_changes_for_another_page(api: Api, document: dict[str, Any]) -> None:
-    del api.headers["x-zehn"]
+    del api.headers["x-argus"]
     open_ones = []
     for method, path, about in routes(document):
         request = asked(method, path, about, document)
-        del request.headers["x-zehn"]
+        del request.headers["x-argus"]
         if method != "get" and (await api.send(request)).status_code != 403:
             open_ones.append((method, path))
     assert open_ones == []
@@ -102,7 +102,7 @@ async def test_nothing_changes_for_another_page(api: Api, document: dict[str, An
 async def test_what_is_the_creators_needs_the_creator(api: Api, document: dict[str, Any]) -> None:
     others = {}
     for method, path, about in routes(document):
-        marked = any(one["name"] == "x-zehn-creator" for one in about.get("parameters", []))
+        marked = any(one["name"] == "x-argus-creator" for one in about.get("parameters", []))
         if not marked or (method, path) in DECIDE_THEMSELVES:
             continue
         answer = await api.send(asked(method, path, about, document))

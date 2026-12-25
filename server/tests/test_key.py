@@ -5,8 +5,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from zehn import key as command
-from zehn.config import Settings, read_environment, readable_by_others
+from argus import key as command
+from argus.config import Settings, read_environment, readable_by_others
 
 from .support import replying
 
@@ -25,14 +25,14 @@ def settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Settings:
 
 
 def test_a_working_key_is_saved_for_this_user_only(settings: Settings, capsys: pytest.CaptureFixture[str]) -> None:
-    settings.env_file.with_name(".env.example").write_text("# A comment\nDEEPSEEK_API_KEY=\n# ZEHN_PORT=8765\n")
+    settings.env_file.with_name(".env.example").write_text("# A comment\nDEEPSEEK_API_KEY=\n# ARGUS_PORT=8765\n")
     transport, seen = replying(MODELS, BALANCE)
     command.ask_for_key(settings, transport)
     assert seen[0].headers["authorization"] == f"Bearer {KEY}"
     assert read_environment(settings.env_file) == {"DEEPSEEK_API_KEY": KEY}
     assert not readable_by_others(settings.env_file)
     assert settings.env_file.read_text().startswith("# A comment\n")
-    assert settings.env_file.read_text().endswith("# ZEHN_PORT=8765\n")
+    assert settings.env_file.read_text().endswith("# ARGUS_PORT=8765\n")
     shown = capsys.readouterr().out
     assert "deepseek-flash, deepseek-v4-pro" in shown
     assert "4.20 USD" in shown
@@ -40,12 +40,12 @@ def test_a_working_key_is_saved_for_this_user_only(settings: Settings, capsys: p
 
 
 def test_a_new_key_replaces_the_old_one_and_nothing_else(settings: Settings) -> None:
-    settings.env_file.write_text("ZEHN_PORT=9000\nDEEPSEEK_API_KEY=sk-old-old-old\nOLLAMA_CONTEXT=4096")
+    settings.env_file.write_text("ARGUS_PORT=9000\nDEEPSEEK_API_KEY=sk-old-old-old\nOLLAMA_CONTEXT=4096")
     settings.env_file.chmod(0o644)
     transport, _ = replying(MODELS, BALANCE)
     command.ask_for_key(settings, transport)
     assert read_environment(settings.env_file) == {
-        "ZEHN_PORT": "9000",
+        "ARGUS_PORT": "9000",
         "DEEPSEEK_API_KEY": KEY,
         "OLLAMA_CONTEXT": "4096",
     }

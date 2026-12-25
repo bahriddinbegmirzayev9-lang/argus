@@ -1,7 +1,7 @@
 [project]
-name = "zehn"
+name = "argus"
 version = "0.2.0"
-description = "Local backend for Zehn, a personal AI workstation"
+description = "Local backend for Argus, a personal AI workstation"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.168",
@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.scripts]
-zehn = "zehn.__main__:main"
+argus = "argus.__main__:main"
 
 [dependency-groups]
 dev = [
@@ -35,7 +35,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/zehn"]
+packages = ["src/argus"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -67,7 +67,7 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 # It runs with the Python of the system, whose libraries are not here.
-module = "zehn.desktop.tree_helper"
+module = "argus.desktop.tree_helper"
 ignore_errors = true
 
 [[tool.mypy.overrides]]

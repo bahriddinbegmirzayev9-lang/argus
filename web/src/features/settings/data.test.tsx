@@ -86,7 +86,7 @@ it('goes back to a backup only in Creator Mode, and starts the page anew afterwa
   await waitFor(() => expect(dialog.getByRole('button', { name: en.data.restore })).toBeEnabled())
   await user.click(dialog.getByRole('button', { name: en.data.restore }))
   await waitFor(() => expect(openAnew).toHaveBeenCalledWith('/settings?restored'))
-  expect(server.calls.find((c) => c.path.endsWith('/restore'))?.headers['x-zehn-creator']).toBe('token-1')
+  expect(server.calls.find((c) => c.path.endsWith('/restore'))?.headers['x-argus-creator']).toBe('token-1')
 })
 
 it('says so after the page was loaded anew', async () => {

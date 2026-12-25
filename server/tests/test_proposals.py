@@ -6,9 +6,9 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.config import Settings
-from zehn.errors import ErrorCode, ProviderError
-from zehn.providers.base import Model
+from argus.config import Settings
+from argus.errors import ErrorCode, ProviderError
+from argus.providers.base import Model
 
 from .support import LARGE, FakeProvider, answer, wants
 from .test_agent import asked, decide, finished, send

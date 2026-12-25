@@ -24,7 +24,7 @@ async function openLibrary(values: Partial<Abilities> = {}, handlers: Parameters
   return { ...app, panel, item, sent, change }
 }
 
-describe('what Zehn can read', () => {
+describe('what Argus can read', () => {
   it('says which models do it, and leaves what is missing hollow', async () => {
     const { item } = await openLibrary()
     for (const name of [words.documents, words.web, words.code, words.own, words.recordings, words.youtube]) {

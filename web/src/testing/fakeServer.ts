@@ -5,7 +5,7 @@ import type {
   TaskPage, VoiceInfo, VoiceState, Waiting, Work,
 } from '../api/client'
 
-/** A stand-in for the Zehn server. For tests only: the application never uses it. */
+/** A stand-in for the Argus server. For tests only: the application never uses it. */
 
 let counter = 0
 const newId = () => (++counter).toString(16).padStart(16, '0')
@@ -156,21 +156,21 @@ export const permissionsWith = (values: Partial<PermissionOverview> = {}): Permi
     { name: 'run_python', effect: 'run', missing: null },
     { name: 'search_web', effect: 'web', missing: null },
   ],
-  folders: [{ path: '/home/someone/zehn/data/work', label: 'zehn', access: 'change', local_only: false, own: true, present: true }],
+  folders: [{ path: '/home/someone/argus/data/work', label: 'zehn', access: 'change', local_only: false, own: true, present: true }],
   search: 'wikipedia',
   full: 'no',
   ...values,
 })
 
 export const statusWith = (values: Partial<ServerStatus> = {}): ServerStatus => ({
-  name: 'Zehn',
+  name: 'Argus',
   version: '0.2.0',
   started_at: 1_000,
   database_bytes: 1024,
   file_bytes: 1024,
   conversations: 0,
   env_exposed: false,
-  env_path: '/home/someone/zehn/.env',
+  env_path: '/home/someone/argus/.env',
   trial: null,
   ...values,
 })
@@ -462,7 +462,7 @@ export const backupsWith = (...backups: Backup[]): BackupOverview => ({
   backups,
   policy: { daily: true },
   kept: 7,
-  folder: '/home/someone/zehn/data/backups',
+  folder: '/home/someone/argus/data/backups',
 })
 
 export const MODELS: ModelOverview = {
@@ -475,11 +475,11 @@ export const MODELS: ModelOverview = {
       detail: '',
       models: [
         {
-          id: 'fake/small', provider: 'fake', label: 'Small', context: 8000, thinking: ['off', 'on'],
+          id: 'fake/small', provider: 'fake', label: 'Small', origin: 'small', context: 8000, thinking: ['off', 'on'],
           default_thinking: 'off', vision: false, tools: true, local: true, size: null, exceeds_memory: false,
         },
         {
-          id: 'fake/seeing', provider: 'fake', label: 'Seeing', context: 8000, thinking: ['off'],
+          id: 'fake/seeing', provider: 'fake', label: 'Seeing', origin: 'seeing', context: 8000, thinking: ['off'],
           default_thinking: 'off', vision: true, tools: true, local: false, size: null, exceeds_memory: false,
         },
       ],

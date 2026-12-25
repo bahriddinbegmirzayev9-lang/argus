@@ -214,7 +214,7 @@ function Chosen({
 const totalWaiting = ({ subjects }: LearnedOverview) =>
   subjects.flatMap((subject) => subject.topics).reduce((sum, topic) => sum + waitingNotes(topic.notes), 0)
 
-/** Everything Zehn learned, by subject and topic, and where it contradicts itself. */
+/** Everything Argus learned, by subject and topic, and where it contradicts itself. */
 export function Known() {
   const t = useT()
   const { value: overview, failed } = learned.use()

@@ -5,7 +5,7 @@ from threading import Thread
 
 import pytest
 
-from zehn import menu
+from argus import menu
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -14,13 +14,13 @@ def test_it_can_be_put_into_the_menu_and_taken_out(tmp_path: Path) -> None:
     other = tmp_path / "applications/other.desktop"
     other.parent.mkdir(parents=True)
     other.write_text("not mine")
-    assert "zehn --menu off" in menu.add(ROOT, tmp_path)
-    entry = (tmp_path / "applications/zehn.desktop").read_text()
+    assert "argus --menu off" in menu.add(ROOT, tmp_path)
+    entry = (tmp_path / "applications/argus.desktop").read_text()
     assert 'Exec="' in entry
-    assert 'zehn" --window' in entry
+    assert 'argus" --window' in entry
     # What it starts can be seen, and ended by closing its window.
     assert "Terminal=true" in entry
-    assert (tmp_path / "icons/hicolor/scalable/apps/zehn.svg").read_text().startswith("<svg")
+    assert (tmp_path / "icons/hicolor/scalable/apps/argus.svg").read_text().startswith("<svg")
     menu.add(ROOT, tmp_path)
     assert "taken out" in menu.remove(tmp_path)
     assert "is not in the menu" in menu.remove(tmp_path)
@@ -49,6 +49,6 @@ def somebody_else() -> Iterator[int]:
     server.server_close()
 
 
-def test_only_zehn_counts_as_running(somebody_else: int) -> None:
+def test_only_argus_counts_as_running(somebody_else: int) -> None:
     assert not menu.running(somebody_else)
     assert not menu.running(1)

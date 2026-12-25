@@ -23,7 +23,7 @@ export function useWorker(localOnly: boolean): ModelInfo | null {
 /** Roughly how many tokens a letter takes, with the instructions that go with the text. As the server counts them. */
 const TOKENS = { ru: 0.6, other: 0.4 }
 
-/** How far Zehn has come with a source: whether it read it, studied it, and proved that it knows it. */
+/** How far Argus has come with a source: whether it read it, studied it, and proved that it knows it. */
 export function Steps({ source, work }: { source: Source; work: Work | null }) {
   const t = useT()
   const f = useFormats()

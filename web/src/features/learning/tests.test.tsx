@@ -161,7 +161,7 @@ describe('taking a test', () => {
     await user.click(button(words.seeResult))
     await asked(words.finished)
     expect(screen.getByText(words.you, { selector: 'dt' }).parentElement).toHaveTextContent(words.result(1, 3))
-    expect(screen.getByText('Zehn', { selector: 'dt' }).parentElement).toHaveTextContent(words.untaken)
+    expect(screen.getByText('Argus', { selector: 'dt' }).parentElement).toHaveTextContent(words.untaken)
     // Every question can be looked at again.
     await user.click(button(`${words.question(2, 3)}: ${words.verdicts.partly}`))
     await asked(SHORT.question)
@@ -197,7 +197,7 @@ describe('taking a test', () => {
     expect(button(words.answer)).toBeEnabled()
   })
 
-  it('has Zehn take it too, one answer after the other', async () => {
+  it('has Argus take it too, one answer after the other', async () => {
     let done!: (response: Response) => void
     const attempt = { id: 'z', taker: 'zehn' as const, model: 'Small', started_at: 1_000, finished_at: null }
     const first = answered('q1', { answer: '100', verdict: 'right', found: true })

@@ -100,7 +100,7 @@ export function handOfTime(ms: number, whole: number, onGo: (ms: number) => void
 }
 
 /**
- * The whole source on one line: what was read and studied, where Zehn learned something, and what it does not
+ * The whole source on one line: what was read and studied, where Argus learned something, and what it does not
  * know. Moving along it moves the text, or the recording.
  */
 export function Scale({

@@ -1,6 +1,6 @@
 import pytest
 
-from zehn.chat.language import guess, note
+from argus.chat.language import guess, note
 
 
 @pytest.mark.parametrize(

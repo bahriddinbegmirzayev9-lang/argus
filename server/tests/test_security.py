@@ -5,10 +5,10 @@ from pathlib import Path
 import httpx
 import pytest
 
-from zehn.common import redact
-from zehn.config import Settings
-from zehn.logs import RedactingFormatter
-from zehn.security import connection_owner
+from argus.common import redact
+from argus.config import Settings
+from argus.logs import RedactingFormatter
+from argus.security import connection_owner
 
 
 @pytest.mark.parametrize("host", ["evil.example", "evil.example:8765", "127.0.0.1:9999", "localhost", ""])
@@ -38,9 +38,9 @@ async def test_refuses_other_pages(api: httpx.AsyncClient, headers: dict[str, st
 
 
 async def test_changes_need_the_client_header(api: httpx.AsyncClient) -> None:
-    del api.headers["x-zehn"]
+    del api.headers["x-argus"]
     assert (await api.post("/api/stop")).status_code == 403
-    assert (await api.post("/api/stop", headers={"x-zehn": "1"})).status_code == 200
+    assert (await api.post("/api/stop", headers={"x-argus": "1"})).status_code == 200
 
 
 async def test_large_bodies_are_refused_before_reading(api: httpx.AsyncClient) -> None:

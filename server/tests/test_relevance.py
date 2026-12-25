@@ -11,15 +11,15 @@ from typing import Any
 
 import pytest
 
-from zehn.chat.material import pick
-from zehn.common import Connection
-from zehn.db import Database
-from zehn.knowledge import sources
-from zehn.knowledge.passages import cut
-from zehn.memory.recall import recall
-from zehn.memory.store import Kept
-from zehn.providers.base import Model
-from zehn.schemas import ReadingWishes
+from argus.chat.material import pick
+from argus.common import Connection
+from argus.db import Database
+from argus.knowledge import sources
+from argus.knowledge.passages import cut
+from argus.memory.recall import recall
+from argus.memory.store import Kept
+from argus.providers.base import Model
+from argus.schemas import ReadingWishes
 
 TEXTS = Path(__file__).parent / "texts"
 SAMPLE: dict[str, Any] = json.loads((TEXTS / "notes.json").read_text())

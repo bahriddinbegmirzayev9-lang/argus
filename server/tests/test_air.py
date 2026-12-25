@@ -7,10 +7,10 @@ from typing import Any
 
 import pytest
 
-from zehn.desktop.air import Air, Does, Move, _Hand
-from zehn.desktop.session import Session
-from zehn.desktop.x11 import Button, Window
-from zehn.errors import AppError
+from argus.desktop.air import Air, Does, Move, _Hand
+from argus.desktop.session import Session
+from argus.desktop.x11 import Button, Window
+from argus.errors import AppError
 
 from .conftest import Api
 

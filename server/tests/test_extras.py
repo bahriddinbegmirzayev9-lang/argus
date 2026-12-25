@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from zehn.config import Settings
+from argus.config import Settings
 
 from .conftest import Api
 from .support import FakeProvider, until
@@ -22,11 +22,11 @@ def settings(settings: Settings) -> Settings:
     return replace(settings, extras=False)
 
 
-@pytest.mark.parametrize(("line", "on"), [("", False), ("ZEHN_EXTRAS=off", False), ("ZEHN_EXTRAS=on", True)])
+@pytest.mark.parametrize(("line", "on"), [("", False), ("ARGUS_EXTRAS=off", False), ("ARGUS_EXTRAS=on", True)])
 def test_they_are_off_until_someone_turns_them_on(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, line: str, on: bool
 ) -> None:
-    monkeypatch.delenv("ZEHN_EXTRAS", raising=False)
+    monkeypatch.delenv("ARGUS_EXTRAS", raising=False)
     (tmp_path / ".env").write_text(line)
     assert Settings.load(tmp_path).extras is on
 
@@ -48,7 +48,7 @@ def test_they_are_off_until_someone_turns_them_on(
 async def test_their_addresses_are_refused(api: Api, method: str, path: str) -> None:
     # Also for somebody who has unlocked the permissions.
     token = (await api.post("/api/creator/on", json={"passphrase": None})).json()["token"]
-    answer = await api.request(method, path, json={}, headers={"x-zehn-creator": token})
+    answer = await api.request(method, path, json={}, headers={"x-argus-creator": token})
     assert (answer.status_code, answer.json()["error"]["code"]) == (404, "not_found")
 
 
@@ -56,7 +56,7 @@ async def test_giving_more_still_needs_to_be_unlocked(api: Api) -> None:
     wanted = (await api.get("/api/permissions")).json()["permissions"] | {"commands": True}
     assert (await api.put("/api/permissions", json=wanted)).status_code == 403
     token = (await api.post("/api/creator/on", json={"passphrase": None})).json()["token"]
-    answer = await api.put("/api/permissions", json=wanted, headers={"x-zehn-creator": token})
+    answer = await api.put("/api/permissions", json=wanted, headers={"x-argus-creator": token})
     assert answer.status_code == 200
     assert (await api.get("/api/journal")).status_code == 200
 
@@ -79,7 +79,7 @@ async def test_the_page_is_told(start: Start, settings: Settings) -> None:
 
 
 async def test_the_page_is_told_that_they_are_there(tmp_path: Path) -> None:
-    from zehn.app import _interface
+    from argus.app import _interface
 
     (tmp_path / "index.html").write_text('<html lang="en"></html>')
     page = await _interface(tmp_path, extras=True)("")

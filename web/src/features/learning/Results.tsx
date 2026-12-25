@@ -12,7 +12,7 @@ function Result({ who, result }: { who: string; result: CheckResult | null }) {
   )
 }
 
-/** How the user and Zehn did in a test. */
+/** How the user and Argus did in a test. */
 export function Results({ quiz: { user, zehn } }: { quiz: QuizSummary }) {
   const t = useT()
   return (

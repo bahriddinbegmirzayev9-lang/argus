@@ -10,7 +10,7 @@ export const quizzes = resource(api.quizzes)
 interface Quizzing {
   /** Tests that a model writes now, and those that it could not write. */
   composing: { key: number; name: string; error: ErrorCode | null }[]
-  /** Tests that Zehn takes now. */
+  /** Tests that Argus takes now. */
   examined: string[]
 }
 
@@ -40,7 +40,7 @@ export async function compose(wanted: NewQuiz, name: string): Promise<Quiz | nul
   }
 }
 
-/** Zehn takes a test. Its answers come one by one, and can be read from the test in the meantime. */
+/** Argus takes a test. Its answers come one by one, and can be read from the test in the meantime. */
 export async function examine(id: string, model: string | null): Promise<Quiz> {
   useQuizzing.setState(({ examined }) => ({ examined: [...examined, id] }))
   try {

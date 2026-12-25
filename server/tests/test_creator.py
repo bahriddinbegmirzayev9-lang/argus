@@ -9,10 +9,10 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.__main__ import remove_passphrase
-from zehn.config import Settings
-from zehn.creator import mode as module
-from zehn.errors import ErrorCode, ProviderError
+from argus.__main__ import remove_passphrase
+from argus.config import Settings
+from argus.creator import mode as module
+from argus.errors import ErrorCode, ProviderError
 
 from .support import FakeProvider, until
 from .test_conversations import finished, send
@@ -34,7 +34,7 @@ USUAL = {
 async def turn_on(api: Api, passphrase: str | None = None) -> dict[str, str]:
     reply = await api.post("/api/creator/on", json={"passphrase": passphrase})
     assert reply.status_code == 200, reply.text
-    return {"x-zehn-creator": reply.json()["token"]}
+    return {"x-argus-creator": reply.json()["token"]}
 
 
 @pytest.fixture
@@ -75,7 +75,7 @@ async def test_nothing_about_the_assistant_changes_outside_creator_mode(api: Api
         ("POST", f"/api/journal/{entry['id']}/undo", None),
         ("POST", "/api/backups/2026-12-23-101010-manual-abcd/restore", None),
     ]
-    for headers in ({}, {"x-zehn-creator": "guessed"}):
+    for headers in ({}, {"x-argus-creator": "guessed"}):
         for method, url, body in attempts:
             reply = await api.request(method, url, json=body, headers=headers)
             assert (reply.status_code, reply.json()["error"]["code"]) == (403, "creator_only"), url

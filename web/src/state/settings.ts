@@ -47,15 +47,15 @@ export interface SettingsValues {
   voiceVolume: number
   /** Whether answers are also said aloud when the user writes. */
   aloud: boolean
-  /** Whether the user can interrupt Zehn by speaking. */
+  /** Whether the user can interrupt Argus by speaking. */
   interrupting: boolean
-  /** Whether in a conversation only that counts which begins with Zehn's name. */
+  /** Whether in a conversation only that counts which begins with Argus's name. */
   byName: boolean
   /** How long a silence ends a turn. */
   pause: Pause
 }
 
-/** How fast Zehn speaks. */
+/** How fast Argus speaks. */
 export const VOICE_SPEEDS = [0.6, 1.8] as const
 
 /** First match among the browser's languages, else English. */

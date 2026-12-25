@@ -10,10 +10,10 @@ import httpx
 import numpy as np
 import pytest
 
-from zehn.errors import ErrorCode, ProviderError
-from zehn.knowledge.likeness import FACTS, PASSAGES, QUESTIONS, Range, measure, normal
-from zehn.knowledge.vectors import KINDS, _Index, pack
-from zehn.providers.base import EmbeddingModel
+from argus.errors import ErrorCode, ProviderError
+from argus.knowledge.likeness import FACTS, PASSAGES, QUESTIONS, Range, measure, normal
+from argus.knowledge.vectors import KINDS, _Index, pack
+from argus.providers.base import EmbeddingModel
 
 from .support import MODEL, FakeProvider, answer, texts
 from .test_conversations import finished, send
@@ -200,7 +200,7 @@ async def test_without_a_model_words_still_count(api: Api, provider: Mind) -> No
 async def test_an_answer_does_not_wait_for_a_slow_model(
     api: Api, provider: Mind, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("zehn.knowledge.vectors._PATIENCE", 0.05)
+    monkeypatch.setattr("argus.knowledge.vectors._PATIENCE", 0.05)
     await add(api)
     await known(api)
     provider.gate.clear()

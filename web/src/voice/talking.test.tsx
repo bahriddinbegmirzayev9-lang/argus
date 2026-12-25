@@ -112,12 +112,12 @@ test('what is dictated is written into the field and not sent', async () => {
 test('with its name wanted, everything else is forgotten', async () => {
   useSettings.getState().update({ byName: true })
   const { server, user } = openApp('/', { ...handlers, 'POST messages': () => failure('internal', 500) })
-  await user.click(await screen.findByRole('button', { name: 'Talk with Zehn' }))
+  await user.click(await screen.findByRole('button', { name: 'Talk with Argus' }))
   await speak('I will tell you a secret')
   expect(sent(server, 'POST messages')).toHaveLength(0)
   expect(useVoice.getState()).toMatchObject({ heard: null, ignored: 'name' })
-  expect(status()).toMatch(/Begin with “Zehn”/)
-  await speak('Zehn, what time is it?')
+  expect(status()).toMatch(/Begin with “Argus”/)
+  await speak('Argus, what time is it?')
   expect(sent(server, 'POST messages')[0]).toMatchObject({ text: 'What time is it?' })
   // It was not accepted, so nothing of it is lost.
   expect(screen.getByRole('textbox', { name: 'Message' })).toHaveValue('What time is it?')
@@ -125,10 +125,10 @@ test('with its name wanted, everything else is forgotten', async () => {
 
 test('the microphone is off as soon as its sign is pressed, or the page is left', async () => {
   const { user, router } = openApp('/', handlers)
-  await user.click(await screen.findByRole('button', { name: 'Talk with Zehn' }))
+  await user.click(await screen.findByRole('button', { name: 'Talk with Argus' }))
   await user.click(await screen.findByRole('button', { name: /^Microphone on/ }))
   expect(mic.hear).toBeNull()
-  await user.click(await screen.findByRole('button', { name: 'Talk with Zehn' }))
+  await user.click(await screen.findByRole('button', { name: 'Talk with Argus' }))
   await user.click(screen.getByRole('button', { name: 'Mute the microphone' }))
   expect(mic.muted).toBe(true)
   await speak('Nobody hears this')
@@ -180,7 +180,7 @@ test('in a conversation, what is said is sent, and the answer is said sentence b
     [`GET conversations/${begun.id}`]: () => json(begun),
     [`GET runs/${reply.id}/events`]: () => stream.connect(),
   })
-  await user.click(await screen.findByRole('button', { name: 'Talk with Zehn' }))
+  await user.click(await screen.findByRole('button', { name: 'Talk with Argus' }))
   await waitFor(() => expect(status()).toBe('Listening'))
   await speak('What is pi?')
   expect(sent(server, 'POST messages')[0]).toMatchObject({ text: 'What is pi?', spoken: true })

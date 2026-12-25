@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from zehn.files.moments import HEIGHT, WIDTH, choose
+from argus.files.moments import HEIGHT, WIDTH, choose
 
 
 class Screen:

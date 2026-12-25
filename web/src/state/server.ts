@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { api, codeOf, type ErrorCode, type ModelInfo, type ModelOverview } from '../api/client'
 
-/** What is known about the Zehn server and the models it can use. */
+/** What is known about the Argus server and the models it can use. */
 interface Server {
   /** Null until the first answer. */
   online: boolean | null

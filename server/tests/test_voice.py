@@ -9,12 +9,12 @@ import httpx
 import numpy as np
 import pytest
 
-from zehn.errors import AppError
-from zehn.speech.worker import Models
-from zehn.voice import ears
-from zehn.voice.ears import once
-from zehn.voice.helper import Helper
-from zehn.voice.words import number, ordinal, uzbek
+from argus.errors import AppError
+from argus.speech.worker import Models
+from argus.voice import ears
+from argus.voice.ears import once
+from argus.voice.helper import Helper
+from argus.voice.words import number, ordinal, uzbek
 
 
 @pytest.mark.parametrize(
@@ -149,8 +149,8 @@ while line := sys.stdin.buffer.readline():
 def helper(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Helper:
     program = tmp_path / "echo.py"
     program.write_text(ECHO)
-    monkeypatch.setattr("zehn.voice.helper.sandbox.apart", lambda *_, **__: [sys.executable, str(program)])
-    return Helper("zehn.voice.ears")
+    monkeypatch.setattr("argus.voice.helper.sandbox.apart", lambda *_, **__: [sys.executable, str(program)])
+    return Helper("argus.voice.ears")
 
 
 async def test_the_program_stays_for_the_next_question(helper: Helper) -> None:

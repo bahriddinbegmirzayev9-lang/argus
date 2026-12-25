@@ -246,7 +246,7 @@ interface Changed {
 interface ChangesProps {
   id: string
   steps: readonly Step[]
-  /** Whether these are files of the copy in which Zehn changes its own program. */
+  /** Whether these are files of the copy in which Argus changes its own program. */
   copy: boolean
   children?: ReactNode
 }

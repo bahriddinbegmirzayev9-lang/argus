@@ -83,7 +83,7 @@ describe('permissions', () => {
     await user.click(within(dialog).getByRole('button', { name: en.creator.turnOn }))
     await waitFor(() => expect(toggle(en.security.web)).toHaveAttribute('aria-checked', 'true'))
     expect(calls('PUT', 'permissions')).toHaveLength(1)
-    expect(calls('PUT', 'permissions')[0]?.headers['x-zehn-creator']).toBe('token-1')
+    expect(calls('PUT', 'permissions')[0]?.headers['x-argus-creator']).toBe('token-1')
     // From now on the mode is on.
     await user.click(screen.getByRole('radio', { name: en.security.levels.free }))
     await waitFor(() => expect(calls('PUT', 'permissions')).toHaveLength(2))
@@ -115,7 +115,7 @@ describe('full control', () => {
     expect(calls('POST', 'permissions/full')).toHaveLength(0)
     await user.click(within(dialog).getByRole('button', { name: en.creator.turnOn }))
     expect(await screen.findByText(states.yes)).toBeInTheDocument()
-    expect(calls('POST', 'permissions/full')[0]?.headers['x-zehn-creator']).toBe('token-1')
+    expect(calls('POST', 'permissions/full')[0]?.headers['x-argus-creator']).toBe('token-1')
     // Everything on the page follows: the level, and the folder that is open now.
     expect(screen.getByRole('radio', { name: en.security.levels.full })).toBeChecked()
     expect(screen.getByText('/home/someone')).toBeInTheDocument()
@@ -164,7 +164,7 @@ describe('what is allowed for good', () => {
     expect(calls('PUT', 'permissions')).toHaveLength(0)
     await user.click(within(mode).getByRole('button', { name: en.creator.turnOn }))
     await waitFor(() => expect(level(levels.always)).toBeChecked())
-    expect(calls('PUT', 'permissions')[0]).toMatchObject({ body: { ...full, always: [...KINDS] }, headers: { 'x-zehn-creator': 'token-1' } })
+    expect(calls('PUT', 'permissions')[0]).toMatchObject({ body: { ...full, always: [...KINDS] }, headers: { 'x-argus-creator': 'token-1' } })
     expect(screen.getByText(levelHints.always)).toBeInTheDocument()
     // One kind less, and the level says that something is asked about again.
     await user.click(toggle(always.kinds.erase.name))

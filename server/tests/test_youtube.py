@@ -8,9 +8,9 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.errors import AppError, ErrorCode
-from zehn.links import youtube
-from zehn.links.youtube import Video, choose, sentences_in, understand
+from argus.errors import AppError, ErrorCode
+from argus.links import youtube
+from argus.links.youtube import Video, choose, sentences_in, understand
 
 from .test_library import read
 from .test_links import link

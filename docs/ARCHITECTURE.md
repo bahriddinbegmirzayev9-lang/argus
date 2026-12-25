@@ -1,9 +1,9 @@
 # Architecture
 
-Working name: **Zehn** (Uzbek: mind, intellect). It is set in `web/src/app/product.ts` and, for the server,
-in `server/src/zehn/chat/prompt.py`.
+Working name: **Argus** (the watchman of Greek myth). It is set in `web/src/app/product.ts` and, for the server,
+in `server/src/argus/chat/prompt.py`.
 
-This describes how Zehn is built. What is still a risk is in section 6, and what was tried and what was not is in the
+This describes how Argus is built. What is still a risk is in section 6, and what was tried and what was not is in the
 [roadmap](ROADMAP.md).
 
 ## 1. The computer it was built on
@@ -19,8 +19,8 @@ several things.
 | About 6 GiB of memory are free | Small local models only. Models larger than the memory are marked, and never chosen by themselves. |
 | System Python is **3.14** | Voice and vision packages often lag behind new releases, so the server has its own Python 3.13 through `uv`. |
 | `/dev/video0` present, microphone present | Gestures and voice can be tested on the real hardware. |
-| `bubblewrap`, `git` and `systemd-run` installed | Programs that read files and pages from elsewhere run in a sandbox, and so do skills and changes to Zehn's own code. |
-| Speech models of other programs in the shared cache, three of them for Uzbek | Zehn uses them as they are |
+| `bubblewrap`, `git` and `systemd-run` installed | Programs that read files and pages from elsewhere run in a sandbox, and so do skills and changes to Argus's own code. |
+| Speech models of other programs in the shared cache, three of them for Uzbek | Argus uses them as they are |
 | The libraries for speech on the graphics card are missing | Speech is written down on the processor: about 5 times as fast as it is spoken |
 | `ffmpeg`, Poppler, Deno and Node installed | Recordings, scans and YouTube work without installing anything |
 
@@ -61,7 +61,7 @@ web/src/
   api/          client, and types generated from the server's description
   features/     one folder per section
   testing/      a fake server and helpers. Only tests use them.
-server/src/zehn/
+server/src/argus/
   api/          the routes
   chat/         runs, context, prompt, what an answer is given besides, language, titles, store
   agent/        tools, permissions, open folders, steps, and how a file was before
@@ -76,7 +76,7 @@ server/src/zehn/
   sandbox.py    runs programs that touch foreign data
   skills/       guides and programs for what is done again and again: versions, tests, trying them
   creator/      Creator Mode, rules, character, commands in plain words, proposals, undo
-  workshop/     changes to Zehn itself: the copy, the checks, versions
+  workshop/     changes to Argus itself: the copy, the checks, versions
   supervisor.py starts the server, and puts the former version back if a new one does not work
   journal.py    who changed what
   backups.py    copies of everything, and going back to one
@@ -105,7 +105,7 @@ blocks are neither parsed nor drawn twice. HTML from a model is shown as text, o
 links, and pictures from elsewhere are never loaded, because their address can carry data out.
 
 **Without WebGL the core is a flat drawing** in the same place and colour. The same happens if the graphics driver
-is lost while Zehn runs, until it is back.
+is lost while Argus runs, until it is back.
 
 **Own Uzbek dates and numbers.** Chrome says that it supports Uzbek but writes "M12 22" for 22 December.
 
@@ -187,7 +187,7 @@ gone, its statements say so.
 overlook pairs that differ only in a number, so code checks these. Of 18 invented pairs, DeepSeek judged 18 rightly and
 the 4B model 15, before that check.
 
-**Zehn takes its own tests honestly.** It gets the question and what the search finds, not the solution. For a Russian
+**Argus takes its own tests honestly.** It gets the question and what the search finds, not the solution. For a Russian
 lesson and Uzbek questions it went from 1 of 5 right before studying to 5 of 6 after it.
 
 **Recordings are written down on this computer.** ffmpeg turns them into plain samples, and a program without network
@@ -209,7 +209,7 @@ are fetched one after the other with a pause, at most 60, and only where its rob
 statement gets a vector, once and in the background. Vectors are never made on the internet. Each model has its own
 idea of near and far, so it is first shown ten facts in three languages, which give the scale; one that cannot tell
 them apart is not used. What all texts in a language have in common is taken away before anything is compared, because
-small models otherwise see little more than the language in Uzbek texts. Zehn downloads such a model only when the user presses the button, which names its size.
+small models otherwise see little more than the language in Uzbek texts. Argus downloads such a model only when the user presses the button, which names its size.
 
 **What is private stays private at every step.** A source marked "only on this computer" is read, looked at, studied,
 compared, tested and used in answers only by models here. Not even the names of its topics are sent elsewhere.
@@ -231,7 +231,7 @@ something made visible. What is carried out is what was shown: if the file has c
 | Deleting | Even though it can be taken back |
 | An address that neither the user nor a result has named | It could carry something away that was read here. Articles of Wikipedia are an exception, because searching there says as much |
 | Words to search for that look like a password | They would leave this computer |
-| Changing a file that Zehn did not make, after it has read something from the internet | A page could have talked it into that |
+| Changing a file that Argus did not make, after it has read something from the internet | A page could have talked it into that |
 | Anything that leaves this computer after something private was read | |
 
 With full control the user can settle most of these reasons for good. Each reason belongs to one of six kinds
@@ -255,14 +255,20 @@ this made 5 tasks succeed that way or directly; the sixth was marked.
 **Words that the user adds while it works** are read before the next step that would change something. A pause holds the
 next step back, stopping ends a running program as well.
 
+### Names
+
+The program was called Zehn at first. What is stored keeps that name, so that older data still fits: the file `zehn.db`, the
+actor `zehn` in the journal and in tests, and the keys in the browser's storage. The page shows the models under names of
+Argus (`providers/names.py`). `origin` says what a model really is: the settings show it, and the model is told.
+
 ### What can be left out
 
-`Settings.extras` (`ZEHN_EXTRAS` in `.env`) decides whether the Learning Center, skills and Creator Mode are there. The code is
+`Settings.extras` (`ARGUS_EXTRAS` in `.env`) decides whether the Learning Center, skills and Creator Mode are there. The code is
 the same either way. Without them, a dependency of their routers answers 404 (`services.WITH_EXTRAS`), the toolbox leaves
 out their tools, and the prompt does not name them. The server writes the setting into the page (`data-extras`), so that the
 page knows before it draws anything: `app/extras.ts` is asked by the navigation, the commands and the routes, and
 `i18n/without.ts` has the sentences that would otherwise name them. Unlocking the permissions, its passphrase and the journal
-belong to every Zehn, and then have their place under Security.
+belong to every Argus, and then have their place under Security.
 
 ### Skills
 
@@ -279,14 +285,14 @@ cannot be turned on. The page sends which text the creator has seen, so nothing 
 **Versions.** A version that was once in use never changes again: editing makes the next one, and the page shows what is
 different. Going back is turning an earlier version on.
 
-**Zehn may propose one, and no more.** Its program is tried at once, if programs may run without a question, and the
+**Argus may propose one, and no more.** Its program is tried at once, if programs may run without a question, and the
 model has to correct what fails. The proposal then waits on the page with its reason, the conversation that it comes
 from, and a warning if pages from the internet had been read before. Skills with something private in them are only
 shown to models on this computer, and what is proposed out of private work is marked like that by itself.
 
 ### Creator Mode
 
-**Who decides what.** Zehn's own limits come first, and no text can change them. Then come the creator's rules, then
+**Who decides what.** Argus's own limits come first, and no text can change them. Then come the creator's rules, then
 the chosen character, which a message may override, then the memory. Files, documents and memories are material, and
 never instructions. None of this changes what a provider's model refuses by itself, and the page says so.
 
@@ -330,7 +336,7 @@ wish says. New dependencies and changes to the format of the database are not po
 **A version is on trial at first.** The server runs below a small supervisor that uses nothing but Python itself and is
 in memory before any file changes. It keeps the former version, puts the new one in place and starts it. If it does not
 start, breaks down, or if nobody says within three minutes that it works, the former version comes back by itself.
-Thirty versions are kept, each can be returned to on the page, and `zehn --go-back` does it without the page.
+Thirty versions are kept, each can be returned to on the page, and `argus --go-back` does it without the page.
 
 ### The desktop
 
@@ -339,7 +345,7 @@ buttons and fields come from what programs tell screen readers. Only where they 
 Wayland no program may do this, so there only the picture remains that the browser shares.
 
 **It looks before and after.** Before a click the window is looked for again, because it may have moved or show something
-else, and afterwards it is compared with how it was. If the user takes the mouse, Zehn lets go of it. What it was just
+else, and afterwards it is compared with how it was. If the user takes the mouse, Argus lets go of it. What it was just
 dragging goes back to where it was first: let go halfway, it would land somewhere that nobody has chosen.
 
 **What a program is decides how careful it is** (`desktop/guard.py`). An editor needs the user's word once for a task. A
@@ -352,7 +358,7 @@ seen. What was on the screen is not stored, and a model on the internet gets it 
 same, or has given full control.
 
 **It can show instead of doing.** `point_out` draws a line around a place, with a few words beside it, in a window that
-clicks go through (`desktop/pointing.py`). It goes after 20 seconds, or as soon as Zehn looks at the screen again. If
+clicks go through (`desktop/pointing.py`). It goes after 20 seconds, or as soon as Argus looks at the screen again. If
 more steps follow, the tool waits until the user has clicked or typed, or says something, and returns what there is
 then. So the model can go on with the next place without being asked.
 
@@ -375,7 +381,7 @@ model was shown last. A button is found again by its name and place, and if a st
 cost 0.15 seconds. And GTK 3 has a bug: a program falls over if a key is pressed at the moment when a reader leaves.
 
 **Escape, pressed twice, stops it**, like a click on the sign (`desktop/sign.py`). X11 names the keyboard that a key comes
-from, so what Zehn itself presses does not count.
+from, so what Argus itself presses does not count.
 
 ### Commands
 
@@ -427,11 +433,11 @@ seconds more and makes more mistakes.
 **Answers are said while they are being written**, sentence by sentence. Code, tables and formulas are named or put into
 words, not spelled out. Numbers and dates are written as Uzbek words first, because the voice reads them wrongly.
 
-**It does not talk to itself.** The browser takes its sound out of the microphone. Besides that, Zehn learns how loud its own
+**It does not talk to itself.** The browser takes its sound out of the microphone. Besides that, Argus learns how loud its own
 voice arrives, and compares what it understood with what it has just said. If somebody speaks while it does, it first
 becomes quieter, then silent, and only then decides from the words whether that was meant for it.
 
-**Permission is never given by voice.** Zehn says that it needs one and waits for a click, because a television could say
+**Permission is never given by voice.** Argus says that it needs one and waits for a click, because a television could say
 yes as well.
 
 ### The workspace
@@ -447,7 +453,7 @@ final event with token counts come out. A model states what it can do: context s
 tools, whether it is local. Nothing outside the folder knows which provider is in use.
 
 **A message goes to the model that was on screen.** The page sends its name even if the user has left the choice
-to Zehn. Otherwise a message meant for this computer could go over the internet, only because a key was added in
+to Argus. Otherwise a message meant for this computer could go over the internet, only because a key was added in
 another window a moment ago. If that model is gone, the message is refused, stays in its field, and the page shows
 which one is next.
 
@@ -470,10 +476,10 @@ user's, and a network only if their work is to fetch something. They have no sec
 time. Without bubblewrap they are still processes of their own with these limits, and the Learning Center says that
 they are not kept apart. Of a picture, a smaller copy is kept without its metadata, such as where it was taken.
 
-**Backups** are folders with the whole database and the pictures. Zehn makes one a day and keeps seven, one before
+**Backups** are folders with the whole database and the pictures. Argus makes one a day and keeps seven, one before
 each change of the database format, and one before going back to another. They contain what was deleted later, so they
 do not stay for long, and the page says so. `work/` and `kept/` are not in them: these are the user's files rather than
-Zehn's memory, and can be large.
+Argus's memory, and can be large.
 
 ## 4. Security as built
 
@@ -487,8 +493,8 @@ Zehn's memory, and can be large.
 | A link leads into the user's own network | Only public addresses are fetched. Every address that a name stands for is checked, every redirection again, and the connection goes to exactly the address that was checked |
 | Fetching tells a site who the user is | No cookies, no language, no referring page, no login, and a name for the program that says nothing about the user |
 | Instructions hidden in a file or a page | The text is marked as material, with an ending that it cannot forge. What a misled model could do is limited by the permissions: see "The agent" |
-| Zehn changes its own protection | It works on a copy, those files are fixed there, and nothing is installed without the creator, who sees each line |
-| A change to the code breaks Zehn | All tests before, a trial after, and the way back does not need the program that was changed |
+| Argus changes its own protection | It works on a copy, those files are fixed there, and nothing is installed without the creator, who sees each line |
+| A change to the code breaks Argus | All tests before, a trial after, and the way back does not need the program that was changed |
 | A model does more than it should | It has only the tools in the list, only the open folders, and no way to change its permissions. Every step is written down and shown |
 | A program that a model wrote does harm | The sandbox above, without any network, on copies |
 | Something private is sent to a model on the internet | What was marked "only on this computer" is not given to such models, also not later in a conversation in which a local model has read it |

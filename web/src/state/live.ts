@@ -15,7 +15,7 @@ interface Live {
 
 const OFF: Live = { sees: null, starting: false, ended: null, problem: null }
 
-/** Whether Zehn watches the screen. The server does so for as long as this page keeps the connection open. */
+/** Whether Argus watches the screen. The server does so for as long as this page keeps the connection open. */
 export const useLive = create<Live>(() => OFF)
 
 let watching: AbortController | null = null

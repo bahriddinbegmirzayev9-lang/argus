@@ -9,9 +9,9 @@ from pathlib import Path
 import httpx
 import uvicorn
 
-from zehn.app import create_app
-from zehn.config import Settings
-from zehn.providers.base import Finished, TextDelta
+from argus.app import create_app
+from argus.config import Settings
+from argus.providers.base import Finished, TextDelta
 
 from .support import FakeProvider, until
 from .test_conversations import BLANK
@@ -30,7 +30,7 @@ async def serving(tmp_path: Path, provider: FakeProvider) -> AsyncGenerator[http
     task = asyncio.create_task(server.serve())
     while not server.started:  # noqa: ASYNC110
         await asyncio.sleep(0.01)
-    async with httpx.AsyncClient(base_url=f"http://127.0.0.1:{port}", headers={"x-zehn": "1"}) as client:
+    async with httpx.AsyncClient(base_url=f"http://127.0.0.1:{port}", headers={"x-argus": "1"}) as client:
         yield client
     server.should_exit = True
     await asyncio.wait_for(task, 10)

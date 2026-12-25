@@ -1,7 +1,7 @@
 {
  "openapi": "3.1.0",
  "info": {
-  "title": "Zehn",
+  "title": "Argus",
   "version": "0.2.0"
  },
  "paths": {
@@ -723,7 +723,7 @@
     "operationId": "set_permissions_api_permissions_put",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -736,7 +736,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -791,7 +791,7 @@
     "operationId": "give_full_control_api_permissions_full_post",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -804,7 +804,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -933,7 +933,7 @@
     "operationId": "open_folder_api_folders_post",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -946,7 +946,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -1009,7 +1009,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -1022,7 +1022,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -1748,7 +1748,7 @@
     "operationId": "add_skill_api_skills_post",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -1761,7 +1761,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -1826,7 +1826,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -1839,7 +1839,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -1901,7 +1901,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -1914,7 +1914,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -1971,7 +1971,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -1984,7 +1984,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -2049,7 +2049,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -2062,7 +2062,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -2178,7 +2178,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -2191,7 +2191,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -5493,7 +5493,7 @@
   "/api/quizzes/{quiz_id}/take": {
    "post": {
     "summary": "Take Quiz",
-    "description": "Zehn answers the questions with what it finds in the library. Every answer is saved as soon as it is there.",
+    "description": "Argus answers the questions with what it finds in the library. Every answer is saved as soon as it is there.",
     "operationId": "take_quiz_api_quizzes__quiz_id__take_post",
     "parameters": [
      {
@@ -5557,7 +5557,7 @@
     "operationId": "creator_state_api_creator_get",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -5570,7 +5570,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -5662,7 +5662,7 @@
     "operationId": "turn_off_api_creator_off_post",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -5675,7 +5675,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -5712,7 +5712,7 @@
     "operationId": "change_passphrase_api_creator_passphrase_put",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -5725,7 +5725,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -5772,7 +5772,7 @@
     "operationId": "change_character_api_creator_character_put",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -5785,7 +5785,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -5839,7 +5839,7 @@
     "operationId": "add_rule_api_creator_rules_post",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -5852,7 +5852,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -5906,7 +5906,7 @@
     "operationId": "order_rules_api_creator_rules_order_put",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -5919,7 +5919,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -5987,7 +5987,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6000,7 +6000,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6062,7 +6062,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6075,7 +6075,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6113,7 +6113,7 @@
     "operationId": "plan_command_api_creator_plan_post",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6126,7 +6126,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6191,7 +6191,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6204,7 +6204,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6326,7 +6326,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6339,7 +6339,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6510,7 +6510,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6523,7 +6523,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6647,7 +6647,7 @@
     "operationId": "begin_change_api_code_post",
     "parameters": [
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6660,7 +6660,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6767,7 +6767,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6780,7 +6780,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -6880,7 +6880,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -6893,7 +6893,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -7102,7 +7102,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -7115,7 +7115,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -8553,7 +8553,7 @@
       }
      },
      {
-      "name": "x-zehn-creator",
+      "name": "x-argus-creator",
       "in": "header",
       "required": false,
       "schema": {
@@ -8566,7 +8566,7 @@
          "type": "null"
         }
        ],
-       "title": "X-Zehn-Creator"
+       "title": "X-Argus-Creator"
       }
      }
     ],
@@ -9744,7 +9744,7 @@
      "at"
     ],
     "title": "CheckResult",
-    "description": "How many questions about a source Zehn answered rightly, the last time it was asked."
+    "description": "How many questions about a source Argus answered rightly, the last time it was asked."
    },
    "CodeChange": {
     "properties": {
@@ -11265,7 +11265,7 @@
      "names"
     ],
     "title": "Gap",
-    "description": "A part of a source that Zehn does not know, and why."
+    "description": "A part of a source that Argus does not know, and why."
    },
    "GivenNote": {
     "properties": {
@@ -11915,7 +11915,7 @@
      "expires_at"
     ],
     "title": "ImportedMemory",
-    "description": "What a file says about a memory. Only Zehn's own files say all of it."
+    "description": "What a file says about a memory. Only Argus's own files say all of it."
    },
    "Installation": {
     "properties": {
@@ -13056,6 +13056,10 @@
       "type": "string",
       "title": "Label"
      },
+     "origin": {
+      "type": "string",
+      "title": "Origin"
+     },
      "context": {
       "type": "integer",
       "title": "Context"
@@ -13103,6 +13107,7 @@
      "id",
      "provider",
      "label",
+     "origin",
      "context",
      "thinking",
      "default_thinking",
@@ -15822,7 +15827,7 @@
      "model"
     ],
     "title": "QuizTaker",
-    "description": "Which model answers for Zehn. null means the usual one."
+    "description": "Which model answers for Argus. null means the usual one."
    },
    "ReadingWishes": {
     "properties": {

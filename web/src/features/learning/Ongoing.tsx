@@ -13,7 +13,7 @@ import { KIND_ICONS, stageText } from './facts'
 import css from './Learning.module.css'
 import { sourcePath } from './places'
 
-/** What Zehn reads and studies now, and what is still on its way to it. */
+/** What Argus reads and studies now, and what is still on its way to it. */
 export function Ongoing({ all }: { all: readonly Source[] }) {
   const t = useT()
   const works = useLearning((s) => s.works)
@@ -121,7 +121,7 @@ export function Known({ all }: { all: readonly Source[] }) {
   )
 }
 
-/** What the user brought, but Zehn could not read. It says so, and why. */
+/** What the user brought, but Argus could not read. It says so, and why. */
 export function Troubles({ unread }: { unread: readonly Source[] }) {
   const t = useT()
   const refused = useTeaching((s) => s.arriving).filter((one) => one.error !== null && one.error !== 'source_known')

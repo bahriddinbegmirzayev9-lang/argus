@@ -66,7 +66,7 @@ function Row({ skill, busy, onSwitch }: { skill: Skill; busy: boolean; onSwitch:
   )
 }
 
-/** Everything that Zehn does in a set way. */
+/** Everything that Argus does in a set way. */
 export function SkillsPage() {
   const t = useT()
   const navigate = useNavigate()

@@ -10,15 +10,15 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.chat import runs
-from zehn.chat.circle import Circle
-from zehn.chat.plain import plain
-from zehn.chat.run import Run
-from zehn.config import Settings
-from zehn.errors import ErrorCode, ProviderError
-from zehn.providers.base import Finished, ReasoningDelta, Retrying, TextDelta, Usage
-from zehn.schemas import AnyRunEvent, Message
-from zehn.search import fragments
+from argus.chat import runs
+from argus.chat.circle import Circle
+from argus.chat.plain import plain
+from argus.chat.run import Run
+from argus.config import Settings
+from argus.errors import ErrorCode, ProviderError
+from argus.providers.base import Finished, ReasoningDelta, Retrying, TextDelta, Usage
+from argus.schemas import AnyRunEvent, Message
+from argus.search import fragments
 
 from .support import MODEL, SEEING, TITLE, FakeProvider, answer, texts, until
 
@@ -112,7 +112,7 @@ async def test_the_model_sees_the_whole_conversation(api: Api, provider: FakePro
     await finished(api, await send(api, "Ikki", first))
     asked = provider.requests[-1].messages
     assert texts(asked) == [("user", "Bir"), ("assistant", "Yaxshi"), ("user", "Ikki")]
-    assert asked[0].role == "system" and "Zehn" in asked[0].text
+    assert asked[0].role == "system" and "Argus" in asked[0].text
 
 
 async def test_text_arrives_piece_by_piece_and_late_followers_miss_nothing(
@@ -361,7 +361,7 @@ async def test_a_crash_keeps_what_was_saved(
 
 
 async def test_two_servers_cannot_share_a_folder(api: Api, settings: Settings) -> None:
-    from zehn.services import AlreadyRunning, Services
+    from argus.services import AlreadyRunning, Services
 
     with pytest.raises(AlreadyRunning):
         await Services.create(settings, []).open()

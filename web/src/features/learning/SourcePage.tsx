@@ -234,7 +234,7 @@ function Missing({ failed }: { failed: ErrorCode }) {
   )
 }
 
-/** One source: what it says, beside what Zehn learned from it. */
+/** One source: what it says, beside what Argus learned from it. */
 export function SourcePage() {
   const { id = '' } = useParams()
   const { value: all, failed } = sources.use()

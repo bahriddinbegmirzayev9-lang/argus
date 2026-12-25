@@ -12,7 +12,7 @@ A phase is done when its code runs, its tests pass, and it has been exercised in
 | 5 | Done | Memory, rules, knowledge, retrieval, export and import, backup, Creator Mode for all of these | Memories survive restart; only relevant ones enter a request |
 | L | Done | Learning Center: books, pages, code, pictures, recordings, videos and YouTube are read, studied and tested; contradictions; search by words and by meaning | A question about a lesson is answered with the page or the minute, and what could not be read is named |
 | 6a | Done | Agent loop, tools, permission engine, approvals, record of steps, taking back, stop button | A multi-step task runs, asks before risky steps, and can be stopped |
-| 6b | Done | Skills with tests and versions, proposals, and changes to Zehn's own code, all in Creator Mode | A proposed skill is tested, approved, used, and taken back; a wish about the program is carried out, tested, installed and taken back |
+| 6b | Done | Skills with tests and versions, proposals, and changes to Argus's own code, all in Creator Mode | A proposed skill is tested, approved, used, and taken back; a wish about the program is carried out, tested, installed and taken back |
 | 7 | Built, real voice and microphone open | Speech recognition, speech output, turn-taking, interruption, dictation, its name as a signal | A spoken exchange in each of uz, en, ru, with measured latency |
 | 8 | Built, real hand and camera open | Hand tracking, air mouse, gestures, calibration | Clicking and dragging by hand works with a laptop's camera, in every program |
 | 9 | Done on an invisible desktop, real session only looked at | Desktop bridge for X11, screen, programs, mouse and keyboard, commands | Each action is verified after it runs, and is reversible or approved |
@@ -24,7 +24,7 @@ thing that restrains it. Phase 11 reviews and hardens it.
 
 The Learning Center (L) was added along the way and built before phase 6. It replaces the section "Knowledge" of phase 5.
 
-The Learning Center, skills and Creator Mode are off in a fresh Zehn. `ZEHN_EXTRAS=on` in `.env` turns them on.
+The Learning Center, skills and Creator Mode are off in a fresh Argus. `ARGUS_EXTRAS=on` in `.env` turns them on.
 
 Creator Mode is not a phase of its own. It is the place where the owner decides about each part, so it grows with
 them: rules, character, memory and journal came with phase 5, the rest comes with the agent in phase 6.
@@ -44,9 +44,9 @@ them: rules, character, memory and journal came with phase 5, the rest comes wit
   local model in Uzbek, and all other answers had to wait for it.
 - **Not verified:** a person's voice at a real microphone, echo from real loudspeakers, and how well natural Uzbek and Russian
   are understood. The computer voice was understood well in English, with mistakes in Uzbek and Russian. No model
-  writes the name "Zehn" reliably, so answering only to the name needs trying.
+  writes the name "Argus" reliably, so answering only to the name needs trying.
 - **Natural voices** were added on 2026-12-24: Piper "irina" and "lessac" (63 MB each, MIT), and Meta's MMS for Uzbek in
-  Cyrillic letters (114 MB, CC BY-NC 4.0). Zehn's own recogniser wrote down every Russian and English test sentence
+  Cyrillic letters (114 MB, CC BY-NC 4.0). Argus's own recogniser wrote down every Russian and English test sentence
   nearly word for word, the Uzbek ones with mistakes. A sentence is ready after 0.1 to 1.3 s. No person has judged them.
 - **Face and gaze** were added on the same day: the core follows the head, and answers can be limited to what is said
   while looking at the screen. Tried only with invented faces: the file (3.6 MB) comes when the user presses the button.
@@ -61,7 +61,7 @@ them: rules, character, memory and journal came with phase 5, the rest comes wit
 
 ## Live sight (2026-12-24, late evening)
 
-Zehn can watch the screen while the user works, so that "What is this?" is enough of a question.
+Argus can watch the screen while the user works, so that "What is this?" is enough of a question.
 
 **Works, seen on an invisible desktop with the real DeepSeek:**
 
@@ -86,7 +86,7 @@ is switched on; live sight while talking with a real microphone.
 
 ## Always allowed (2026-12-24, at midnight)
 
-None of the levels under **Security** let Zehn do risky work without a question, and the name of one misled: "Never asks"
+None of the levels under **Security** let Argus do risky work without a question, and the name of one misled: "Never asks"
 meant that risks are left out. It is called "Leaves out risks" now, and "Always allowed" is new, for everything or for one
 of six kinds of things alone.
 
@@ -100,7 +100,7 @@ of six kinds of things alone.
 
 ## Full control, second version (2026-12-24, late evening)
 
-In the first version Zehn saw no network at all, could only look at a terminal, and told the user what to type. That is not
+In the first version Argus saw no network at all, could only look at a terminal, and told the user what to type. That is not
 what "full control" says. Since then:
 
 - **Commands see the real network and the real system.** What only looks runs at once, what changes something is asked
@@ -114,7 +114,7 @@ what "full control" says. Since then:
   installing a program (asked, and refused on purpose), and searching a word through the menu of an editor.
 - **Found that way, and corrected:** the sign on the screen had always been in English; the slowly moving pointer opened
   the menu beside the right one; "not there" was shown as a failure; a second look at a terminal counted as a repetition.
-- **Limits:** without live sight, Zehn looks at the screen step by step, and each step takes one to three seconds. It runs
+- **Limits:** without live sight, Argus looks at the screen step by step, and each step takes one to three seconds. It runs
   on Linux with X11, not on macOS or Windows.
 - **Not verified:** the real password window (the tests use another program in its place, because only the user types
   passwords); Escape on a real keyboard, apart from telling the keyboards apart; the settings of KDE.
@@ -133,7 +133,7 @@ The first version was tried in front of a real camera and was incomplete. Since 
   file in the home folder without asking and could not open a wallet. It emptied a file that it should have deleted, and
   nobody was asked. That is refused now.
 - **Not verified:** the new version with a real hand, and on a real desktop. KDE does not tell the names of buttons until
-  the user turns that on under Computer. Until then Zehn works from the picture, and in browsers asks before each click.
+  the user turns that on under Computer. Until then Argus works from the picture, and in browsers asks before each click.
 
 ## State after phase 11 (2026-12-24)
 
@@ -177,14 +177,14 @@ The first version was tried in front of a real camera and was incomplete. Since 
 
 - Pointer, pinch, drag, six gestures with a choice of what they do, calibration, dead zone, dwell, two hands, and turning
   the camera off with one key.
-- Tried with invented hands in the browser. The real program for finding hands starts under Zehn's rules for the page,
+- Tried with invented hands in the browser. The real program for finding hands starts under Argus's rules for the page,
   but its model has not been downloaded, so **no real hand has been seen yet**.
 
 ## State after phase 6 (2026-12-24)
 
 ### Works, seen in the browser with the real DeepSeek
 
-- **Skills:** made from an example, by hand, and by Zehn itself, which wrote a program, corrected it after a failed test
+- **Skills:** made from an example, by hand, and by Argus itself, which wrote a program, corrected it after a failed test
   and proposed it. Tested, turned on, used in a conversation with right numbers, a new version, and back again.
 - **Proposals:** three failures of the same kind were noticed. Asked about them, DeepSeek proposed a rule where a rule was
   enough, and a change to the program where the assistant cannot do something (5 of 5 invented cases made sense).
@@ -194,7 +194,7 @@ The first version was tried in front of a real camera and was incomplete. Since 
   through: the former version was back after 2 seconds, and DeepSeek found the fault, removed it and wrote a test for it.
 - **The way back:** a version that nobody confirmed was gone after three minutes. Going back at once, and to an older
   version from the list, work too. After a `kill -9` of the supervisor no server is left behind.
-- When a file is not there, Zehn is told which files have a similar name, so it need not guess twice.
+- When a file is not there, Argus is told which files have a similar name, so it need not guess twice.
 
 ### Known limits of the second half of phase 6
 
@@ -238,8 +238,8 @@ The first version was tried in front of a real camera and was incomplete. Since 
 - A video becomes a lesson: sound, the slides at their moments, and the text that follows what is said. A number in an
   answer leads to the minute.
 - Studying, approving, editing, merging, renaming and deleting; subjects and topics; contradictions between sources.
-- Tests with a choice, a short answer or an exercise, for the user and for Zehn itself.
-- What could not be read is named with its reason. Asked about it, Zehn says that it does not know it.
+- Tests with a choice, a short answer or an exercise, for the user and for Argus itself.
+- What could not be read is named with its reason. Asked about it, Argus says that it does not know it.
 - What the page offers depends on what this computer has, and it says what is missing.
 - Firefox 153 as well: sound, slides, keyboard, three languages, wide and narrow windows.
 
@@ -311,7 +311,7 @@ The first version was tried in front of a real camera and was incomplete. Since 
   When a question in Uzbek was about a Russian line in a document, it said that nothing was there, or named the
   wrong person, although it had the whole text. Asked in Russian or English, it found the answer.
 - No model on this computer can see pictures. DeepSeek's Flash can, and read a receipt correctly; the Pro model
-  cannot, and Zehn says so before sending.
+  cannot, and Argus says so before sending.
 - A scanned PDF attached to a message cannot be read, only one in the Learning Center. Of other files, those with
   plain text can be attached.
 - Not checked yet: the real microphone, and Safari.

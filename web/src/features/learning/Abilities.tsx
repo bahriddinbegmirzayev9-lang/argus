@@ -12,7 +12,7 @@ import { Fetching } from './Fetching'
 
 const LANGUAGES = ['uz', 'ru', 'en'] as const
 
-/** Something that Zehn can do here, or cannot. */
+/** Something that Argus can do here, or cannot. */
 function Ability({ name, ready = true, children }: { name: string; ready?: boolean; children?: ReactNode }) {
   return (
     <li data-ready={ready || undefined}>
@@ -107,7 +107,7 @@ function Meaning({ able: { meaning, meant, passages, installation }, act, busy }
 
 type Act = (work: () => Promise<unknown>) => Promise<unknown>
 
-/** What Zehn can read on this computer, and what is missing for the rest. */
+/** What Argus can read on this computer, and what is missing for the rest. */
 export function Abilities() {
   const t = useT()
   const { value: able } = useAbilities()

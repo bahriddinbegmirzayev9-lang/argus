@@ -11,13 +11,13 @@ import httpx
 import pytest
 from PIL import Image, ImageDraw
 
-from zehn.config import Settings
-from zehn.errors import ErrorCode, ProviderError
-from zehn.knowledge import looking, reading
-from zehn.knowledge.order import own_language, ranges
-from zehn.knowledge.passages import LEAST, MOST, cut, cut_code
-from zehn.knowledge.sight import judge
-from zehn.providers.base import Model
+from argus.config import Settings
+from argus.errors import ErrorCode, ProviderError
+from argus.knowledge import looking, reading
+from argus.knowledge.order import own_language, ranges
+from argus.knowledge.passages import LEAST, MOST, cut, cut_code
+from argus.knowledge.sight import judge
+from argus.providers.base import Model
 
 from .support import MODEL, SEEING, FakeProvider, answer, texts
 from .test_conversations import finished, send
@@ -344,7 +344,7 @@ async def test_a_picture_is_described_by_a_model(api: Api, provider: FakeProvide
     # The answer is told that a model only saw this.
     await finished(api, await send(api, "Barg glukozani nimadan hosil qiladi?"))
     assert "described from a picture" in texts(provider.asked()[0].messages)[0][1]
-    assert provider.looked()[0].model == SEEING
+    assert provider.looked()[0].model.id == SEEING.id
 
 
 async def test_a_private_picture_is_not_shown_to_a_model_elsewhere(api: Api, provider: FakeProvider) -> None:

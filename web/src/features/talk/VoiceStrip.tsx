@@ -12,7 +12,7 @@ import css from './VoiceStrip.module.css'
 /** Which parts of the spectrum the five lines show. Speech is mostly in the lower half. */
 const PARTS = [3, 7, 11, 16, 21]
 
-/** Moves with what the microphone hears, or with Zehn's voice. */
+/** Moves with what the microphone hears, or with Argus's voice. */
 function Lines({ on }: { on: boolean }) {
   const host = useRef<HTMLSpanElement>(null)
   useEffect(() => {

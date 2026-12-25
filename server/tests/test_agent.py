@@ -10,12 +10,12 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.agent import acting
-from zehn.chat import run as running
-from zehn.chat import runs
-from zehn.config import Settings
-from zehn.errors import ErrorCode, ProviderError
-from zehn.providers.base import Finished, TextDelta, Usage
+from argus.agent import acting
+from argus.chat import run as running
+from argus.chat import runs
+from argus.config import Settings
+from argus.errors import ErrorCode, ProviderError
+from argus.providers.base import Finished, TextDelta, Usage
 
 from .support import LARGE, MODEL, FakeProvider, answer, texts, until, wants
 
@@ -72,7 +72,7 @@ async def allow(api: Api, **changes: Any) -> None:
     """Sets permissions the way the user does, in Creator Mode."""
     token = (await api.post("/api/creator/on", json={"passphrase": None})).json()["token"]
     given = (await api.get("/api/permissions")).json()["permissions"]
-    response = await api.put("/api/permissions", json=given | changes, headers={"x-zehn-creator": token})
+    response = await api.put("/api/permissions", json=given | changes, headers={"x-argus-creator": token})
     assert response.status_code == 200, response.text
 
 
@@ -344,7 +344,7 @@ async def test_a_mistake_in_a_tool_does_not_end_the_answer(
     def broken(*_: object, **__: object) -> None:
         raise RuntimeError("private details")
 
-    monkeypatch.setattr("zehn.agent.thinking.evaluate", broken)
+    monkeypatch.setattr("argus.agent.thinking.evaluate", broken)
     provider.scripts = [wants(("calculate", {"expressions": ["1 + 1"]})), answer("Hisoblay olmadim.")]
     message = await finished(api, await send(api, "Hisobla."))
     assert message["steps"][0]["error"] == "internal" and message["content"] == "Hisoblay olmadim."
@@ -613,7 +613,7 @@ async def test_what_was_deleted_earlier_is_known_to_be_gone(
     begun = await send(api, "Ikkita fayl yoz, birinchisini oʻchir.")
     await decide(api, await asked(api), "once")
     await finished(api, begun)
-    (settings.work / "b.txt").unlink()  # By the user, without Zehn.
+    (settings.work / "b.txt").unlink()  # By the user, without Argus.
     first = await finished(api, await send(api, "a.txt qani?"))
     second = await finished(api, await send(api, "b.txt qani?"))
     assert first["absent"] == [] and second["absent"] == ["work/b.txt"]
@@ -705,7 +705,7 @@ async def test_a_request_that_does_not_fit_is_sent_again_with_less(
 
 
 async def test_calls_that_are_no_json_can_be_sent_back(api: Api, provider: FakeProvider) -> None:
-    from zehn.providers.base import ToolCall
+    from argus.providers.base import ToolCall
 
     broken = Finished("tool_calls", tool_calls=(ToolCall("", "clock", '{"zone": '), ToolCall("", "clock", "{}")))
     provider.scripts = [[broken], answer("Besh.")]

@@ -39,6 +39,59 @@ wheels = [
 ]
 
 [[package]]
+name = "argus"
+version = "0.2.0"
+source = { editable = "." }
+dependencies = [
+    { name = "fastapi" },
+    { name = "faster-whisper" },
+    { name = "httpx" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "pydantic" },
+    { name = "pypdf", extra = ["crypto"] },
+    { name = "python-dotenv" },
+    { name = "python-xlib" },
+    { name = "uvicorn" },
+    { name = "yt-dlp" },
+    { name = "yt-dlp-ejs" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "ruff" },
+    { name = "types-python-xlib" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastapi", specifier = ">=0.168" },
+    { name = "faster-whisper", specifier = ">=1.2" },
+    { name = "httpx", specifier = ">=0.29" },
+    { name = "numpy", specifier = ">=2.5" },
+    { name = "pillow", specifier = ">=13" },
+    { name = "pydantic", specifier = ">=2.14" },
+    { name = "pypdf", extras = ["crypto"], specifier = ">=7.4" },
+    { name = "python-dotenv", specifier = ">=1.2" },
+    { name = "python-xlib", specifier = ">=0.33" },
+    { name = "uvicorn", specifier = ">=0.58" },
+    { name = "yt-dlp", specifier = ">=2026.12" },
+    { name = "yt-dlp-ejs", specifier = ">=0.9" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=2.5" },
+    { name = "pytest", specifier = ">=9.2" },
+    { name = "pytest-asyncio", specifier = ">=1.5" },
+    { name = "ruff", specifier = ">=0.17" },
+    { name = "types-python-xlib", specifier = ">=0.33.0.20261206" },
+]
+
+[[package]]
 name = "ast-serialize"
 version = "0.13.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1391,57 +1444,4 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/27/96/c5f49d5956321b53527da3081dba59f09b9485916e03208a66456045b734/yt_dlp_ejs-0.9.0.tar.gz", hash = "sha256:2a2c83c142f2db31bb088bbd40eb29ea3cd4740d501d7d4d895a7d29f3582561", size = 48644, upload-time = "2026-12-05T23:06:25.014Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/96/5b/283da7401a1450e3da44781dc95c6877ffb66769094e4cccf2a3f5443a66/yt_dlp_ejs-0.9.0-py3-none-any.whl", hash = "sha256:26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b", size = 48415, upload-time = "2026-12-05T23:06:23.648Z" },
-]
-
-[[package]]
-name = "zehn"
-version = "0.2.0"
-source = { editable = "." }
-dependencies = [
-    { name = "fastapi" },
-    { name = "faster-whisper" },
-    { name = "httpx" },
-    { name = "numpy" },
-    { name = "pillow" },
-    { name = "pydantic" },
-    { name = "pypdf", extra = ["crypto"] },
-    { name = "python-dotenv" },
-    { name = "python-xlib" },
-    { name = "uvicorn" },
-    { name = "yt-dlp" },
-    { name = "yt-dlp-ejs" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "ruff" },
-    { name = "types-python-xlib" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "fastapi", specifier = ">=0.168" },
-    { name = "faster-whisper", specifier = ">=1.2" },
-    { name = "httpx", specifier = ">=0.29" },
-    { name = "numpy", specifier = ">=2.5" },
-    { name = "pillow", specifier = ">=13" },
-    { name = "pydantic", specifier = ">=2.14" },
-    { name = "pypdf", extras = ["crypto"], specifier = ">=7.4" },
-    { name = "python-dotenv", specifier = ">=1.2" },
-    { name = "python-xlib", specifier = ">=0.33" },
-    { name = "uvicorn", specifier = ">=0.58" },
-    { name = "yt-dlp", specifier = ">=2026.12" },
-    { name = "yt-dlp-ejs", specifier = ">=0.9" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy", specifier = ">=2.5" },
-    { name = "pytest", specifier = ">=9.2" },
-    { name = "pytest-asyncio", specifier = ">=1.5" },
-    { name = "ruff", specifier = ">=0.17" },
-    { name = "types-python-xlib", specifier = ">=0.33.0.20261206" },
 ]

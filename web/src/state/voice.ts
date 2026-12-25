@@ -27,7 +27,7 @@ interface Voice {
 
 export const useVoice = create<Voice>()(() => ({ mode: 'off', phase: 'waiting', muted: false, heard: null, took: null, ignored: null }))
 
-/** What Zehn is saying: the id of a message, or a name for something else. */
+/** What Argus is saying: the id of a message, or a name for something else. */
 export const useSaying = create<{ about: string | null }>()(() => ({ about: null }))
 
 /** What there is to listen and to speak with. */

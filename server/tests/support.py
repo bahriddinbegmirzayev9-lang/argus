@@ -8,8 +8,8 @@ from typing import Any
 
 import httpx
 
-from zehn.errors import ProviderError
-from zehn.providers.base import (
+from argus.errors import ProviderError
+from argus.providers.base import (
     Balance,
     Calling,
     Event,

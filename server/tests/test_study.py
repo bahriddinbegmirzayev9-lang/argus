@@ -9,13 +9,13 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.errors import ErrorCode, ProviderError
-from zehn.knowledge import service, study
-from zehn.knowledge.compare import other_amount
-from zehn.knowledge.passages import sentences as sentences_in
-from zehn.knowledge.study import Page, Sentence, _Learned, _Picked, check
-from zehn.providers.base import Model, Request
-from zehn.schemas import Origin
+from argus.errors import ErrorCode, ProviderError
+from argus.knowledge import service, study
+from argus.knowledge.compare import other_amount
+from argus.knowledge.passages import sentences as sentences_in
+from argus.knowledge.study import Page, Sentence, _Learned, _Picked, check
+from argus.providers.base import Model, Request
+from argus.schemas import Origin
 
 from .support import MODEL, FakeProvider, texts
 from .test_conversations import finished, send

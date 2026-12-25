@@ -12,7 +12,7 @@ export function fileName(title: string): string {
     .replace(/^[. ]+|[. ]+$/g, '')
     .slice(0, 80)
     .trim()
-  return `${safe || 'Zehn'}.md`
+  return `${safe || 'Argus'}.md`
 }
 
 /** The version of the conversation that is on screen, as a document. */

@@ -4,10 +4,10 @@ from pathlib import Path
 import httpx
 import pytest
 
-from zehn.app import create_app
-from zehn.config import Settings
-from zehn.desktop.air import Air
-from zehn.desktop.bridge import Desktop
+from argus.app import create_app
+from argus.config import Settings
+from argus.desktop.air import Air
+from argus.desktop.bridge import Desktop
 
 from .support import FakeProvider
 
@@ -48,7 +48,7 @@ async def start(settings: Settings, provider: FakeProvider) -> AsyncGenerator[Ca
         lifespan = app.router.lifespan_context(app)
         await lifespan.__aenter__()
         client = httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8765", headers={"x-zehn": "1"}
+            transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8765", headers={"x-argus": "1"}
         )
         open_now.append((lifespan, client))
         return client

@@ -9,12 +9,12 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.config import Settings
-from zehn.errors import AppError, ErrorCode
-from zehn.links import fetch as module
-from zehn.links import site
-from zehn.links.addresses import archives, understand
-from zehn.links.fetch import is_public
+from argus.config import Settings
+from argus.errors import AppError, ErrorCode
+from argus.links import fetch as module
+from argus.links import site
+from argus.links.addresses import archives, understand
+from argus.links.fetch import is_public
 
 from .support import FakeProvider, texts
 from .test_conversations import finished, send
@@ -159,7 +159,7 @@ async def test_an_article_is_read_without_what_is_around_it(api: Api, web: Web, 
     # The picture is not fetched, and nobody is led to believe that it was.
     assert source["gaps"] == [{"what": "picture", "why": "not_seen", "count": 1, "ranges": [], "names": []}]
     [request] = web.requests
-    assert request.headers["user-agent"].startswith("Zehn/")
+    assert request.headers["user-agent"].startswith("Argus/")
     assert not {"cookie", "referer", "accept-language", "authorization"} & set(request.headers)
 
     begun = await finished(api, await send(api, "Fotosintezda kislorod qaysi bosqichda ajraladi?"))

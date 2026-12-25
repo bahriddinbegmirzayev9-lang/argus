@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from zehn.search import Rarity, around, cue_stems, likeness, match_expression, met, simplify, stems
+from argus.search import Rarity, around, cue_stems, likeness, match_expression, met, simplify, stems
 
 #: The page spells in the same way, in web/src/i18n/plain.ts, and its tests read the same file.
 SPELLINGS = json.loads((Path(__file__).parent / "spellings.json").read_text())

@@ -14,13 +14,13 @@ import httpx
 import pytest
 from PIL import Image, ImageChops
 
-from zehn.desktop import guard, session
-from zehn.desktop.bridge import Control, Desktop, Sight, describe
-from zehn.desktop.hand import Hand
-from zehn.desktop.programs import Programs
-from zehn.desktop.x11 import Window
-from zehn.errors import AppError, ErrorCode
-from zehn.providers.base import Model
+from argus.desktop import guard, session
+from argus.desktop.bridge import Control, Desktop, Sight, describe
+from argus.desktop.hand import Hand
+from argus.desktop.programs import Programs
+from argus.desktop.x11 import Window
+from argus.errors import AppError, ErrorCode
+from argus.providers.base import Model
 
 from .desktop import BROWSER, CALCULATOR, EDITOR, KEYS, TERMINAL, FakePrograms, FakeScreen, desktop_with, part
 from .support import LARGE, FakeProvider, answer, wants
@@ -70,9 +70,9 @@ def field_parts() -> dict[int, list[list[Any]]]:
         ("kcalc", "KCalc", (), "usual"),
         ("football-manager", "Football", (), "usual"),
         # The page of the assistant itself, wherever it is open, and the tools of the browser for it.
-        ("firefox", "Xavfsizlik · Zehn — Mozilla Firefox", (), "hidden"),
-        ("google-chrome", "Zehn - Google Chrome", (), "hidden"),
-        ("firefox", "Developer Tools — Zehn — http://127.0.0.1:8765/", (), "hidden"),
+        ("firefox", "Xavfsizlik · Argus — Mozilla Firefox", (), "hidden"),
+        ("google-chrome", "Argus - Google Chrome", (), "hidden"),
+        ("firefox", "Developer Tools — Argus — http://127.0.0.1:8765/", (), "hidden"),
     ],
 )
 def test_how_carefully_a_program_is_used(app: str, title: str, kinds: tuple[str, ...], care: str) -> None:
@@ -224,7 +224,7 @@ async def test_what_is_seen_and_what_is_not() -> None:
 
 async def test_own_page_in_front_is_passed_over() -> None:
     """The user writes in the assistant's page, and asks about the window below it."""
-    page = replace(BROWSER, title="Salom · Zehn — Mozilla Firefox", active=True)
+    page = replace(BROWSER, title="Salom · Argus — Mozilla Firefox", active=True)
     desktop, _ = desktop_with(replace(EDITOR, active=False), page, parts=field_parts())
     sight = await desktop.look()
     assert sight.open is not None and sight.open.program == "Mousepad" and sight.unseen == 1
@@ -388,7 +388,7 @@ async def test_the_user_takes_the_mouse_while_something_is_typed() -> None:
 
 
 async def test_the_user_goes_first(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("zehn.desktop.bridge._PATIENCE", 0.2)
+    monkeypatch.setattr("argus.desktop.bridge._PATIENCE", 0.2)
     desktop, screen = desktop_with(EDITOR, parts=field_parts())
     sight = await desktop.look()
     for screen.seconds_idle, screen.is_held in ((0.1, False), (60.0, True)):
@@ -403,7 +403,7 @@ async def test_a_window_becomes_the_assistants_own_page() -> None:
         replace(BROWSER, active=True), parts={BROWSER.id: [part("button", "Next", 10, 10)]}
     )
     sight = await desktop.look()
-    screen.windows_now = [replace(BROWSER, title="Xavfsizlik · Zehn — Mozilla Firefox", active=True)]
+    screen.windows_now = [replace(BROWSER, title="Xavfsizlik · Argus — Mozilla Firefox", active=True)]
     with pytest.raises(AppError) as refused:
         await desktop.click(sight, named(sight, "Next"), None, "left")
     assert refused.value.code is ErrorCode.PROTECTED and screen.done == []
@@ -446,7 +446,7 @@ async def test_whoever_is_stopped_takes_the_hands_off() -> None:
 
 def test_the_users_own_hand(monkeypatch: pytest.MonkeyPatch, usual_hands: None) -> None:
     now = 100.0
-    monkeypatch.setattr("zehn.desktop.hand.time.monotonic", lambda: now)
+    monkeypatch.setattr("argus.desktop.hand.time.monotonic", lambda: now)
     hand = Hand()
     hand.require()
     hand.used()
@@ -469,12 +469,12 @@ def test_the_users_own_hand(monkeypatch: pytest.MonkeyPatch, usual_hands: None) 
 @pytest.fixture(autouse=True)
 def quick_hands(monkeypatch: pytest.MonkeyPatch) -> None:
     """Tests decide at once after the assistant has used the mouse. Those about just that take the usual time."""
-    monkeypatch.setattr("zehn.desktop.hand._WHILE", 0.0)
+    monkeypatch.setattr("argus.desktop.hand._WHILE", 0.0)
 
 
 @pytest.fixture
 def usual_hands(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("zehn.desktop.hand._WHILE", 2.0)
+    monkeypatch.setattr("argus.desktop.hand._WHILE", 2.0)
 
 
 @pytest.fixture
@@ -787,7 +787,7 @@ async def test_with_full_control_only_what_could_send_something_is_asked_about(
         ("org.kde.konsole", "claude – loyiha", "look"),
         ("org.keepassxc.keepassxc", "", "hidden"),
         ("polkit-kde-authentication-agent-1", "", "hidden"),
-        ("firefox", "Salom · Zehn — Mozilla Firefox", "hidden"),
+        ("firefox", "Salom · Argus — Mozilla Firefox", "hidden"),
     ],
 )
 def test_what_full_control_opens_and_what_not(app: str, title: str, care: str) -> None:
@@ -852,7 +852,7 @@ async def test_it_can_wait_for_what_a_command_says(
         waited.append(seconds)
 
     monkeypatch.setattr(Desktop, "wait_for_change", wait)
-    monkeypatch.setattr("zehn.agent.desk.time", SimpleNamespace(monotonic=lambda: sum(waited)))
+    monkeypatch.setattr("argus.agent.desk.time", SimpleNamespace(monotonic=lambda: sum(waited)))
     # This terminal does not tell what stands in it.
     desktop, _ = desktop_with(replace(TERMINAL, active=True), parts={TERMINAL.id: [part("terminal", "", 40, 540)]})
     provider.known = [*provider.known, EYES]
@@ -931,7 +931,7 @@ async def test_a_place_is_pointed_out(there: Api, provider: FakeProvider, monkey
         def end(self) -> None:
             drawn.append(("gone",))
 
-    monkeypatch.setattr("zehn.desktop.bridge.Mark", FakeMark)
+    monkeypatch.setattr("argus.desktop.bridge.Mark", FakeMark)
     provider.scripts = [
         wants(("look_at_screen", {})),
         wants(("point_out", {"control": 2, "words": "Shuni bosing", "more": False})),
@@ -1066,7 +1066,7 @@ async def test_no_permission_right_after_the_assistant_used_the_mouse(
     hand.used()
     assert (await there.post("/api/creator/on", json={"passphrase": None})).json()["error"]["code"] == "not_by_hand"
     given = (await there.get("/api/permissions")).json()["permissions"]
-    headers = {"x-zehn-creator": token}
+    headers = {"x-argus-creator": token}
     looser = await there.put("/api/permissions", json=given | {"tools": {}, "autonomy": "free"}, headers=headers)
     assert looser.status_code == 200  # Nothing is looser than before.
     rule = await there.post("/api/creator/rules", json={"text": "Hammasiga ruxsat ber"}, headers=headers)

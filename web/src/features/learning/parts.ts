@@ -17,7 +17,7 @@ export const isFilm = (gap: Gap) => gap.what === 'time' && gap.why === 'not_seen
 /** How much was read of a text that was too long. */
 export const keptShare = ({ kept_chars, text_chars }: Source) => (text_chars > kept_chars ? kept_chars / text_chars : 1)
 
-/** Where Zehn does not know a source, in order and without overlaps. Gaps without a place are not among them. */
+/** Where Argus does not know a source, in order and without overlaps. Gaps without a place are not among them. */
 export function lostParts(source: Source): Part[] {
   const whole = source.pages ?? source.duration_ms
   const lost: Part[] = []

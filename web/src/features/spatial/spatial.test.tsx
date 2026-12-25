@@ -71,11 +71,11 @@ const drag = (element: Element, by: { x: number; y: number }, end: 'pointerUp' |
 describe('the first visit', () => {
   it('begins with the core, a conversation and what goes on, and keeps nothing on the server', async () => {
     const { sent } = await openSpace(null)
-    expect(await screen.findByRole('region', { name: 'Zehn' })).toBeInTheDocument()
+    expect(await screen.findByRole('region', { name: 'Argus' })).toBeInTheDocument()
     expect(windowOf(t.kinds.talk)).toBeInTheDocument()
     expect(windowOf(t.kinds.now)).toHaveTextContent(en.center.answersNone)
     expect(sent()).toEqual([])
-    expect(within(windowOf('Zehn')).queryByRole('button', { name: /Close/ })).not.toBeInTheDocument()
+    expect(within(windowOf('Argus')).queryByRole('button', { name: /Close/ })).not.toBeInTheDocument()
   })
 })
 
@@ -124,8 +124,8 @@ describe('panels', () => {
     expect(Number(note.style.zIndex)).toBeGreaterThan(Number(cube.style.zIndex))
     expect(note).toHaveAttribute('data-active')
     // The core is drawn behind everything, so its frame has to stay there too.
-    fireEvent.pointerDown(windowOf('Zehn'))
-    expect(windowOf('Zehn').style.zIndex).toBe('0')
+    fireEvent.pointerDown(windowOf('Argus'))
+    expect(windowOf('Argus').style.zIndex).toBe('0')
   })
 
   it('are added from a menu, which offers no second core and no second conversation', async () => {
@@ -342,7 +342,7 @@ describe('two hands', () => {
     pull()
     expect(item('note').w).toBeGreaterThan(400)
     expect(stage.grip).toEqual({ scale: 1, turn: 0 })
-    fireEvent.pointerDown(windowOf('Zehn'))
+    fireEvent.pointerDown(windowOf('Argus'))
     pull()
     expect(item('core').w).toBeGreaterThan(500)
     expect(stage.grip).toEqual({ scale: 1, turn: 0 })

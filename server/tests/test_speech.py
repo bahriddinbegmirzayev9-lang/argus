@@ -3,10 +3,10 @@
 import json
 from pathlib import Path
 
-from zehn.knowledge.passages import Said, cut_speech
-from zehn.schemas import SpeechPolicy
-from zehn.speech.listen import Heard, in_sentences, understand
-from zehn.speech.models import USUAL, for_language, in_use, installed
+from argus.knowledge.passages import Said, cut_speech
+from argus.schemas import SpeechPolicy
+from argus.speech.listen import Heard, in_sentences, understand
+from argus.speech.models import USUAL, for_language, in_use, installed
 
 # What the computer has
 

@@ -15,7 +15,7 @@ export const newestOf = (skill: Skill): SkillVersion => skill.versions[0]!
 export const activeOf = (skill: Skill): SkillVersion | undefined =>
   skill.versions.find((version) => version.number === skill.active)
 
-/** Zehn has proposed something, and nobody has decided about it. */
+/** Argus has proposed something, and nobody has decided about it. */
 export const waits = (skill: Skill): boolean => newestOf(skill).author === 'assistant' && !newestOf(skill).was_on
 
 /** Whether a proposal waits for the user. */

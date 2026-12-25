@@ -9,12 +9,12 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn.common import now_ms
-from zehn.credentials import holds_secret
-from zehn.errors import ErrorCode, ProviderError
-from zehn.memory.learning import find_conflicts, may_tell
-from zehn.memory.store import Kept
-from zehn.providers.base import Model, Request
+from argus.common import now_ms
+from argus.credentials import holds_secret
+from argus.errors import ErrorCode, ProviderError
+from argus.memory.learning import find_conflicts, may_tell
+from argus.memory.store import Kept
+from argus.providers.base import Model, Request
 
 from .support import MODEL, FakeProvider, answer, texts
 from .test_conversations import finished, send
@@ -36,7 +36,7 @@ async def overview(api: Api) -> dict[str, Any]:
 
 
 async def settled(api: Api) -> dict[str, Any]:
-    """The memories once Zehn has finished looking after them."""
+    """The memories once Argus has finished looking after them."""
     async with asyncio.timeout(5):
         while (now := await overview(api))["working"]:  # noqa: ASYNC110
             await asyncio.sleep(0.005)
@@ -91,7 +91,7 @@ async def test_a_memory_disappears_when_its_time_is_over(api: Api, monkeypatch: 
     await add(api, "Shu hafta taʼtildaman.", expires_at=now_ms() + hour)
     await add(api, "Osh yoqadi.")
     assert len((await overview(api))["memories"]) == 2
-    monkeypatch.setattr("zehn.memory.store.now_ms", lambda: now_ms() + hour)
+    monkeypatch.setattr("argus.memory.store.now_ms", lambda: now_ms() + hour)
     assert [memory["text"] for memory in (await overview(api))["memories"]] == ["Osh yoqadi."]
     past = await api.post("/api/memories", json={**NEW, "text": "a", "expires_at": 1000})
     assert past.status_code == 400
@@ -290,7 +290,7 @@ async def test_a_suggestion_can_be_worded_differently_or_turned_down(api: Api, p
     assert actions == ["memory_added"]
 
 
-async def test_zehn_can_take_notes_by_itself(api: Api, provider: FakeProvider) -> None:
+async def test_argus_can_take_notes_by_itself(api: Api, provider: FakeProvider) -> None:
     await policy(api, learn="self", lifetime_days=30)
     provider.json["_Notes"] = [{"notes": [note("I live in Tashkent")]}]
     begun = await finished(api, await send(api, "I live in Tashkent."))

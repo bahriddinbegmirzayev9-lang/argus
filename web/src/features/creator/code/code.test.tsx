@@ -139,11 +139,11 @@ describe('a change to the code', () => {
   })
 
   it('shows what stands out and what went wrong', async () => {
-    const file = { ...changeWith().files[0]!, path: 'server/src/zehn/services.py', part: 'server' as const, close: true, signs: ['internet' as const] }
+    const file = { ...changeWith().files[0]!, path: 'server/src/argus/services.py', part: 'server' as const, close: true, signs: ['internet' as const] }
     openApp(PATH, {
       'GET code': () => json(codeWith({ changes: [changeWith({ files: [file], checks: [check('types', { passed: false, output: 'Line 7' })] })] })),
     })
-    expect(await screen.findByText(/An important part of Zehn/)).toHaveTextContent(words.page.stands(words.page.signs.internet))
+    expect(await screen.findByText(/An important part of Argus/)).toHaveTextContent(words.page.stands(words.page.signs.internet))
     expect(screen.getByText('Line 7')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: words.page.install })).toBeDisabled()
     expect(screen.getByText(words.states.failed)).toBeInTheDocument()

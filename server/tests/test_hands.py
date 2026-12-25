@@ -7,10 +7,10 @@ from dataclasses import replace
 import httpx
 import pytest
 
-from zehn import hands
-from zehn.config import Settings
-from zehn.knowledge.folder import Arrived
-from zehn.links import fetch
+from argus import hands
+from argus.config import Settings
+from argus.knowledge.folder import Arrived
+from argus.links import fetch
 
 type Api = httpx.AsyncClient
 

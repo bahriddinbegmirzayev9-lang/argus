@@ -58,7 +58,7 @@ export function Library() {
   }, [news])
   if (!all) return failed && <p role="alert">{errorText(t, failed)}</p>
 
-  // What was never read is not something that Zehn knows, so it does not stand among the others.
+  // What was never read is not something that Argus knows, so it does not stand among the others.
   const read = all.filter((source) => source.read_at !== null)
   const unread = all.filter((source) => source.read_at === null && !isOpen(source.reading))
   return (

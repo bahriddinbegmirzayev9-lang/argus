@@ -8,12 +8,12 @@ import httpx
 import pytest
 from PIL import Image
 
-from zehn.config import Settings
-from zehn.errors import AppError
-from zehn.files.extract import extract
-from zehn.files.pictures import EDGE
-from zehn.files.reading import clean
-from zehn.files.store import clean_name
+from argus.config import Settings
+from argus.errors import AppError
+from argus.files.extract import extract
+from argus.files.pictures import EDGE
+from argus.files.reading import clean
+from argus.files.store import clean_name
 
 from .support import FakeProvider, answer
 from .test_conversations import finished, send
@@ -237,7 +237,7 @@ async def test_the_reader_has_no_secrets(monkeypatch: pytest.MonkeyPatch) -> Non
 
 def test_the_interface_types_are_up_to_date(settings: Settings) -> None:
     """`web/src/api/openapi.json` must match the server. If this fails, run `npm --prefix web run api`."""
-    from zehn.app import create_app
+    from argus.app import create_app
 
     stored = Path(__file__).parents[2] / "web" / "src" / "api" / "openapi.json"
     if stored.exists():

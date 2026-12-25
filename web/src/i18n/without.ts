@@ -3,19 +3,19 @@ import type { Dictionary } from './en'
 
 type Some<T> = T extends (...given: never[]) => unknown ? T : T extends string ? string : T extends object ? { [K in keyof T]?: Some<T[K]> } : T
 
-/** The sentences that speak of the Learning Center, skills or Creator Mode, for a Zehn that has none of them. */
+/** The sentences that speak of the Learning Center, skills or Creator Mode, for a Argus that has none of them. */
 export const WITHOUT: Record<Language, Some<Dictionary>> = {
   en: {
     errors: {
       creator_only: 'Unlock the permissions first, in the section Security.',
       file_too_large: 'This file is too large. A message takes files of up to 32 MB.',
     },
-    security: { more: 'To give Zehn more, unlock the permissions first. Taking something away is always possible.' },
-    recall: { switchHint: 'When this is off, Zehn neither recalls anything about you here nor learns anything new.' },
+    security: { more: 'To give Argus more, unlock the permissions first. Taking something away is always possible.' },
+    recall: { switchHint: 'When this is off, Argus neither recalls anything about you here nor learns anything new.' },
     creator: {
       on: 'Permissions unlocked',
       isOff: 'Permissions are locked',
-      offHint: 'Unlock them to give Zehn more. They are locked again after 15 minutes without a change, and when this page is reloaded.',
+      offHint: 'Unlock them to give Argus more. They are locked again after 15 minutes without a change, and when this page is reloaded.',
       turnOn: 'Unlock',
       turnOff: 'Lock',
       lock: 'Protect with a passphrase',
@@ -36,12 +36,12 @@ export const WITHOUT: Record<Language, Some<Dictionary>> = {
       creator_only: 'Avval Xavfsizlik boʻlimida ruxsatlar qulfini oching.',
       file_too_large: 'Bu fayl juda katta. Xabarga 32 MB gacha fayl biriktiriladi.',
     },
-    security: { more: 'Zehnga koʻproq ruxsat berish uchun avval ruxsatlar qulfini oching. Ruxsatni kamaytirish esa doim mumkin.' },
-    recall: { switchHint: 'Oʻchirilsa, Zehn bu yerda siz haqingizda hech narsa eslamaydi va yangi narsa oʻrganmaydi.' },
+    security: { more: 'Argusga koʻproq ruxsat berish uchun avval ruxsatlar qulfini oching. Ruxsatni kamaytirish esa doim mumkin.' },
+    recall: { switchHint: 'Oʻchirilsa, Argus bu yerda siz haqingizda hech narsa eslamaydi va yangi narsa oʻrganmaydi.' },
     creator: {
       on: 'Ruxsatlar qulfi ochiq',
       isOff: 'Ruxsatlar qulflangan',
-      offHint: 'Zehnga koʻproq ruxsat berish uchun qulfni oching. 15 daqiqa hech narsa oʻzgartirilmasa yoki sahifa yangilansa, u oʻzi yopiladi.',
+      offHint: 'Argusga koʻproq ruxsat berish uchun qulfni oching. 15 daqiqa hech narsa oʻzgartirilmasa yoki sahifa yangilansa, u oʻzi yopiladi.',
       turnOn: 'Qulfni ochish',
       turnOff: 'Qulflash',
       lock: 'Parol bilan himoyalash',
@@ -63,11 +63,11 @@ export const WITHOUT: Record<Language, Some<Dictionary>> = {
       file_too_large: 'Файл слишком большой. К сообщению можно приложить до 32 МБ.',
     },
     security: { more: 'Чтобы разрешить больше, сначала разблокируйте разрешения. Запретить можно всегда.' },
-    recall: { switchHint: 'Если выключить, Zehn здесь ничего не вспоминает о вас и не запоминает нового.' },
+    recall: { switchHint: 'Если выключить, Argus здесь ничего не вспоминает о вас и не запоминает нового.' },
     creator: {
       on: 'Разрешения разблокированы',
       isOff: 'Разрешения заблокированы',
-      offHint: 'Разблокируйте их, чтобы разрешить Zehn больше. Они снова блокируются через 15 минут без изменений и при обновлении страницы.',
+      offHint: 'Разблокируйте их, чтобы разрешить Argus больше. Они снова блокируются через 15 минут без изменений и при обновлении страницы.',
       turnOn: 'Разблокировать',
       turnOff: 'Заблокировать',
       lock: 'Защита паролем',

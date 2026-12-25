@@ -46,7 +46,7 @@ export const allNotes = ({ draft, approved, paused, outdated }: NoteCount) => dr
 /** What the user has not decided about, or has to look at again. */
 export const waitingNotes = ({ draft, outdated }: NoteCount) => draft + outdated
 
-/** What Zehn made of it. */
+/** What Argus made of it. */
 export function learnedOf(t: Dictionary, { notes, check, studied }: Source): string {
   const count = allNotes(notes)
   const waiting = waitingNotes(notes)
@@ -73,7 +73,7 @@ export function gapText(t: Dictionary, gap: Gap): string {
   return `${what}${where && ` (${where}${gap.names.length > 3 ? ', …' : ''})`}: ${t.learning.gapWhy[gap.why]}`
 }
 
-/** Everything about a source that Zehn does not know. */
+/** Everything about a source that Argus does not know. */
 export const gapsOf = (t: Dictionary, source: Source): string[] => [
   ...source.gaps.map((gap) => gapText(t, gap)),
   ...(keptShare(source) < 1 ? [t.learning.cut(Math.max(1, Math.floor(keptShare(source) * 100)))] : []),

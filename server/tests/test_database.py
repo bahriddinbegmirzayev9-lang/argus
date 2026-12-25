@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from zehn import db as module
-from zehn.chat import store
-from zehn.db import Database, DatabaseTooNew
-from zehn.knowledge import finding, sources
+from argus import db as module
+from argus.chat import store
+from argus.db import Database, DatabaseTooNew
+from argus.knowledge import finding, sources
 
 
 def opened(path: Path) -> Database:

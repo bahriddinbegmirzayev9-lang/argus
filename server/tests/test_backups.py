@@ -12,9 +12,9 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn import backups as module
-from zehn.config import Settings
-from zehn.db import Database
+from argus import backups as module
+from argus.config import Settings
+from argus.db import Database
 
 from .support import SEEING, FakeProvider, answer, wants
 from .test_conversations import finished, send

@@ -11,16 +11,16 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn import sandbox
-from zehn.agent import code, web
-from zehn.agent.claims import files_named
-from zehn.agent.keeping import Keeper
-from zehn.agent.permissions import FULL, KINDS, USUAL, decide, loosens
-from zehn.agent.places import Folder, Places
-from zehn.agent.thinking import evaluate, written
-from zehn.config import Settings
-from zehn.errors import AppError, ErrorCode
-from zehn.schemas import Permissions
+from argus import sandbox
+from argus.agent import code, web
+from argus.agent.claims import files_named
+from argus.agent.keeping import Keeper
+from argus.agent.permissions import FULL, KINDS, USUAL, decide, loosens
+from argus.agent.places import Folder, Places
+from argus.agent.thinking import evaluate, written
+from argus.config import Settings
+from argus.errors import AppError, ErrorCode
+from argus.schemas import Permissions
 
 from .support import LARGE, FakeProvider, answer, until, wants
 from .test_agent import asked, events, finished, send, told
@@ -61,7 +61,7 @@ def names_in(folder: Path) -> list[str]:
 
 
 async def creator(api: Api) -> dict[str, str]:
-    return {"x-zehn-creator": (await api.post("/api/creator/on", json={"passphrase": None})).json()["token"]}
+    return {"x-argus-creator": (await api.post("/api/creator/on", json={"passphrase": None})).json()["token"]}
 
 
 async def open_folder(api: Api, path: Path, access: str, *, local_only: bool = False) -> httpx.Response:
@@ -370,17 +370,17 @@ async def test_some_folders_can_never_be_opened(api: Api, home: Path, settings: 
     assert (await open_folder(api, home / "reja.txt", "read")).status_code == 422
 
 
-def test_zehns_own_files_are_off_limits(tmp_path: Path) -> None:
+def test_arguss_own_files_are_off_limits(tmp_path: Path) -> None:
     root = tmp_path / "home"
-    data = root / "zehn/data"
+    data = root / "argus/data"
     (data / "work").mkdir(parents=True)
-    (root / "zehn/kod.py").write_text("x")
-    places = Places(data / "work", [data, root / "zehn/server"], [root])
+    (root / "argus/kod.py").write_text("x")
+    places = Places(data / "work", [data, root / "argus/server"], [root])
     assert not places.may_be_opened(data) and not places.may_be_opened(data / "kept")
     # Even if a folder around them is open.
-    around = Folder(root / "zehn", "zehn", "change", local_only=False)
-    assert places.find([around], "zehn/kod.py").path == root / "zehn/kod.py"
-    for name in ("zehn/data/zehn.db", "zehn/data", "zehn/server/a.py"):
+    around = Folder(root / "argus", "argus", "change", local_only=False)
+    assert places.find([around], "argus/kod.py").path == root / "argus/kod.py"
+    for name in ("argus/data/zehn.db", "argus/data", "argus/server/a.py"):
         with pytest.raises(AppError) as error:
             places.find([around], name)
         assert error.value.code is ErrorCode.OUTSIDE
@@ -1063,7 +1063,7 @@ async def test_a_search_with_a_password_in_it(api: Api, provider: FakeProvider, 
 async def test_the_users_own_search_engine(
     api: Api, provider: FakeProvider, settings: Settings, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings.env_file.write_text("ZEHN_SEARCH_URL=http://127.0.0.1:8888/\n")
+    settings.env_file.write_text("ARGUS_SEARCH_URL=http://127.0.0.1:8888/\n")
     asked_for: list[str] = []
 
     def respond(request: httpx.Request) -> httpx.Response:

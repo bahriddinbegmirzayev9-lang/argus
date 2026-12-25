@@ -6,7 +6,7 @@ import { LiveStrip } from '../talk/LiveStrip'
 import page from '../page.module.css'
 import css from './Computer.module.css'
 
-/** Lets Zehn watch the screen, and says what that means. */
+/** Lets Argus watch the screen, and says what that means. */
 export function LivePanel() {
   const t = useT()
   const on = useLive((s) => s.sees !== null || s.starting)

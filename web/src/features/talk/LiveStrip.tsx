@@ -7,7 +7,7 @@ import { nextModel, useServer } from '../../state/server'
 import { useSettings } from '../../state/settings'
 import css from './LiveStrip.module.css'
 
-/** While Zehn watches the screen: what it sees there, and how to end that. Also why it could not, or has stopped. */
+/** While Argus watches the screen: what it sees there, and how to end that. Also why it could not, or has stopped. */
 export function LiveStrip() {
   const t = useT()
   const { sees, starting, ended, problem } = useLive()

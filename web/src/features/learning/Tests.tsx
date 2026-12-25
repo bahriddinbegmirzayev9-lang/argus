@@ -59,7 +59,7 @@ function Composing() {
   )
 }
 
-/** Questions that show how well the user, or Zehn, knows something. */
+/** Questions that show how well the user, or Argus, knows something. */
 export function Tests() {
   const t = useT()
   const { value: all, failed } = quizzes.use()

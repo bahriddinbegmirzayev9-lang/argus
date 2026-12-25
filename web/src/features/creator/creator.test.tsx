@@ -24,7 +24,7 @@ async function openCreator(values: Partial<CreatorState> = {}, entries: JournalE
   const asCreator =
     (work: (request: { path: string; body: unknown }) => Response): NonNullable<Parameters<typeof openApp>[1]>[string] =>
     (request) =>
-      (request.init.headers as Record<string, string>)['x-zehn-creator'] === 'token-1' ? work(request) : failure('creator_only', 403)
+      (request.init.headers as Record<string, string>)['x-argus-creator'] === 'token-1' ? work(request) : failure('creator_only', 403)
   const setRules = (rules: CreatorState['rules']) => (update({ rules }), json(rules))
   const idOf = (path: string) => path.split('/')[2]!
   const app = openApp('/creator', {
@@ -93,13 +93,13 @@ describe('Creator Mode', () => {
     expect(screen.getAllByText(en.creator.left(15))).toHaveLength(2)
     await user.click(screen.getByRole('switch', { name: en.creator.ruleInUse(DATES.text) }))
     await waitFor(() => expect(screen.getByRole('switch', { name: en.creator.ruleInUse(DATES.text) })).not.toBeChecked())
-    expect(server.calls.find((c) => c.method === 'PATCH')?.headers['x-zehn-creator']).toBe('token-1')
+    expect(server.calls.find((c) => c.method === 'PATCH')?.headers['x-argus-creator']).toBe('token-1')
     expect(JSON.stringify([{ ...localStorage }, { ...sessionStorage }])).not.toContain('token-1')
 
     await user.click(button(en.creator.turnOff))
     expect(await screen.findByRole('heading', { name: en.creator.isOff })).toBeInTheDocument()
     await act(() => creator.load())
-    expect(server.calls.at(-1)?.headers).not.toHaveProperty('x-zehn-creator')
+    expect(server.calls.at(-1)?.headers).not.toHaveProperty('x-argus-creator')
   })
 
   it('asks for the passphrase, and empties the field when it is wrong', async () => {

@@ -36,7 +36,7 @@ function moved({ request }: LoaderFunctionArgs) {
   return redirect(id ? sourcePath(id, { p: Number(search.get('p')) || null }) : pathOf('learning'))
 }
 
-/** Pages that are not in every Zehn. */
+/** Pages that are not in every Argus. */
 const Extras = () => (hasExtras() ? <Outlet /> : <Navigate to="/" replace />)
 
 export const routes: RouteObject[] = [

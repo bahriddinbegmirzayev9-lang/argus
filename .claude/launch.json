@@ -2,18 +2,18 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "zehn-server",
+      "name": "argus-server",
       "runtimeExecutable": "uv",
       "runtimeArgs": [
         "run",
         "--project",
         "server",
-        "zehn"
+        "argus"
       ],
       "port": 8765
     },
     {
-      "name": "zehn-web",
+      "name": "argus-web",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",

@@ -41,6 +41,16 @@ function Provider({ provider }: { provider: ProviderInfo }) {
         <p className={page.muted} role="status">
           {error ? errorText(t, error) : [t.models.works, t.models.count(provider.models.length), balance].filter(Boolean).join('. ')}
         </p>
+        {/* The names are those of Argus. What the models really are stands here. */}
+        {provider.models.length > 0 && (
+          <ul className={page.muted}>
+            {provider.models.map((model) => (
+              <li key={model.id}>
+                {model.label}: {model.origin}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <Button onClick={() => void check()} disabled={checking}>
         {checking ? t.models.checking : t.models.check}

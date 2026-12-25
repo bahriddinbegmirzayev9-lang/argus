@@ -9,9 +9,9 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn import sandbox
-from zehn.config import Settings
-from zehn.skills import trying
+from argus import sandbox
+from argus.config import Settings
+from argus.skills import trying
 
 from .support import LARGE, FakeProvider, answer, wants
 from .test_agent import allow, asked, decide, finished, send, told

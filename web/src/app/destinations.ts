@@ -21,7 +21,7 @@ export type Destination = (typeof DESTINATIONS)[number]
 export type DestinationId = Destination['id']
 const EXTRAS: readonly DestinationId[] = ['skills', 'learning', 'creator']
 
-/** The sections that this Zehn has. */
+/** The sections that this Argus has. */
 export const destinations = (): readonly Destination[] => (hasExtras() ? DESTINATIONS : DESTINATIONS.filter((d) => !EXTRAS.includes(d.id)))
 
 export const GROUPS = ['talk', 'work', 'know', 'sense', 'system'] as const

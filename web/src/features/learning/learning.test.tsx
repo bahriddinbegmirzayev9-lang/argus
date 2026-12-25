@@ -48,7 +48,7 @@ async function openLibrary(kept: Source[], handlers: Parameters<typeof openApp>[
 const row = async (name: string) => (await screen.findByRole('link', { name })).closest('li')!
 
 describe('the library', () => {
-  it('stands by subject, with what Zehn knows of each', async () => {
+  it('stands by subject, with what Argus knows of each', async () => {
     await openLibrary([OWN, BOOK])
     const book = await row('Fizika.pdf')
     expect(book).toHaveTextContent('PDF, 120 pages, 2 KB')
@@ -360,7 +360,7 @@ describe('teaching', () => {
     const there = (await screen.findByRole('heading', { name: en.learning.there })).closest('section')!
     expect(within(there).getByRole('link', { name: 'Fizika.pdf' })).toHaveAttribute('href', '/learning/sources/book')
     expect(there).toHaveTextContent(en.learning.broughtAs('nusxa.pdf'))
-    // Zehn knows it, so it is no trouble.
+    // Argus knows it, so it is no trouble.
     expect(screen.queryByRole('heading', { name: en.learning.trouble })).not.toBeInTheDocument()
     await user.click(within(there).getByRole('button', { name: `${en.shell.close}: nusxa.pdf` }))
     expect(there).not.toBeInTheDocument()

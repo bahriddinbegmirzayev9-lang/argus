@@ -1,5 +1,5 @@
 {
-  "name": "zehn-web",
+  "name": "argus-web",
   "private": true,
   "version": "0.2.0",
   "type": "module",
@@ -10,7 +10,7 @@
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest run",
-    "api": "uv run --project ../server zehn --openapi > src/api/openapi.json && npx --yes -p typescript@5.9 -p openapi-typescript@7.13.0 openapi-typescript src/api/openapi.json -o src/api/schema.ts"
+    "api": "uv run --project ../server argus --openapi > src/api/openapi.json && npx --yes -p typescript@5.9 -p openapi-typescript@7.13.0 openapi-typescript src/api/openapi.json -o src/api/schema.ts"
   },
   "dependencies": {
     "@fontsource-variable/martian-mono": "^5.3.1",

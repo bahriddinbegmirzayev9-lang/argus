@@ -70,7 +70,7 @@ function Meter({ on, onClip }: { on: boolean; onClip: (clipping: boolean) => voi
 
 const nameOf = (language: Language) => DICTIONARIES[language].languageName
 
-/** How the user talks with Zehn. */
+/** How the user talks with Argus. */
 function Conversation() {
   const t = useT()
   const navigate = useNavigate()
@@ -141,7 +141,7 @@ function useMicrophones(asked: boolean): MediaDeviceInfo[] {
   return devices
 }
 
-/** Whether the microphone works, and how well Zehn understands. */
+/** Whether the microphone works, and how well Argus understands. */
 function Microphone() {
   const t = useT()
   const f = useFormats()
@@ -290,7 +290,7 @@ function NaturalVoices({ all }: { all: VoiceInfo[] }) {
   )
 }
 
-/** How Zehn sounds. */
+/** How Argus sounds. */
 function Sound() {
   const t = useT()
   const f = useFormats()

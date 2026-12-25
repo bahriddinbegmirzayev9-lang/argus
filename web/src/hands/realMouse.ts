@@ -14,7 +14,7 @@ const LOST_MS = 500
 const CLOSER = 0.08
 
 /**
- * Lets a hand move the real mouse, so that it works in every program. No page may do that, so Zehn's server does. It
+ * Lets a hand move the real mouse, so that it works in every program. No page may do that, so Argus's server does. It
  * learns where the hand points and what it presses, and nothing about the pictures. Here places are parts of the screen.
  */
 export function createRealMouse(onEnd: (why: WhyEnded) => void): HandPointer {

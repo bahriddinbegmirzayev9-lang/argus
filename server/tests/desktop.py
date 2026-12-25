@@ -6,10 +6,10 @@ from typing import Any
 
 from PIL import Image
 
-from zehn.desktop.bridge import Desktop
-from zehn.desktop.programs import Program, Programs
-from zehn.desktop.session import Session
-from zehn.desktop.x11 import Deed, Window
+from argus.desktop.bridge import Desktop
+from argus.desktop.programs import Program, Programs
+from argus.desktop.session import Session
+from argus.desktop.x11 import Deed, Window
 
 EDITOR = Window(11, "eslatma.txt - Mousepad", "org.xfce.mousepad", 100, 80, 600, 400, True, False, "normal", 501)
 CALCULATOR = Window(12, "KCalc", "kcalc", 720, 80, 300, 400, False, False, "normal", 502)
@@ -145,7 +145,7 @@ class FakeScreen:
         self.done.append(("keys", "+".join([*held, key]), times))
 
     def write(self, text: str, may_go_on: Any) -> None:
-        from zehn.desktop.x11 import Interrupted
+        from argus.desktop.x11 import Interrupted
 
         window = self.in_front()
         assert window is not None

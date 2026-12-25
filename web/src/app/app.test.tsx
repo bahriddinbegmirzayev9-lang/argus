@@ -250,7 +250,7 @@ describe('honest display', () => {
 
   it('says how to start the server while it is not running, and goes on once it is', async () => {
     const { server } = openApp('/', { 'GET models': () => new Response('', { status: 500 }) })
-    expect(await screen.findByText('uv run --project server zehn')).toBeInTheDocument()
+    expect(await screen.findByText('uv run --project server argus')).toBeInTheDocument()
     server.on('GET models', () => json({ usual: null, providers: [] }))
     expect(await screen.findByText(new RegExp(en.errors.no_models), undefined, { timeout: 4000 })).toBeInTheDocument()
   })

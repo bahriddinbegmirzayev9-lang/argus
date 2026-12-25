@@ -16,14 +16,14 @@ from typing import Any
 import httpx
 import pytest
 
-from zehn import sandbox
-from zehn.config import PROJECT_ROOT, Settings
-from zehn.difference import merged
-from zehn.schemas import CheckName, CodeCheck, CodeNeed
-from zehn.supervisor import READY, Files, go_back
-from zehn.workshop import changes, rights, tree
-from zehn.workshop.bench import Bench, Told
-from zehn.workshop.tree import Damaged, Shelf
+from argus import sandbox
+from argus.config import PROJECT_ROOT, Settings
+from argus.difference import merged
+from argus.schemas import CheckName, CodeCheck, CodeNeed
+from argus.supervisor import READY, Files, go_back
+from argus.workshop import changes, rights, tree
+from argus.workshop.bench import Bench, Told
+from argus.workshop.tree import Damaged, Shelf
 
 from .support import FakeProvider, answer, wants
 from .test_agent import finished, send
@@ -35,17 +35,18 @@ GREETING = 'def greeting() -> str:\n    return "Hello"\n'
 PROGRAM = {
     "README.md": "# A small program\n",
     "docs/ARCHITECTURE.md": "It greets.\n",
-    "server/pyproject.toml": '[tool.pytest.ini_options]\npythonpath = ["src/zehn"]\n',
-    "server/src/zehn/greeting.py": GREETING,
-    "server/src/zehn/security.py": "ONLY_HERE = True\n",
+    "server/pyproject.toml": '[tool.pytest.ini_options]\npythonpath = ["src/argus"]\n',
+    "server/src/argus/greeting.py": GREETING,
+    "server/src/argus/security.py": "ONLY_HERE = True\n",
     "server/tests/test_greeting.py": (
         "from greeting import greeting\n\n\ndef test_greeting() -> None:\n    assert greeting()\n"
     ),
     "web/src/App.tsx": "export const App = () => null;\n",
     "web/dist/index.html": "<p>Old</p>\n",
 }
-_SERVER = "zehn/server/src/zehn"
+_SERVER = "argus/server/src/argus"
 _GREETING = f"{_SERVER}/greeting.py"
+_FILE = _GREETING.removeprefix("argus/")
 
 
 def write(root: Path, files: dict[str, str]) -> None:
@@ -84,14 +85,14 @@ def test_only_what_belongs_to_the_program_counts(project: Path, tmp_path: Path) 
         {
             ".env": "DEEPSEEK_API_KEY=x",
             "data/zehn.db": "x",
-            "server/src/zehn/.hidden": "x",
-            "server/src/zehn/__pycache__/greeting.cpython-313.pyc": "x",
+            "server/src/argus/.hidden": "x",
+            "server/src/argus/__pycache__/greeting.cpython-313.pyc": "x",
             "notes.txt": "x",
         },
     )
     (project / "docs/link.md").symlink_to(tmp_path / "elsewhere.md")
     assert tree.state(project) == before
-    for name in (".env", "data/zehn.db", "../x", "/etc/passwd", "docs/../.env", "server/src/zehn/.hidden", "x.txt"):
+    for name in (".env", "data/zehn.db", "../x", "/etc/passwd", "docs/../.env", "server/src/argus/.hidden", "x.txt"):
         assert not tree.belongs(name), name
 
 
@@ -99,11 +100,11 @@ def test_a_former_state_comes_back_completely(project: Path, tmp_path: Path) -> 
     shelf = Shelf(tmp_path / "shelf")
     first = shelf.now(project)
     assert shelf.now(project).number == first.number == 1
-    write(project, {"server/src/zehn/greeting.py": GREETING.replace("Hello", "Salom"), "docs/new.md": "New.\n"})
-    (project / "server/src/zehn/security.py").unlink()
+    write(project, {"server/src/argus/greeting.py": GREETING.replace("Hello", "Salom"), "docs/new.md": "New.\n"})
+    (project / "server/src/argus/security.py").unlink()
     second = shelf.now(project)
     # What Python has compiled may look right for a file that was replaced within the same second.
-    write(project, {"server/src/zehn/__pycache__/greeting.cpython-313.pyc": "x"})
+    write(project, {"server/src/argus/__pycache__/greeting.cpython-313.pyc": "x"})
     shelf.put(project, first.number)
     assert tree.state(project) == first.files and not (project / "docs/new.md").exists()
     assert not list(project.rglob("*.pyc")) and not list(project.rglob("*.new"))
@@ -153,10 +154,10 @@ def test_protections_are_fixed_and_are_where_they_are_expected() -> None:
             assert any(name == place or (place.endswith("/") and name.startswith(place)) for name in known), place
     assert set(tree.FILES) <= known.keys()
     for name in (
-        "server/src/zehn/security.py",
-        "server/src/zehn/agent/permissions.py",
-        "server/src/zehn/workshop/new.py",
-        "server/src/zehn/migrations/0099_new.sql",
+        "server/src/argus/security.py",
+        "server/src/argus/agent/permissions.py",
+        "server/src/argus/workshop/new.py",
+        "server/src/argus/migrations/0099_new.sql",
         "server/tests/test_workshop.py",
         "web/src/features/talk/Approval.tsx",
         "web/package.json",
@@ -166,12 +167,12 @@ def test_protections_are_fixed_and_are_where_they_are_expected() -> None:
         "server/src/other/x.py",
     ):
         assert rights.is_fixed(name), name
-    for name in ("server/src/zehn/chat/prompt.py", "web/src/i18n/uz.ts", "docs/ROADMAP.md", "web/src/new/New.tsx"):
+    for name in ("server/src/argus/chat/prompt.py", "web/src/i18n/uz.ts", "docs/ROADMAP.md", "web/src/new/New.tsx"):
         assert not rights.is_fixed(name), name
 
 
 def test_what_stands_out_is_pointed_out() -> None:
-    server = "server/src/zehn/chat/titles.py"
+    server = "server/src/argus/chat/titles.py"
     assert rights.signs_in(server, ["import subprocess"]) == ["programs"]
     assert rights.signs_in(server, ["httpx.get(address)", "path.unlink()"]) == ["internet", "files"]
     assert rights.signs_in(server, ["key = settings.api_key"]) == ["secrets"]
@@ -203,18 +204,18 @@ server = http.server.HTTPServer(("127.0.0.1", 0), Answer)
 fresh = pathlib.Path(sys.argv[1] + ".new")
 fresh.write_text(f"{TEXT} {server.server_port}")
 fresh.replace(sys.argv[1])
-with os.fdopen(int(os.environ["ZEHN_READY"]), "w") as told:
+with os.fdopen(int(os.environ["ARGUS_READY"]), "w") as told:
     told.write(f"{server.server_port}\\n")
 server.serve_forever()
 """
 _DRIVER = """
 import sys
 from pathlib import Path
-from zehn import supervisor
+from argus import supervisor
 
 supervisor._STARTS = 2.0
 root, data, port, trial = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], float(sys.argv[4])
-command = [sys.executable, str(root / "server/src/zehn/serve.py"), port]
+command = [sys.executable, str(root / "server/src/argus/serve.py"), port]
 sys.exit(supervisor.Supervisor(command, root, data, trial=trial).run())
 """
 
@@ -246,7 +247,7 @@ class Running:
     def version(self, text: str) -> int:
         """Keeps a version of the program, without changing the one in use."""
         now = self.shelf.now(self.project)
-        write(self.project, {"server/src/zehn/serve.py": text})
+        write(self.project, {"server/src/argus/serve.py": text})
         number = self.shelf.now(self.project).number
         self.shelf.put(self.project, now.number)
         return number
@@ -280,7 +281,7 @@ def wait_for(look: Callable[[], Any], first: str) -> Any:
 
 @pytest.fixture
 def running(project: Path, tmp_path: Path) -> Iterator[Running]:
-    write(project, {"server/src/zehn/serve.py": _SERVE})
+    write(project, {"server/src/argus/serve.py": _SERVE})
     (tmp_path / "data").mkdir()
     program = Running(project, tmp_path / "data")
     yield program
@@ -312,7 +313,7 @@ def test_a_version_that_works_stays_and_can_be_left_again(running: Running) -> N
     [
         ("raise RuntimeError('It is broken.')\n", "crashed", "It is broken."),
         (_SERVE.replace("server.serve_forever()", "server.handle_request()"), "crashed", ""),
-        (_SERVE.replace('os.environ["ZEHN_READY"]', "os.open('/dev/null', os.O_WRONLY)"), "not_started", ""),
+        (_SERVE.replace('os.environ["ARGUS_READY"]', "os.open('/dev/null', os.O_WRONLY)"), "not_started", ""),
         (_SERVE.replace("send_response(200)", "send_response(500)"), "not_started", ""),
         (_SERVE.replace('"one"', '"two"'), "not_confirmed", ""),
     ],
@@ -325,7 +326,7 @@ def test_a_version_that_does_not_work_goes_by_itself(running: Running, text: str
     outcome = running.outcome()
     assert outcome["trouble"] == trouble and said in outcome["said"] and outcome["change"] == "c"
     running.says("one")
-    assert (running.project / "server/src/zehn/serve.py").read_text() == _SERVE
+    assert (running.project / "server/src/argus/serve.py").read_text() == _SERVE
     assert running.end() == 0 and not running.files.switch.exists()
 
 
@@ -342,12 +343,12 @@ def test_a_trial_that_was_interrupted_goes_back_at_the_next_start(running: Runni
 
 
 def test_there_is_a_way_back_without_the_page(running: Running, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("ZEHN_DATA_DIR", str(running.data))
+    monkeypatch.setenv("ARGUS_DATA_DIR", str(running.data))
     assert "never been changed" in go_back(running.project)
     assert "oldest" in go_back(running.project) or running.shelf.now(running.project).number == 1
-    write(running.project, {"server/src/zehn/serve.py": "broken("})
+    write(running.project, {"server/src/argus/serve.py": "broken("})
     assert "version 1 again" in go_back(running.project)
-    assert (running.project / "server/src/zehn/serve.py").read_text() == _SERVE
+    assert (running.project / "server/src/argus/serve.py").read_text() == _SERVE
     # The one that was left is kept, and is noted for the server that starts next.
     assert running.shelf.numbers() == [2, 1] and running.outcome()["trouble"] == "by_hand"
 
@@ -466,12 +467,17 @@ async def test_a_change_is_made_on_a_copy_and_checked(
     assert "You work on a copy of it" in system and "check_code" in system
     found = await look(api, change)
     [file] = found["files"]
-    assert (file["path"], file["change"], file["added"], file["removed"]) == (_GREETING[5:], "changed", 1, 1)
+    assert (file["path"], file["change"], file["added"], file["removed"]) == (
+        _FILE,
+        "changed",
+        1,
+        1,
+    )
     assert [check["passed"] for check in found["checks"]] == [True, True, True]
     assert found["status"] == "open" and not found["working"] and not found["outdated"]
     lines = (await api.get(f"/api/code/{change}/file", params={"path": file["path"]})).json()["lines"]
     assert [line["text"] for line in lines if line["kind"] == "new"] == ['    return "Salom"']
-    for name in (".env", "../../zehn.db", "server/src/zehn/nothing.py"):
+    for name in (".env", "../../zehn.db", "server/src/argus/nothing.py"):
         await refused(await api.get(f"/api/code/{change}/file", params={"path": name}), 404, "not_found")
     # The program in use is as it was.
     assert {name: (project / name).read_text() for name in PROGRAM} == PROGRAM
@@ -502,19 +508,19 @@ async def test_only_what_was_seen_and_has_passed_is_installed(
     bench.failing = set()
     # What programs put right by themselves goes into the copy, but nothing that is fixed.
     tidy = 'def greeting() -> str:\n    return "Salom."\n'
-    bench.tidied = {"server/src/zehn/greeting.py": tidy, "server/src/zehn/security.py": "ONLY_HERE = 1\n"}
+    bench.tidied = {"server/src/argus/greeting.py": tidy, "server/src/argus/security.py": "ONLY_HERE = 1\n"}
     checked = (await api.post(f"{place}/check")).json()
     bench.tidied = {}
     checked = (await api.post(f"{place}/check")).json()
-    assert checked["mark"] != mark and [file["path"] for file in checked["files"]] == [_GREETING[5:]]
+    assert checked["mark"] != mark and [file["path"] for file in checked["files"]] == [_FILE]
     # A protection that was changed around the tools is noticed here at the latest.
-    fixed = settings.data_dir / "code/copies" / change / "server/src/zehn/security.py"
+    fixed = settings.data_dir / "code/copies" / change / "server/src/argus/security.py"
     fixed.write_text("ONLY_HERE = False\n")
     around = (await api.post(f"{place}/check")).json()
     await refused(
         await api.post(f"{place}/install", json={"mark": around["mark"]}, headers=creator), 403, "read_only"
     )
-    fixed.write_text(PROGRAM["server/src/zehn/security.py"])
+    fixed.write_text(PROGRAM["server/src/argus/security.py"])
     checked = (await api.post(f"{place}/check")).json()
     assert restarts == []
     reply = await api.post(f"{place}/install", json={"mark": checked["mark"]}, headers=creator)
@@ -522,9 +528,9 @@ async def test_only_what_was_seen_and_has_passed_is_installed(
     switch = tree.read(settings.data_dir / "code/switch.json")
     assert switch is not None and (switch["from"], switch["to"], switch["stage"]) == (1, 2, "wanted")
     shelf = Shelf(settings.data_dir / "code")
-    assert shelf.text_of(shelf.version(2).files["server/src/zehn/greeting.py"]) == tidy
+    assert shelf.text_of(shelf.version(2).files["server/src/argus/greeting.py"]) == tidy
     assert any("update" in path.name for path in (settings.data_dir / "backups").iterdir())
-    assert (project / "server/src/zehn/greeting.py").read_text() == GREETING
+    assert (project / "server/src/argus/greeting.py").read_text() == GREETING
     await refused(await api.post(f"{place}/install", json={"mark": checked["mark"]}, headers=creator), 409, "busy")
 
 
@@ -532,7 +538,7 @@ async def test_a_version_on_trial_is_kept_by_the_user(
     api: Api, start: Callable[..., Awaitable[Api]], provider: FakeProvider, project: Path, settings: Settings
 ) -> None:
     creator = await turn_on(api)
-    provider.scripts = [edits("null", "'Salom'", "zehn/web/src/App.tsx"), wants(("check_code", {})), answer("Mana.")]
+    provider.scripts = [edits("null", "'Salom'", "argus/web/src/App.tsx"), wants(("check_code", {})), answer("Mana.")]
     change, _ = await begin(api, creator, "Greet on the page.")
     seen = await look(api, change)
     assert [check["name"] for check in seen["checks"]][-1] == "build"
@@ -637,11 +643,11 @@ async def test_the_copy_can_follow_the_program(
     await refused(reply, 409, "outdated")
     fresh = (await api.post(f"/api/code/{change}/refresh")).json()
     assert not fresh["outdated"] and fresh["checks"] is None
-    assert [file["path"] for file in fresh["files"]] == [_GREETING[5:]]
+    assert [file["path"] for file in fresh["files"]] == [_FILE]
     copy = settings.data_dir / "code/copies" / change
     assert (copy / "README.md").read_text() == "# Another\n" and not (copy / "docs/ARCHITECTURE.md").exists()
     # The same file has changed on both sides, in different places: both changes stay.
-    name = _GREETING[5:]
+    name = _FILE
     write(project, {name: "# A new first line.\n\n" + GREETING})
     fresh = (await api.post(f"/api/code/{change}/refresh")).json()
     assert not fresh["outdated"] and [file["path"] for file in fresh["files"]] == [name]
@@ -715,7 +721,7 @@ async def test_the_checks_notice_what_is_wrong(project: Path, tmp_path: Path) ->
     copy = tmp_path / "copy"
     secret = tmp_path / "secret.txt"
     secret.write_text("x")
-    changed = ["server/src/zehn/greeting.py", "server/tests/test_greeting.py"]
+    changed = ["server/src/argus/greeting.py", "server/tests/test_greeting.py"]
     test = f"""
         import shutil
         import socket
@@ -737,7 +743,7 @@ async def test_the_checks_notice_what_is_wrong(project: Path, tmp_path: Path) ->
     told: list[str] = []
 
     async def check(text: str) -> dict[str, CodeCheck]:
-        write(copy, {"server/src/zehn/greeting.py": text})
+        write(copy, {"server/src/argus/greeting.py": text})
         await bench.tidy(copy, changed)
         return {one.name: one for one in await bench.check(copy, changed, lambda one: told.append(one.name))}
 
@@ -750,12 +756,12 @@ async def test_the_checks_notice_what_is_wrong(project: Path, tmp_path: Path) ->
     fine = await check("def greeting() -> str:\n    return    'Salom'")
     assert all(one.passed for one in fine.values()), fine
     assert fine["server_tests"].tests == 1
-    assert (copy / "server/src/zehn/greeting.py").read_text() == GREETING.replace("Hello", "Salom")
+    assert (copy / "server/src/argus/greeting.py").read_text() == GREETING.replace("Hello", "Salom")
     assert told[-1] == "server_tests"
 
 
 def test_the_report_of_the_tests_of_the_interface_is_understood() -> None:
-    from zehn.workshop.bench import _from_vitest, _Outcome
+    from argus.workshop.bench import _from_vitest, _Outcome
 
     report = {
         "numPassedTests": 2,

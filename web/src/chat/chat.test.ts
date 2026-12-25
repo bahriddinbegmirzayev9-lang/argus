@@ -48,7 +48,7 @@ describe('requests', () => {
   it('sends the header that other sites cannot send', async () => {
     const { calls } = fakeServer({ 'POST stop': () => json(0) })
     await api.stopAll(true)
-    expect(calls[0]).toMatchObject({ method: 'POST', path: 'stop?library=true', headers: { 'x-zehn': '1' } })
+    expect(calls[0]).toMatchObject({ method: 'POST', path: 'stop?library=true', headers: { 'x-argus': '1' } })
   })
 
   it('turns every kind of failure into a code', async () => {

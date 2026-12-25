@@ -1620,7 +1620,7 @@ export interface paths {
         put?: never;
         /**
          * Take Quiz
-         * @description Zehn answers the questions with what it finds in the library. Every answer is saved as soon as it is there.
+         * @description Argus answers the questions with what it finds in the library. Every answer is saved as soon as it is there.
          */
         post: operations["take_quiz_api_quizzes__quiz_id__take_post"];
         delete?: never;
@@ -2963,7 +2963,7 @@ export interface components {
         CheckName: "style" | "types" | "server_tests" | "web_tests" | "build";
         /**
          * CheckResult
-         * @description How many questions about a source Zehn answered rightly, the last time it was asked.
+         * @description How many questions about a source Argus answered rightly, the last time it was asked.
          */
         CheckResult: {
             /** Right */
@@ -3428,7 +3428,7 @@ export interface components {
         };
         /**
          * Gap
-         * @description A part of a source that Zehn does not know, and why.
+         * @description A part of a source that Argus does not know, and why.
          */
         Gap: {
             /**
@@ -3638,7 +3638,7 @@ export interface components {
         Importance: "high" | "normal" | "low";
         /**
          * ImportedMemory
-         * @description What a file says about a memory. Only Zehn's own files say all of it.
+         * @description What a file says about a memory. Only Argus's own files say all of it.
          */
         ImportedMemory: {
             text: components["schemas"]["MemoryText"];
@@ -3978,6 +3978,8 @@ export interface components {
             provider: string;
             /** Label */
             label: string;
+            /** Origin */
+            origin: string;
             /** Context */
             context: number;
             /** Thinking */
@@ -4758,7 +4760,7 @@ export interface components {
         };
         /**
          * QuizTaker
-         * @description Which model answers for Zehn. null means the usual one.
+         * @description Which model answers for Argus. null means the usual one.
          */
         QuizTaker: {
             model: components["schemas"]["ModelId"] | null;
@@ -6185,7 +6187,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -6229,7 +6231,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -6338,7 +6340,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -6424,7 +6426,7 @@ export interface operations {
                 path: string;
             };
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -6935,7 +6937,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -6979,7 +6981,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 skill_id: string;
@@ -7025,7 +7027,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 skill_id: string;
@@ -7065,7 +7067,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 skill_id: string;
@@ -7112,7 +7114,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 skill_id: string;
@@ -7198,7 +7200,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 skill_id: string;
@@ -9819,7 +9821,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -9901,7 +9903,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -9939,7 +9941,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -9981,7 +9983,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -10025,7 +10027,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -10069,7 +10071,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -10113,7 +10115,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 rule_id: string;
@@ -10153,7 +10155,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 rule_id: string;
@@ -10199,7 +10201,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -10243,7 +10245,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 plan_id: string;
@@ -10329,7 +10331,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 entry_id: string;
@@ -10482,7 +10484,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 proposal_id: string;
@@ -10595,7 +10597,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -10693,7 +10695,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 number: number;
@@ -10775,7 +10777,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 change_id: string;
@@ -10937,7 +10939,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 change_id: string;
@@ -12242,7 +12244,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-zehn-creator"?: string | null;
+                "x-argus-creator"?: string | null;
             };
             path: {
                 backup_id: string;
